@@ -1,0 +1,113 @@
+---
+/* Site navigation: a fixed toggle and a full-height slide-in panel.
+
+   In the export this is blocks[0] on every page with identical props. Here it
+   is chrome, rendered once by the layout, and its link list is derived from the
+   pages collection rather than stored — so adding a page adds a nav link, and
+   renaming one renames the link, with no second list to keep in step.
+
+   Every string comes from site.json. */
+import { getCollection } from 'astro:content';
+import { site } from '../lib/site';
+import Mark from './ui/Mark.astro';
+
+const pages = (await getCollection('pages')).sort((a, b) => a.data.order - b.data.order);
+const links = pages.map((page) => ({
+  label: page.data.title,
+  href: `/${page.data.route}`,
+}));
+
+const current = Astro.url.pathname.replace(/\/$/, '') || '/';
+---
+
+<div data-nav>
+  <button
+    type="button"
+    data-nav-toggle
+    aria-expanded="false"
+    aria-controls="nav-panel"
+    aria-label={site.nav.openLabel}
+    class="fixed top-5 right-5 z-90 flex h-[50px] w-[50px] cursor-pointer items-center justify-center rounded-xl bg-verdigris-ink"
+  >
+    <svg width="22" height="16" viewBox="0 0 22 16" fill="none" aria-hidden="true">
+      <rect width="22" height="2.4" rx="1.2" fill="currentColor" class="text-ecru" />
+      <rect y="6.8" width="22" height="2.4" rx="1.2" fill="currentColor" class="text-ecru" />
+      <rect y="13.6" width="22" height="2.4" rx="1.2" fill="currentColor" class="text-ecru" />
+    </svg>
+  </button>
+
+  <div data-nav-overlay class="group/nav invisible data-open:visible">
+    <button
+      type="button"
+      data-nav-close
+      tabindex="-1"
+      aria-label={site.nav.closeLabel}
+      class="fixed inset-0 z-85 cursor-pointer bg-[rgba(20,24,12,.45)] opacity-0 transition-opacity duration-200 group-data-open/nav:opacity-100 motion-reduce:transition-none"
+    ></button>
+
+    <div
+      id="nav-panel"
+      data-nav-panel
+      class="fixed inset-y-0 right-0 z-90 flex w-[min(480px,88vw)] translate-x-full flex-col overflow-y-auto bg-sage-tint px-11 pt-22 pb-10 shadow-[-30px_0_70px_rgba(0,0,0,.2)] transition-transform duration-300 group-data-open/nav:translate-x-0 motion-reduce:transition-none"
+    >
+      <button
+        type="button"
+        data-nav-close
+        aria-label={site.nav.closeLabel}
+        class="absolute top-[22px] right-6 flex h-10 w-10 cursor-pointer items-center justify-center text-verdigris-ink"
+      >
+        <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+          <path d="M2 2L18 18M18 2L2 18" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
+        </svg>
+      </button>
+
+      <nav aria-label={site.nav.openLabel} class="flex flex-col">
+        {
+          links.map((link) => (
+            <a
+              href={link.href}
+              aria-current={link.href === current ? 'page' : undefined}
+              class="flex items-center gap-4 border-b border-verdigris-ink/10 py-[15px] text-navlink text-verdigris-ink no-underline"
+            >
+              <Mark variant="nav" hidden={link.href !== current} />
+              {link.label}
+            </a>
+          ))
+        }
+      </nav>
+
+      <p class="mt-auto pt-7 text-[13px]/[1.5] font-medium opacity-60">{site.nav.footline}</p>
+    </div>
+  </div>
+</div>
+
+<script>
+  const root = document.querySelector<HTMLElement>('[data-nav]');
+  const toggle = root?.querySelector<HTMLButtonElement>('[data-nav-toggle]');
+  const overlay = root?.querySelector<HTMLElement>('[data-nav-overlay]');
+  const panel = root?.querySelector<HTMLElement>('[data-nav-panel]');
+
+  if (root && toggle && overlay && panel) {
+    /* Marking the rest of the page inert while the panel is open gives a real
+       focus trap and hides the content from assistive tech, without having to
+       hand-roll a tab cycle. */
+    const outside = document.querySelectorAll<HTMLElement>('[data-nav-outside]');
+
+    const setOpen = (open: boolean) => {
+      overlay.toggleAttribute('data-open', open);
+      toggle.setAttribute('aria-expanded', String(open));
+      document.documentElement.classList.toggle('overflow-hidden', open);
+      outside.forEach((el) => (el.inert = open));
+      if (open) panel.querySelector<HTMLButtonElement>('[data-nav-close]')?.focus();
+      else toggle.focus();
+    };
+
+    toggle.addEventListener('click', () => setOpen(true));
+    root.querySelectorAll('[data-nav-close]').forEach((el) =>
+      el.addEventListener('click', () => setOpen(false))
+    );
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && overlay.hasAttribute('data-open')) setOpen(false);
+    });
+  }
+</script>

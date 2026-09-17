@@ -1,0 +1,17 @@
+---
+/* A small uppercase label preceded by the mark. Inherits colour from its
+   context, so it works on both the dark hero and the light content bands. */
+import Mark from './Mark.astro';
+
+interface Props {
+  text: string;
+  class?: string;
+}
+
+const { text, class: className } = Astro.props;
+---
+
+<span class:list={['inline-flex items-center text-eyebrow uppercase', className]}>
+  <Mark />
+  {text}
+</span>

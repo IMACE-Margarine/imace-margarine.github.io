@@ -1,0 +1,38 @@
+---
+/* Renders a markdown content field.
+
+   Body copy is markdown so it can carry links — notably to /glossary#<slug>,
+   which is how the glossary is cross-referenced from other pages. The export
+   achieved its paragraph breaks with `white-space: pre-line`, which cannot
+   produce a link.
+
+   Typography is applied with child variants rather than @tailwindcss/typography,
+   whose own scale would fight the design tokens. Size and colour are inherited
+   from the caller, so a RichText inside `text-body` is body copy and the same
+   component inside `text-note` is supporting copy. */
+import { renderMarkdown } from '../../lib/markdown';
+
+interface Props {
+  content: string;
+  class?: string;
+}
+
+const { content, class: className } = Astro.props;
+const html = await renderMarkdown(content);
+---
+
+<div
+  class:list={[
+    /* Vertical rhythm between paragraphs, lists and headings. */
+    '[&>*+*]:mt-4',
+    /* Links: underlined in the inherited colour, so they read correctly on the
+       dark hero and the light content bands alike. */
+    '[&_a]:underline [&_a]:underline-offset-2 [&_a]:decoration-1 hover:[&_a]:decoration-2',
+    /* The one list in the content is the RSPO criteria on /planet. */
+    '[&_ul]:list-disc [&_ul]:space-y-1 [&_ul]:pl-5',
+    '[&_ol]:list-decimal [&_ol]:space-y-1 [&_ol]:pl-5',
+    '[&_strong]:font-semibold [&_em]:italic',
+    className,
+  ]}
+  set:html={html}
+/>

@@ -1,0 +1,31 @@
+---
+/* The "mark" — a dandelion rounded rectangle placed BEFORE a label.
+
+   The design system's one recurring graphic device, used in exactly two places:
+   before an eyebrow label, and as the nav's current-page indicator. It exists
+   specifically so the system does not reuse the trailing-dot device belonging
+   to the Stand.co reference site.
+
+   Hard design-QA constraint: never introduce a trailing-dot variant, and never
+   use this anywhere but those two places. */
+
+interface Props {
+  /** `eyebrow` is the 16x4 bar; `nav` is the 12x12 square. */
+  variant?: 'eyebrow' | 'nav';
+  /** Nav marks render for every link and hide on all but the current page, so
+      the links stay optically aligned with one another. */
+  hidden?: boolean;
+}
+
+const { variant = 'eyebrow', hidden = false } = Astro.props;
+
+const shape =
+  variant === 'eyebrow'
+    ? 'mr-2.5 h-1 w-4 rounded-xs'
+    : 'h-3 w-3 shrink-0 rounded-[3px]';
+---
+
+<span
+  aria-hidden="true"
+  class:list={['inline-block bg-dandelion', shape, hidden && 'invisible']}
+></span>

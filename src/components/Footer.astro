@@ -1,0 +1,64 @@
+---
+/* Site footer — not in the design export; added for this build.
+
+   It sits directly beneath CTANext, which is already a full-width verdigris-ink
+   band, so the two are separated by a hairline and a sharp drop in type size
+   rather than by a colour change: the CTA stays the page's visual terminus and
+   the footer reads as subordinate to it.
+
+   It also carries the site's only always-visible list of pages. The nav is
+   behind a toggle, so without this there is nowhere a reader can see the shape
+   of the site at a glance. That list is derived from the pages collection, like
+   the nav's. */
+import { getCollection } from 'astro:content';
+import { site } from '../lib/site';
+import { BAND_X } from '../lib/layout';
+
+const pages = (await getCollection('pages')).sort((a, b) => a.data.order - b.data.order);
+const links = pages.map((page) => ({ label: page.data.title, href: `/${page.data.route}` }));
+
+/* Frozen at build time. The pattern lives in site.json so the whole string
+   stays translatable rather than being assembled in the template. */
+const copyright = site.footer.copyright.replace('{year}', String(new Date().getFullYear()));
+---
+
+<footer class:list={[BAND_X, 'border-t border-ecru/15 bg-verdigris-ink pt-12 pb-10 text-ecru']}>
+  <div class="mx-auto flex max-w-320 flex-col gap-10 md:flex-row md:gap-16">
+    <div class="flex flex-col gap-3 md:max-w-80">
+      <span class="text-eyebrow uppercase">{site.footer.identity}</span>
+      <p class="text-note text-ecru/70">{site.footer.blurb}</p>
+    </div>
+
+    <nav class="flex flex-col gap-3" aria-label={site.footer.pagesHeading}>
+      <h2 class="text-micro text-ecru/50 uppercase">{site.footer.pagesHeading}</h2>
+      <ul class="flex flex-col gap-2">
+        {
+          links.map((link) => (
+            <li>
+              <a href={link.href} class="text-note text-ecru/80 underline-offset-2 hover:text-ecru hover:underline">
+                {link.label}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+
+    <nav class="flex flex-col gap-3" aria-label={site.footer.legalHeading}>
+      <h2 class="text-micro text-ecru/50 uppercase">{site.footer.legalHeading}</h2>
+      <ul class="flex flex-col gap-2">
+        {
+          site.footer.legal.map((link) => (
+            <li>
+              <a href={link.href} class="text-note text-ecru/80 underline-offset-2 hover:text-ecru hover:underline">
+                {link.label}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+  </div>
+
+  <p class="mx-auto mt-10 max-w-320 text-micro text-ecru/50">{copyright}</p>
+</footer>

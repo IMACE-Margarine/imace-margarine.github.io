@@ -1,0 +1,79 @@
+---
+/* A photo slot.
+
+   No photography has been chosen yet, so every slot renders a gradient
+   placeholder captioned with the shot it stands in for. The moment a `src`
+   arrives the placeholder and its caption disappear and an <img> takes over —
+   nothing else about any layout changes.
+
+   The placeholder gradients are the only colours in the project outside the
+   token palette. That is deliberate: they belong to the placeholder, not to the
+   design system, and they leave with it. */
+import { site } from '../../lib/site';
+
+interface Props {
+  /** Describes the photograph this placeholder stands in for. */
+  label: string;
+  /** `framed` is the rounded 4:3 block; `bleed` is a full-bleed background. */
+  variant?: 'framed' | 'bleed';
+  /** When set, a real image replaces the placeholder entirely. */
+  src?: string;
+  /** Required alongside `src`. Falls back to the placeholder label. */
+  alt?: string;
+  class?: string;
+}
+
+const { label, variant = 'framed', src, alt, class: className } = Astro.props;
+const framed = variant === 'framed';
+---
+
+<div
+  class:list={[
+    'relative overflow-hidden',
+    framed ? 'aspect-4/3 w-full rounded-[20px]' : 'absolute inset-0',
+    className,
+  ]}
+>
+  {
+    src ? (
+      <img src={src} alt={alt ?? label} class="h-full w-full object-cover" />
+    ) : (
+      <>
+        {/* Placeholder ground. */}
+        <div
+          class:list={[
+            'absolute inset-0',
+            framed
+              ? 'bg-[linear-gradient(150deg,#8fa15a_0%,#576238_55%,#3a4425_100%)]'
+              : 'bg-[radial-gradient(120%_90%_at_85%_8%,rgba(255,217,94,.55),rgba(255,217,94,0)_55%),linear-gradient(200deg,#7c8a48_0%,#576238_42%,#3a4425_78%,#2c331d_100%)]',
+          ]}
+        />
+        {/* Diagonal texture, so the placeholder reads as a stand-in rather than
+            as a designed gradient. */}
+        <div
+          class:list={[
+            'absolute inset-0 mix-blend-overlay',
+            framed
+              ? 'bg-[repeating-linear-gradient(115deg,rgba(255,255,255,.06)_0_2px,transparent_2px_24px)]'
+              : 'bg-[repeating-linear-gradient(115deg,rgba(255,255,255,.05)_0_2px,transparent_2px_26px)] opacity-50',
+          ]}
+        />
+        <span
+          class:list={[
+            'absolute z-3 rounded-full border border-paper/25 bg-[rgba(20,24,12,.35)] px-[11px] py-[7px] text-micro text-paper/85 uppercase',
+            framed ? 'bottom-4 left-4' : 'bottom-[26px] left-8',
+          ]}
+        >
+          {site.hero.photoPrefix} {label}
+        </span>
+      </>
+    )
+  }
+  {
+    /* Legibility scrim under the hero's headline block. Stays when a real photo
+       replaces the placeholder — the type needs it either way. */
+    !framed && (
+      <div class="pointer-events-none absolute inset-x-0 bottom-0 h-[65%] bg-[linear-gradient(to_top,rgba(20,24,12,.82),rgba(20,24,12,0))]" />
+    )
+  }
+</div>

@@ -24,6 +24,8 @@ depart from the design export, and who signed them off) and **open questions**
 | 12 | Site chrome (`src/content/site.json`) is a plain import validated with Zod rather than a content collection — a single nested entry would otherwise need a one-item array or a three-way union every call site has to narrow. Decap edits it as a `file` collection either way | Proposed by the build, flagged |
 | 13 | The nav's link list is derived from the pages collection (title/route/order) rather than stored in `site.json`, so there is one source of truth for what pages exist | Proposed by the build, flagged |
 | 14 | `Stats` split into two block types, `StatsTable` and `StatsTiles`, instead of one component with a `variant` prop. Both render through a single `Stats.astro` — it is a content-modelling split, not a second component | Project owner, this build |
+| 16 | Horizontal band padding steps down to 24px below `md`, then returns to the export's 64px. A flat 64px leaves only 247px of content on a 375px phone | Proposed by the build, flagged |
+| 17 | Markdown rendering applies smartypants, so straight apostrophes and quotes become typographic ones ("it's" → "it's"). The export renders copy as plain text, so they stayed straight. Better typography, but it does change rendered glyphs | Proposed by the build, flagged |
 | 15 | The Glossary page has no Hero. Every other page opens with a full-bleed 88vh photo band; a reference page reached from `/glossary#<slug>` links should not put a screen-height header in front of the list. `GlossaryList` carries the heading and intro | Project owner, this build |
 
 ---

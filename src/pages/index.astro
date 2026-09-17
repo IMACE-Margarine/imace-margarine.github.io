@@ -4,6 +4,20 @@
 // inline. Check against requirements/design-export/preview/*.html.
 // Replaced in step 6 by the real Home page.
 import BaseLayout from '../layouts/BaseLayout.astro';
+import Eyebrow from '../components/ui/Eyebrow.astro';
+import PhotoSlot from '../components/ui/PhotoSlot.astro';
+import RichText from '../components/ui/RichText.astro';
+import { getEntry } from 'astro:content';
+
+// Real content, so the primitives are exercised against the actual copy.
+const planet = await getEntry('pages', 'planet');
+const palmOil = planet!.data.blocks.find(
+  (b) => b.component === 'Prose' && b.props.heading?.startsWith("Let's Talk About Palm Oil"),
+)!;
+const mythbusters = await getEntry('pages', 'mythbusters');
+const callout = mythbusters!.data.blocks.find(
+  (b) => b.component === 'Prose' && b.props.eyebrow === 'Terms Worth Knowing',
+)!;
 
 // Class names are literal strings so Tailwind's scanner sees them.
 const tokens: [string, string, string, string][] = [
@@ -92,6 +106,28 @@ const sections: [string, [string, string, string][] | null][] = [
           <div class={cls}>{sample}</div>
         </div>
       ))}
+    </section>
+
+    <section class="flex flex-col gap-5">
+      <h2 class="text-eyebrow uppercase opacity-60">Primitives</h2>
+
+      <div class="border-t border-verdigris-ink/14 pt-4">
+        <div class="text-micro opacity-50">Eyebrow + Mark</div>
+        <Eyebrow text="The Journey" class="mt-2" />
+      </div>
+
+      <div class="border-t border-verdigris-ink/14 pt-4">
+        <div class="text-micro opacity-50">RichText — markdown with a list and a glossary link</div>
+        <RichText content={palmOil.props.body} class="mt-3 max-w-[760px] text-body" />
+        <RichText content={callout.props.body} class="mt-6 max-w-[760px] text-body" />
+      </div>
+
+      <div class="border-t border-verdigris-ink/14 pt-4">
+        <div class="text-micro opacity-50">PhotoSlot — framed placeholder (no src yet)</div>
+        <div class="mt-3 max-w-[420px]">
+          <PhotoSlot label="Nature — a field of sunflowers or rapeseed in bloom" />
+        </div>
+      </div>
     </section>
 
     <section class="flex flex-col gap-4">

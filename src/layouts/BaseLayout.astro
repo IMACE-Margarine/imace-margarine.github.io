@@ -1,5 +1,8 @@
 ---
 import { Font } from 'astro:assets';
+import Nav from '../components/Nav.astro';
+import Footer from '../components/Footer.astro';
+import { site } from '../lib/site';
 import '../styles/global.css';
 
 interface Props {
@@ -24,16 +27,10 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
     {description && <meta name="description" content={description} />}
 
     {/* Preload only the faces that render above the fold on every page (the
-        Hero's headline, intro copy and eyebrow). The remaining weights and the
-        latin-ext subset load on demand — preloading all 15 files would put 15
-        requests at top priority and hurt LCP. */}
-    <Font
-      cssVariable="--font-inter"
-      preload={[
-        { weight: 400 },
-        { weight: 600 },
-      ]}
-    />
+        Hero's headline, intro copy and eyebrow). The remaining weights load on
+        demand — preloading all ten files would put ten requests at top priority
+        and hurt LCP. */}
+    <Font cssVariable="--font-inter" preload={[{ weight: 400 }, { weight: 600 }]} />
     <Font cssVariable="--font-noto-serif" preload={[{ weight: 900 }]} />
 
     <!-- Analytics placeholder. No provider is wired up in this phase; a script
@@ -43,6 +40,22 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
   </head>
 
   <body class="bg-ecru font-sans text-verdigris-ink antialiased">
-    <slot />
+    <a
+      href="#main"
+      class="sr-only focus:not-sr-only focus:fixed focus:top-5 focus:left-5 focus:z-100 focus:rounded-xl focus:bg-verdigris-ink focus:px-5 focus:py-3 focus:text-eyebrow focus:text-ecru focus:uppercase"
+    >
+      {site.a11y.skipToContent}
+    </a>
+
+    <Nav />
+
+    {/* data-nav-outside marks what the nav panel makes inert while it is open. */}
+    <main id="main" data-nav-outside>
+      <slot />
+    </main>
+
+    <div data-nav-outside>
+      <Footer />
+    </div>
   </body>
 </html>
