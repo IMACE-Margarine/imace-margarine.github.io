@@ -1,0 +1,23 @@
+---
+/* Every page renders from its content entry's ordered block list, so adding a
+   page is a content file rather than a route. The home page's route is the
+   empty string, which this catch-all serves at `/`. */
+import type { GetStaticPaths } from 'astro';
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import BlockRenderer from '../components/BlockRenderer.astro';
+
+export const getStaticPaths = (async () => {
+  const pages = await getCollection('pages');
+  return pages.map((page) => ({
+    params: { route: page.data.route || undefined },
+    props: { page },
+  }));
+}) satisfies GetStaticPaths;
+
+const { page } = Astro.props;
+---
+
+<BaseLayout title={`${page.data.title} — Margarine`} description={page.data.description}>
+  <BlockRenderer blocks={page.data.blocks} />
+</BaseLayout>

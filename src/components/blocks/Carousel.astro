@@ -1,0 +1,114 @@
+---
+/* 6. Carousel — a scroll-snap row of cards, 1/2/3/4-up across the breakpoints.
+
+   The arrows step one card at a time rather than the export's ~90% of track
+   width (deviation 4). Stepping to the adjacent snap point always lands on a
+   card boundary, needs no knowledge of how many cards are visible, and cannot
+   overshoot the last one.
+
+   The CSS does the real work: scroll-snap already gives correct swipe and
+   trackpad behaviour with no script at all. The arrows are an enhancement, and
+   the track is focusable so it can be scrolled from the keyboard. */
+import Eyebrow from '../ui/Eyebrow.astro';
+import RichText from '../ui/RichText.astro';
+import { site } from '../../lib/site';
+import { BAND_X } from '../../lib/layout';
+
+interface Props {
+  eyebrow?: string;
+  heading?: string;
+  items: { title: string; body: string }[];
+}
+
+const { eyebrow, heading, items } = Astro.props;
+const hasHead = Boolean(eyebrow || heading);
+---
+
+<section class:list={[BAND_X, 'w-full bg-sage-tint py-14 md:py-20']} data-carousel>
+  {
+    hasHead && (
+      <div class="mx-auto mb-7 max-w-320">
+        {eyebrow && <Eyebrow text={eyebrow} />}
+        {heading && <h2 class="mt-3 font-serif text-h2">{heading}</h2>}
+      </div>
+    )
+  }
+
+  <ul
+    data-carousel-track
+    tabindex="0"
+    aria-label={heading}
+    class="mx-auto flex max-w-320 snap-x snap-mandatory gap-6 overflow-x-auto pb-1.5 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+  >
+    {
+      items.map((item) => (
+        <li class="flex shrink-0 grow-0 basis-full snap-start flex-col gap-2.5 rounded-2xl bg-paper px-8.5 py-8 shadow-[0_1px_0_rgba(44,51,29,.14)] sm:basis-[calc(50%-12px)] lg:basis-[calc(33.333%-16px)] wide:basis-[calc(25%-18px)]">
+          <h3 class="font-serif text-card">{item.title}</h3>
+          <RichText content={item.body} class="text-note opacity-90" />
+        </li>
+      ))
+    }
+  </ul>
+
+  <div class="mx-auto mt-4 flex max-w-320 justify-end gap-1">
+    <button
+      type="button"
+      data-carousel-prev
+      aria-label={site.carousel.previousLabel}
+      class="cursor-pointer p-2 text-verdigris-ink opacity-55 hover:opacity-100 disabled:cursor-default disabled:opacity-20"
+    >
+      <svg width="26" height="20" viewBox="0 0 26 20" fill="none" aria-hidden="true">
+        <path d="M12 3L4 10L12 17" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path>
+      </svg>
+    </button>
+    <button
+      type="button"
+      data-carousel-next
+      aria-label={site.carousel.nextLabel}
+      class="cursor-pointer p-2 text-verdigris-ink opacity-55 hover:opacity-100 disabled:cursor-default disabled:opacity-20"
+    >
+      <svg width="26" height="20" viewBox="0 0 26 20" fill="none" aria-hidden="true">
+        <path d="M14 3L22 10L14 17" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path>
+      </svg>
+    </button>
+  </div>
+</section>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-carousel]').forEach((root) => {
+    const track = root.querySelector<HTMLElement>('[data-carousel-track]');
+    const prev = root.querySelector<HTMLButtonElement>('[data-carousel-prev]');
+    const next = root.querySelector<HTMLButtonElement>('[data-carousel-next]');
+    if (!track || !prev || !next) return;
+
+    const cards = Array.from(track.children) as HTMLElement[];
+    /* offsetLeft is relative to the nearest positioned ancestor, which is not
+       necessarily the track — subtract the track's own offset. */
+    const posOf = (card: HTMLElement) => card.offsetLeft - track.offsetLeft;
+
+    const behavior: ScrollBehavior = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+      ? 'auto'
+      : 'smooth';
+
+    const step = (direction: 1 | -1) => {
+      const x = track.scrollLeft;
+      const target =
+        direction > 0
+          ? cards.find((card) => posOf(card) > x + 1)
+          : [...cards].reverse().find((card) => posOf(card) < x - 1);
+      if (target) track.scrollTo({ left: posOf(target), behavior });
+    };
+
+    const sync = () => {
+      const max = track.scrollWidth - track.clientWidth;
+      prev.disabled = track.scrollLeft <= 1;
+      next.disabled = track.scrollLeft >= max - 1;
+    };
+
+    prev.addEventListener('click', () => step(-1));
+    next.addEventListener('click', () => step(1));
+    track.addEventListener('scroll', sync, { passive: true });
+    window.addEventListener('resize', sync, { passive: true });
+    sync();
+  });
+</script>

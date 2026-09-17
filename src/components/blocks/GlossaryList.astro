@@ -1,0 +1,59 @@
+---
+/* GlossaryList — not in the design export.
+
+   The export renders glossary terms as a Carousel on Mythbusters, which is the
+   opposite of what a glossary needs: a carousel cannot be scanned, searched, or
+   read straight through. This is a plain unboxed list — term, definition
+   beneath, vertical space between entries. No card, no box, no tint, no border.
+
+   Type is reused rather than invented: terms take the card-title token and
+   definitions the supporting-copy token, exactly as terms and definitions were
+   styled where they already appeared in the system.
+
+   Each entry is an anchor target for /glossary#<slug> links written into body
+   copy elsewhere. scroll-mt clears the fixed nav toggle, which would otherwise
+   sit on top of the term you just jumped to. */
+import { getCollection } from 'astro:content';
+import RichText from '../ui/RichText.astro';
+import Eyebrow from '../ui/Eyebrow.astro';
+import { BAND_X } from '../../lib/layout';
+
+interface Props {
+  eyebrow?: string;
+  heading?: string;
+  intro?: string;
+}
+
+const { eyebrow, heading, intro } = Astro.props;
+
+const entries = (await getCollection('glossary')).sort((a, b) =>
+  a.data.term.localeCompare(b.data.term)
+);
+---
+
+<section class:list={[BAND_X, 'w-full bg-paper pt-28 pb-14 md:pt-32 md:pb-22']}>
+  <div class="mx-auto max-w-190">
+    {
+      (eyebrow || heading || intro) && (
+        <div class="mb-12 flex flex-col gap-4.5 border-b border-verdigris-ink/14 pb-10">
+          {eyebrow && <Eyebrow text={eyebrow} />}
+          {heading && <h1 class="font-serif text-h2">{heading}</h1>}
+          {intro && <RichText content={intro} class="text-body opacity-92" />}
+        </div>
+      )
+    }
+
+    <dl class="flex flex-col gap-9">
+      {
+        entries.map((entry) => (
+          <div id={entry.data.slug} class="scroll-mt-24">
+            <dt class="font-serif text-card">{entry.data.term}</dt>
+            <dd class="mt-2 text-note opacity-90">
+              <RichText content={entry.body ?? ''} />
+            </dd>
+          </div>
+        ))
+      }
+    </dl>
+  </div>
+</section>

@@ -1,0 +1,81 @@
+---
+/* 8a. Stats, table variant — the Butter vs Margarine comparison, with the
+   margarine column highlighted. Split from StatsTiles so the CMS can offer
+   each variant with only its own fields; both are the same design component. */
+import Eyebrow from '../ui/Eyebrow.astro';
+import { BAND_X } from '../../lib/layout';
+
+interface Props {
+  eyebrow?: string;
+  heading?: string;
+  colA: string;
+  colB: string;
+  rows: { label: string; a: string; b: string }[];
+}
+
+const { eyebrow, heading, colA, colB, rows } = Astro.props;
+const hasHead = Boolean(eyebrow || heading);
+---
+
+<section class:list={[BAND_X, 'w-full bg-paper py-14 md:py-20']}>
+  {
+    hasHead && (
+      <div class="mx-auto mb-8.5 flex max-w-205 flex-col gap-3">
+        {eyebrow && <Eyebrow text={eyebrow} />}
+        {heading && <h2 class="font-serif text-h2">{heading}</h2>}
+      </div>
+    )
+  }
+
+  {/* Scrolls inside its own container rather than pushing the page sideways. */}
+  <div class="mx-auto max-w-245 overflow-x-auto">
+    <table class="w-full min-w-150 border-collapse overflow-hidden rounded-[18px] bg-ecru">
+      <thead>
+        <tr>
+          <th scope="col" class="bg-verdigris-ink px-5.5 py-4 text-left text-micro font-bold text-ecru uppercase">
+            <span class="sr-only">{colA} and {colB} compared</span>
+          </th>
+          <th scope="col" class="bg-verdigris-ink px-5.5 py-4 text-left text-micro font-bold text-ecru uppercase">
+            {colA}
+          </th>
+          <th scope="col" class="bg-gold-deep px-5.5 py-4 text-left text-micro font-bold text-verdigris-ink uppercase">
+            {colB}
+          </th>
+        </tr>
+      </thead>
+      <tbody>
+        {
+          rows.map((row, index) => (
+            <tr>
+              <th
+                scope="row"
+                class:list={[
+                  'px-5.5 py-4 text-left text-[15px]/[1.5] font-semibold',
+                  index < rows.length - 1 && 'border-b border-verdigris-ink/14',
+                ]}
+              >
+                {row.label}
+              </th>
+              <td
+                class:list={[
+                  'px-5.5 py-4 text-left text-[15px]/[1.5]',
+                  index < rows.length - 1 && 'border-b border-verdigris-ink/14',
+                ]}
+              >
+                {row.a}
+              </td>
+              <td
+                class:list={[
+                  'bg-dandelion/35 px-5.5 py-4 text-left text-[15px]/[1.5] font-semibold',
+                  index < rows.length - 1 && 'border-b border-verdigris-ink/14',
+                ]}
+              >
+                {row.b}
+              </td>
+            </tr>
+          ))
+        }
+      </tbody>
+    </table>
+  </div>
+</section>

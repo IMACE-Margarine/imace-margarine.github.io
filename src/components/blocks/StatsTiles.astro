@@ -1,0 +1,39 @@
+---
+/* 8b. Stats, tiles variant — a row of big-number callouts. */
+import Eyebrow from '../ui/Eyebrow.astro';
+import { BAND_X } from '../../lib/layout';
+
+interface Props {
+  eyebrow?: string;
+  heading?: string;
+  tiles: { value: string; label: string }[];
+}
+
+const { eyebrow, heading, tiles } = Astro.props;
+const hasHead = Boolean(eyebrow || heading);
+---
+
+<section class:list={[BAND_X, 'w-full bg-paper py-14 md:py-20']}>
+  {
+    hasHead && (
+      <div class="mx-auto mb-8.5 flex max-w-205 flex-col gap-3">
+        {eyebrow && <Eyebrow text={eyebrow} />}
+        {heading && <h2 class="font-serif text-h2">{heading}</h2>}
+      </div>
+    )
+  }
+
+  <ul class="mx-auto flex max-w-295 flex-wrap gap-4.5">
+    {
+      tiles.map((tile) => (
+        <li class="flex shrink grow basis-55 flex-col gap-1.5 rounded-[18px] bg-sage-tint px-6.5 py-7.5">
+          {/* NOTE: "⅓" (U+2153) is in no Noto Serif subset and falls back to
+              Georgia here, beside a "½" that renders in Noto Serif. Unresolved —
+              see open question 1 in docs/open-questions.md. */}
+          <span class="font-serif text-[44px]/none font-black text-gold-deep">{tile.value}</span>
+          <span class="text-[14.5px]/[1.5] opacity-88">{tile.label}</span>
+        </li>
+      ))
+    }
+  </ul>
+</section>

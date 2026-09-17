@@ -1,0 +1,53 @@
+---
+/* Maps a page's ordered {component, props} list onto components.
+
+   Adding a page is data, not code. Adding a block *type* means three edits: the
+   Zod union in src/content.config.ts, a component, and an arm here. */
+import type { CollectionEntry } from 'astro:content';
+import Hero from './blocks/Hero.astro';
+import Prose from './blocks/Prose.astro';
+import MediaText from './blocks/MediaText.astro';
+import BoxGrid from './blocks/BoxGrid.astro';
+import Carousel from './blocks/Carousel.astro';
+import Quote from './blocks/Quote.astro';
+import StatsTable from './blocks/StatsTable.astro';
+import StatsTiles from './blocks/StatsTiles.astro';
+import AudienceChooser from './blocks/AudienceChooser.astro';
+import CTANext from './blocks/CTANext.astro';
+import GlossaryList from './blocks/GlossaryList.astro';
+
+interface Props {
+  blocks: CollectionEntry<'pages'>['data']['blocks'];
+}
+
+const { blocks } = Astro.props;
+---
+
+{
+  blocks.map((block) => {
+    switch (block.component) {
+      case 'Hero':
+        return <Hero {...block.props} />;
+      case 'Prose':
+        return <Prose {...block.props} />;
+      case 'MediaText':
+        return <MediaText {...block.props} />;
+      case 'BoxGrid':
+        return <BoxGrid {...block.props} />;
+      case 'Carousel':
+        return <Carousel {...block.props} />;
+      case 'Quote':
+        return <Quote {...block.props} />;
+      case 'StatsTable':
+        return <StatsTable {...block.props} />;
+      case 'StatsTiles':
+        return <StatsTiles {...block.props} />;
+      case 'AudienceChooser':
+        return <AudienceChooser {...block.props} />;
+      case 'CTANext':
+        return <CTANext {...block.props} />;
+      case 'GlossaryList':
+        return <GlossaryList {...block.props} />;
+    }
+  })
+}

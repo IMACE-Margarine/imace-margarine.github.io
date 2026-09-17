@@ -1,0 +1,37 @@
+---
+/* 10. CTANext — the band at the foot of every page, linking to the next page in
+   the sequence. On the last page (the Glossary) it points out to imace.org. */
+interface Props {
+  sub: string;
+  label: string;
+  href: string;
+}
+
+const { sub, label, href } = Astro.props;
+const external = href.startsWith('http');
+---
+
+<a
+  href={href}
+  class="flex w-full items-center justify-center gap-5.5 bg-verdigris-ink px-10 py-13 no-underline"
+  {...external ? { rel: 'noopener' } : {}}
+>
+  <span class="flex flex-col items-end gap-1">
+    <span class="text-micro tracking-[.14em] text-ecru/65 uppercase">{sub}</span>
+    <span class="font-serif text-cta text-ecru">{label}</span>
+  </span>
+  <span
+    aria-hidden="true"
+    class="flex h-14 w-14 shrink-0 items-center justify-center rounded-full bg-dandelion"
+  >
+    <svg width="20" height="16" viewBox="0 0 20 16" fill="none">
+      <path
+        d="M1 8H19M19 8L12 1M19 8L12 15"
+        stroke="currentColor"
+        class="text-verdigris-ink"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"></path>
+    </svg>
+  </span>
+</a>

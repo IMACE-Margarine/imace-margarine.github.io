@@ -1,0 +1,60 @@
+---
+/* 4. MediaText — text beside a photo, or beside a vertical timeline.
+   The presence of `timelineItems` is what switches the second column. Used once
+   in the site, for the history of margarine on the Home page. */
+import Eyebrow from '../ui/Eyebrow.astro';
+import PhotoSlot from '../ui/PhotoSlot.astro';
+import RichText from '../ui/RichText.astro';
+import { BAND_X } from '../../lib/layout';
+
+interface Props {
+  eyebrow?: string;
+  heading: string;
+  body: string;
+  photoLabel?: string;
+  timelineItems?: { year: string; text: string }[];
+  reverse?: boolean;
+}
+
+const { eyebrow, heading, body, photoLabel, timelineItems, reverse = false } = Astro.props;
+---
+
+<section class:list={[BAND_X, 'w-full bg-paper py-14 md:py-22']}>
+  <div
+    class:list={[
+      'mx-auto flex max-w-320 flex-wrap gap-8 md:gap-14',
+      reverse && 'flex-row-reverse',
+    ]}
+  >
+    <div class="flex shrink grow basis-105 flex-col justify-center gap-4">
+      {eyebrow && <Eyebrow text={eyebrow} />}
+      <h2 class="font-serif text-h2">{heading}</h2>
+      <RichText content={body} class="text-mt opacity-90" />
+    </div>
+
+    <div class="min-w-75 shrink grow basis-105">
+      {
+        timelineItems ? (
+          <ol class="flex flex-col gap-5.5 border-l-2 border-verdigris-ink/14 pl-6.5">
+            {timelineItems.map((item) => (
+              <li>
+                <div class="relative font-serif text-[20px]/none font-bold text-gold-deep">
+                  {/* Sits on the rail: half the 9px dot, plus the 26px inset
+                      and the 2px border. */}
+                  <span
+                    aria-hidden="true"
+                    class="absolute top-[5px] -left-[32.5px] h-[9px] w-[9px] rounded-full bg-dandelion"
+                  />
+                  {item.year}
+                </div>
+                <p class="mt-1 text-note opacity-88">{item.text}</p>
+              </li>
+            ))}
+          </ol>
+        ) : (
+          photoLabel && <PhotoSlot label={photoLabel} />
+        )
+      }
+    </div>
+  </div>
+</section>

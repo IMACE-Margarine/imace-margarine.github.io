@@ -1,0 +1,37 @@
+---
+/* 7. Quote — a pull-quote on a dark band.
+
+   `pending` is a real editorial state, not decoration: it marks a testimonial
+   that has not been approved for publication and renders it faded and italic so
+   it cannot be mistaken for signed-off copy. Used once, on /benefits. */
+import { BAND_X } from '../../lib/layout';
+
+interface Props {
+  quote: string;
+  attribution: string;
+  pending?: boolean;
+}
+
+const { quote, attribution, pending = false } = Astro.props;
+---
+
+<section class:list={[BAND_X, 'flex w-full justify-center bg-verdigris-ink py-14 md:py-20']}>
+  <figure class="flex max-w-205 flex-col items-start gap-5.5">
+    <span aria-hidden="true" class="font-serif text-[72px]/none font-black text-dandelion">&ldquo;</span>
+
+    <blockquote
+      class:list={[
+        'font-serif text-ecru',
+        pending ? 'text-[20px]/[1.5] italic opacity-60' : 'text-quote',
+      ]}
+    >
+      {quote}
+    </blockquote>
+
+    <div aria-hidden="true" class="h-[3px] w-14 bg-dandelion"></div>
+
+    <figcaption class="text-eyebrow tracking-[.05em] text-ecru/75 uppercase">
+      {attribution}
+    </figcaption>
+  </figure>
+</section>

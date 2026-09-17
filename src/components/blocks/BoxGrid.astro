@@ -1,0 +1,51 @@
+---
+/* 5. BoxGrid — colour-blocked boxes cycling through four brand colours.
+   A box takes roughly double width when its body runs long, which is how the
+   "ten things in every tub" grid and the 14-item mythbusters grid come out of
+   the same component. Reflows to one column on small screens. */
+import Eyebrow from '../ui/Eyebrow.astro';
+import RichText from '../ui/RichText.astro';
+import { BOX_COLOURS, WIDE_BOX_THRESHOLD } from '../../lib/tokens';
+import { BAND_X } from '../../lib/layout';
+
+interface Props {
+  eyebrow?: string;
+  heading?: string;
+  intro?: string;
+  items: { title: string; body: string }[];
+}
+
+const { eyebrow, heading, intro, items } = Astro.props;
+const hasHead = Boolean(eyebrow || heading || intro);
+---
+
+<section class:list={[BAND_X, 'w-full bg-ecru py-14 md:py-22']}>
+  {
+    hasHead && (
+      <div class="mx-auto mb-10 flex max-w-205 flex-col gap-3.5">
+        {eyebrow && <Eyebrow text={eyebrow} />}
+        {heading && <h2 class="font-serif text-h2">{heading}</h2>}
+        {intro && <RichText content={intro} class="text-body opacity-90" />}
+      </div>
+    )
+  }
+
+  <ul class="mx-auto flex max-w-320 flex-wrap gap-4.5">
+    {
+      items.map((item, index) => (
+        <li
+          class:list={[
+            'flex shrink grow flex-col gap-2.5 rounded-[18px] px-7 py-6.5',
+            /* One column below md; from md up, long items span double. */
+            'basis-full',
+            item.body.length > WIDE_BOX_THRESHOLD ? 'md:basis-155' : 'md:basis-75',
+            BOX_COLOURS[index % BOX_COLOURS.length],
+          ]}
+        >
+          <h3 class="font-serif text-card">{item.title}</h3>
+          <RichText content={item.body} class="text-note opacity-94" />
+        </li>
+      ))
+    }
+  </ul>
+</section>
