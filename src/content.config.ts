@@ -110,13 +110,27 @@ const statsTiles = z.object({
   tiles: z.array(z.object({ value: z.string(), label: z.string() })).min(1),
 });
 
-/* 9. AudienceChooser — two-pill switch revealing one of two panels. */
+/* 9. AudienceChooser — a signpost for two audiences.
+
+   components.md describes a switch that reveals one of two panels. Both
+   sections are rendered instead, with the two pills as in-page anchor links
+   (deviation 6). Hiding one audience's content behind a toggle meant the two
+   were never visible together, so a reader could not tell which one they were
+   looking at — and the manufacturer copy reads much like the chef copy until
+   you can see both headings at once. It also keeps both sections readable
+   without JavaScript, searchable in-page, and present for crawlers.
+
+   Anchors are stored explicitly rather than derived from the labels, for the
+   same reason as the glossary slugs: editing a label should not silently break
+   a link pointing at the old anchor. */
 const audienceChooser = z.object({
   intro: z.string(), // markdown
   labelA: z.string(),
+  anchorA: z.string(),
   headingA: z.string(),
   bodyA: z.string(), // markdown
   labelB: z.string(),
+  anchorB: z.string(),
   headingB: z.string(),
   bodyB: z.string(), // markdown
 });

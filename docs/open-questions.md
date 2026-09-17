@@ -15,7 +15,7 @@ depart from the design export, and who signed them off) and **open questions**
 | 3 | Site-wide footer added — absent from the design export entirely | Project owner, this build |
 | 4 | Carousel arrows step one card at a time, not ~90% of track width as `components.md` specifies | Project owner, this build |
 | 5 | Body copy is markdown-rendered rather than `white-space: pre-line` | Project owner, this build |
-| 6 | AudienceChooser implemented with CSS-only radio inputs, not the scripted toggle `components.md` describes | Project owner, this build |
+| 6 | AudienceChooser renders both audience sections and uses the two pills as in-page anchor links, rather than the switch revealing one panel that `components.md` describes. With one panel hidden the two are never visible together, and the manufacturer copy reads much like the chef copy until both headings are on screen. Also means no JavaScript, working in-page search, and both sections visible to crawlers | Project owner, this build |
 | 7 | Nav lifted out of each page's block list into the layout (identical props on all 6 pages; leaving it deletable per-page is a content-modelling hazard) | Proposed by the build, flagged |
 | 8 | Skip-to-content link and `<th scope>` on the Stats table added for accessibility | Proposed by the build, flagged |
 | 9 | Routes shortened from `content.json` ids: `/ingredients`, `/benefits`, `/planet`, `/professionals`, `/mythbusters` | Project owner, this build |

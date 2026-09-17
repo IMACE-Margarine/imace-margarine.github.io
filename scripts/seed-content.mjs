@@ -110,6 +110,13 @@ function convertBlock(block) {
   if (MARKDOWN_ITEM_FIELDS.includes(block.component) && Array.isArray(props.items)) {
     props.items = props.items.map((i) => ({ ...i, body: toMarkdown(i.body) }));
   }
+  /* The two audience sections are anchor targets; ids are assigned once here
+     rather than derived from the labels. See deviation 6. */
+  if (block.component === 'AudienceChooser') {
+    props.anchorA = 'food-manufacturer';
+    props.anchorB = 'foodservice';
+  }
+
   if (block.component === 'CTANext' && HREFS[props.href]) {
     props.href = HREFS[props.href];
   }

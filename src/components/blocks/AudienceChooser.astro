@@ -1,17 +1,19 @@
 ---
-/* 9. AudienceChooser — a two-pill switch revealing one of two panels.
-   Used once, on /professionals, to split manufacturer content from chef
-   content without a second page.
+/* 9. AudienceChooser — a signpost for two audiences.
+   Used once, on /professionals, to serve food-manufacturer and chef readers
+   from one page.
 
-   Implemented with two radio inputs and CSS alone (deviation 6): it works with
-   JavaScript disabled, and arrow-key selection, focus handling and
-   screen-reader semantics come from the native radio group rather than being
-   rebuilt by hand.
+   components.md describes a two-pill switch revealing one of two panels. Both
+   sections are rendered instead, and the pills are in-page anchor links
+   (deviation 6). With only one panel visible at a time you can never see the
+   two together, and the manufacturer copy reads much like the chef copy until
+   both headings are on screen at once. Rendering both also means no
+   JavaScript, no hidden content, in-page search that works, and both sections
+   visible to crawlers.
 
-   Every state class below is a literal string. Tailwind reads source text, so a
-   name assembled at runtime — `group-has-[#${id}:checked]` — compiles to
-   nothing at all and fails silently. The pills key off `peer`, and the panels
-   off a data attribute, both static; only the id/name attributes vary. */
+   Anchors come from content, assigned once, so editing a label cannot break a
+   link pointing at the old one. */
+import Eyebrow from '../ui/Eyebrow.astro';
 import RichText from '../ui/RichText.astro';
 import { site } from '../../lib/site';
 import { BAND_X } from '../../lib/layout';
@@ -19,78 +21,60 @@ import { BAND_X } from '../../lib/layout';
 interface Props {
   intro: string;
   labelA: string;
+  anchorA: string;
   headingA: string;
   bodyA: string;
   labelB: string;
+  anchorB: string;
   headingB: string;
   bodyB: string;
 }
 
-const { intro, labelA, headingA, bodyA, labelB, headingB, bodyB } = Astro.props;
+const {
+  intro,
+  labelA, anchorA, headingA, bodyA,
+  labelB, anchorB, headingB, bodyB,
+} = Astro.props;
 
-/* Unique per instance so two choosers on one page cannot capture each other's
-   clicks. These are attributes, not class names, so they may vary. */
-const group = `audience-${Math.random().toString(36).slice(2, 8)}`;
-const idA = `${group}-a`;
-const idB = `${group}-b`;
+const audiences = [
+  { label: labelA, anchor: anchorA, heading: headingA, body: bodyA },
+  { label: labelB, anchor: anchorB, heading: headingB, body: bodyB },
+];
 
 const pill =
-  'cursor-pointer rounded-full border-2 border-verdigris-ink px-7.5 py-4 text-[15px]/none font-semibold text-verdigris-ink transition-colors motion-reduce:transition-none';
-const panelBase =
-  'w-full max-w-205 flex-col gap-3 rounded-[20px] border border-verdigris-ink/14 bg-paper p-8 text-left md:px-11 md:py-10';
+  'cursor-pointer rounded-full border-2 border-verdigris-ink px-7.5 py-4 text-[15px]/none font-semibold text-verdigris-ink no-underline transition-colors hover:bg-verdigris-ink hover:text-ecru focus-visible:outline-2 focus-visible:outline-offset-2 motion-reduce:transition-none';
 ---
 
 <section class:list={[BAND_X, 'w-full bg-sage-tint py-12 md:py-18']}>
-  <div class="group/ac mx-auto flex max-w-240 flex-col items-center gap-7 text-center">
-    <RichText content={intro} class="max-w-170 text-lead opacity-90" />
+  <div class="mx-auto flex max-w-240 flex-col items-center gap-7">
+    <RichText content={intro} class="max-w-170 text-center text-lead opacity-90" />
 
-    <fieldset class="flex flex-col items-center gap-7">
-      <legend class="mb-4 font-serif text-[22px]/none font-black">
-        {site.audienceChooser.question}
-      </legend>
+    <nav class="flex flex-col items-center gap-6" aria-label={site.audienceChooser.question}>
+      <p class="font-serif text-[22px]/none font-black">{site.audienceChooser.question}</p>
+      <ul class="flex flex-wrap justify-center gap-4">
+        {
+          audiences.map((audience) => (
+            <li>
+              <a href={`#${audience.anchor}`} class={pill}>
+                {audience.label}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
 
-      <div class="flex flex-wrap justify-center gap-4">
-        <input
-          type="radio"
-          id={idA}
-          name={group}
-          data-audience="a"
-          class="peer/a sr-only"
-          checked
-        />
-        <label
-          for={idA}
-          class:list={[
-            pill,
-            'peer-checked/a:bg-verdigris-ink peer-checked/a:text-ecru',
-            'peer-focus-visible/a:outline-2 peer-focus-visible/a:outline-offset-2',
-          ]}
+    {
+      audiences.map((audience) => (
+        <article
+          id={audience.anchor}
+          class="flex w-full max-w-205 scroll-mt-24 flex-col gap-3 rounded-[20px] border border-verdigris-ink/14 bg-paper p-8 md:px-11 md:py-10"
         >
-          {labelA}
-        </label>
-
-        <input type="radio" id={idB} name={group} data-audience="b" class="peer/b sr-only" />
-        <label
-          for={idB}
-          class:list={[
-            pill,
-            'peer-checked/b:bg-verdigris-ink peer-checked/b:text-ecru',
-            'peer-focus-visible/b:outline-2 peer-focus-visible/b:outline-offset-2',
-          ]}
-        >
-          {labelB}
-        </label>
-      </div>
-    </fieldset>
-
-    <div class:list={['hidden', panelBase, 'group-has-[[data-audience=a]:checked]/ac:flex']}>
-      <h2 class="font-serif text-[24px]/[1.25] font-black">{headingA}</h2>
-      <RichText content={bodyA} class="text-[15.5px]/[1.7] opacity-92" />
-    </div>
-
-    <div class:list={['hidden', panelBase, 'group-has-[[data-audience=b]:checked]/ac:flex']}>
-      <h2 class="font-serif text-[24px]/[1.25] font-black">{headingB}</h2>
-      <RichText content={bodyB} class="text-[15.5px]/[1.7] opacity-92" />
-    </div>
+          <Eyebrow text={audience.label} />
+          <h2 class="font-serif text-[24px]/[1.25] font-black">{audience.heading}</h2>
+          <RichText content={audience.body} class="text-[15.5px]/[1.7] opacity-92" />
+        </article>
+      ))
+    }
   </div>
 </section>
