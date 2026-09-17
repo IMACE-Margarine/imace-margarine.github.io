@@ -1,0 +1,30 @@
+{
+  "title": "Glossary",
+  "route": "glossary",
+  "order": 6,
+  "description": "The words that come up when people talk about margarine — what they mean, in plain language.",
+  "blocks": [
+    {
+      "component": "Hero",
+      "props": {
+        "headline": "Glossary",
+        "body": "The words that come up when people talk about margarine — what they mean, in plain language.",
+        "photoLabel": "Margarine ingredients, close up"
+      }
+    },
+    {
+      "component": "GlossaryList",
+      "props": {
+        "heading": "Terms worth knowing"
+      }
+    },
+    {
+      "component": "CTANext",
+      "props": {
+        "sub": "Stay in the loop",
+        "label": "Visit IMACE.org",
+        "href": "https://www.imace.org"
+      }
+    }
+  ]
+}

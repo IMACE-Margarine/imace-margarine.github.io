@@ -1,0 +1,242 @@
+{
+  "title": "What's in Margarine",
+  "route": "ingredients",
+  "order": 1,
+  "description": "When it comes to margarine, there is nothing to hide.",
+  "blocks": [
+    {
+      "component": "Hero",
+      "props": {
+        "headline": "What's in Margarine",
+        "body": "When it comes to margarine, there is nothing to hide. Every ingredient in margarine is there for a reason: for taste, nutrition and function. Each ingredient is approved under EU food safety regulation and assessed for safety by EFSA before use.\n\nHere is everything you'll find in your margarine.",
+        "photoLabel": "Nature — field of sunflowers or rapeseed"
+      }
+    },
+    {
+      "component": "BoxGrid",
+      "props": {
+        "eyebrow": "No Secrets",
+        "heading": "Ten things in every tub",
+        "intro": "Every ingredient in margarine is there for a reason: for taste, nutrition and function.",
+        "items": [
+          {
+            "title": "Plant oils",
+            "body": "The core ingredient and the heart of margarine's nutritional value. These oils contain unsaturated fats, such as omega-3 and omega-6, which nutritional science recommends instead of saturated fat."
+          },
+          {
+            "title": "Palm oil",
+            "body": "Typically making up around 15–25% of the fat blend in a standard soft margarine, their unique crystallisation behaviour gives margarine its signature spreadable texture. European margarine only uses certified deforestation-free palm oil."
+          },
+          {
+            "title": "Water",
+            "body": "Blending water with oil creates the silky consistency of soft margarine and reduces calorie density compared to pure fat."
+          },
+          {
+            "title": "Emulsifier",
+            "body": "For example, lecithin, a natural substance found in egg yolk, soybeans and sunflowers. Without it, plant oil cannot be turned into a spreadable fat."
+          },
+          {
+            "title": "Salt",
+            "body": "Added in small amounts for flavour and improves functionality when frying. Reduced-salt and salt-free margarines are also available."
+          },
+          {
+            "title": "Citric acid",
+            "body": "A natural preservative — the same acid found in lemons — it maintains freshness and extends shelf life."
+          },
+          {
+            "title": "Vitamins A and D",
+            "body": "Added since the 1920s to improve public health. These vitamins require dietary fat for absorption, making margarine an ideal food to deliver them."
+          },
+          {
+            "title": "Vitamin E",
+            "body": "A natural antioxidant found in many margarines that protects the polyunsaturated fatty acids in the product from losing nutritional quality and freshness."
+          },
+          {
+            "title": "Colouring",
+            "body": "Beta-carotene and sometimes annatto are added for a consistent butter-yellow colour — the same pigment found in carrots and achiote seeds."
+          },
+          {
+            "title": "Natural flavouring",
+            "body": "Some products contain small amounts of flavouring, typically from dairy fermentation or natural plant sources, to achieve the buttery taste consumers recognise."
+          }
+        ]
+      }
+    },
+    {
+      "component": "Prose",
+      "props": {
+        "variant": "section",
+        "tone": "paper",
+        "heading": "The Oils That Make Margarine",
+        "body": "As we know, margarine is made from a carefully selected blend of plant oils. By blending these oils with precision, margarine makers create the perfect combination of taste, texture, functionality and nutritional quality."
+      }
+    },
+    {
+      "component": "Carousel",
+      "props": {
+        "eyebrow": "Five Core Oils",
+        "heading": "The oils behind the blend",
+        "items": [
+          {
+            "title": "Rapeseed (Canola)",
+            "body": "Grown widely across Belgium, France, Germany, Denmark and Eastern Europe. One of the best fatty acid profiles of any plant oil: a source of omega-3 ALA, low in saturated fat, high in monounsaturated oleic acid — consistently recommended as a heart-healthy fat choice."
+          },
+          {
+            "title": "Sunflower oil",
+            "body": "Grown primarily in Ukraine, Eastern and Southern Europe. A good source of omega-6 linoleic acid, giving margarine a mild, neutral taste and a silky smooth texture."
+          },
+          {
+            "title": "Soybean oil",
+            "body": "Grown in Eastern Europe and across the Americas. Provides a good balance of omega-3 and omega-6 fatty acids, and is known for its versatility in margarine production."
+          },
+          {
+            "title": "Palm oil",
+            "body": "Grown mainly in Malaysia and Indonesia. Its unique crystallisation behaviour and workability give margarine its characteristic spreadable texture. The European sector sources only certified, deforestation-free palm oil through the RSPO."
+          },
+          {
+            "title": "Olive oil",
+            "body": "Used to create Mediterranean margarines and spreads. Adds signature flavour and high oleic acid (monounsaturated fat)."
+          }
+        ]
+      }
+    },
+    {
+      "component": "Prose",
+      "props": {
+        "variant": "card",
+        "tone": "sage",
+        "eyebrow": "A Tale of Two Plant Oils",
+        "heading": "A tale of two plant oils",
+        "body": "Rapeseed and sunflower seed are the heroes of this story. Not only do they provide essential nutritional benefits to margarine, these mighty European crops are also crucial to supporting sustainable farming in Europe."
+      }
+    },
+    {
+      "component": "BoxGrid",
+      "props": {
+        "items": [
+          {
+            "title": "Crop rotation",
+            "body": "Rapeseed is grown in rotation with cereals such as wheat and barley, breaking pest and disease cycles and improving soil structure. Sunflower is an excellent break crop too, and its deep taproot leaves the ground in good condition for the next cereal crop."
+          },
+          {
+            "title": "Pollinator habitat",
+            "body": "As a flowering crop producing iconic yellow fields in spring, rapeseed provides essential forage for bees. Sunflower is a major source of nectar and pollen during summer, when other forage is scarce."
+          },
+          {
+            "title": "European supply chain",
+            "body": "With rapeseed widely grown across Europe, margarines made with it have a short, traceable supply chain. Expanding sunflower cultivation across the EU reduces reliance on imports and strengthens supply resilience."
+          }
+        ]
+      }
+    },
+    {
+      "component": "Quote",
+      "props": {
+        "quote": "Modern margarine production is a remarkable example of food technology working in service of public health. The controlled crystallisation process, the precision blending, the reformulation away from trans fats — these are all outcomes of rigorous food science applied to a real-world nutritional challenge. The product that reaches the consumer today is safe, nutritious and the result of decades of continuous improvement.",
+        "attribution": "Prof. Koen Dewettinck, Food Technology, Ghent University"
+      }
+    },
+    {
+      "component": "Prose",
+      "props": {
+        "variant": "section",
+        "tone": "cream",
+        "eyebrow": "A Turning Point",
+        "heading": "The Industry That Reinvented Itself",
+        "body": "This is a story of how the industry listened to science and stepped up to solve its biggest problem. Yes, once upon a time margarine contained industrial trans fats — and the sector is proud of how it stepped up proactively, driven by science and commitment to consumers. There are three acts in this story."
+      }
+    },
+    {
+      "component": "BoxGrid",
+      "props": {
+        "items": [
+          {
+            "title": "Act One — The problem identified",
+            "body": "Research in the late 1980s found industrial trans fats — a by-product of partial hydrogenation — raised LDL and lowered HDL cholesterol, the worst combination for cardiovascular health. The sector jumped to action."
+          },
+          {
+            "title": "Act Two — Technology is the solution",
+            "body": "Margarine makers invested in full hydrogenation combined with interesterification and fractionation — creating the same margarine we know and love, without the trans fats of partial hydrogenation."
+          },
+          {
+            "title": "Act Three — Solved, then regulated",
+            "body": "A decade later, EU Regulation 2019/649 set a legal maximum on trans fats. The margarine sector already met the standard before it existed — regulation locked in what voluntary action had already achieved."
+          }
+        ]
+      }
+    },
+    {
+      "component": "Prose",
+      "props": {
+        "variant": "section",
+        "tone": "sage",
+        "heading": "Processing for Good",
+        "body": "The story of modern margarine is, above all, a story of responsible innovation. Today, European margarine is produced in clean facilities, from European plant oils, using processes that are transparent, regulated at every step, and continuously improved.\n\nThere is much debate about processing, but rather than asking if something is processed, we should first ask what the processing does — and whether that's good for us. When it comes to margarine, the answers are clear."
+      }
+    },
+    {
+      "component": "BoxGrid",
+      "props": {
+        "items": [
+          {
+            "title": "Emulsification",
+            "body": "Allows plant oils to be used as a spreadable everyday fat. Without it, you'd be choosing between unspreadable solid butter and liquid oil."
+          },
+          {
+            "title": "Reformulation",
+            "body": "The word might sound scary, but interesterification and fractionation eliminated industrial trans fats from margarine and made it healthier."
+          },
+          {
+            "title": "Fortification",
+            "body": "Common in foods like breakfast cereal — processing adds nutrients that are scarce in typical European diets, endorsed as national health policy in several EU states."
+          },
+          {
+            "title": "Crystallisation",
+            "body": "Controlled crystallisation produces the consistent, smooth texture that makes margarine practical to use every day."
+          }
+        ]
+      }
+    },
+    {
+      "component": "Prose",
+      "props": {
+        "variant": "card",
+        "tone": "paper",
+        "eyebrow": "A Common Misconception",
+        "heading": "Is Natural Always Better?",
+        "body": "It's understandable to think that natural automatically equals good, and processed equals bad — but this isn't always the case, as the evidence shows. The comparison between margarine and butter is a good example. The naturalistic fallacy — 'what is natural is therefore good' — is a cognitive shortcut that can lead to poor decisions when it comes to nutrition."
+      }
+    },
+    {
+      "component": "BoxGrid",
+      "props": {
+        "items": [
+          {
+            "title": "Natural ≠ low in saturated fat",
+            "body": "Coconut oil is entirely natural and minimally processed. It is also around 87% saturated fat — even higher than butter — with no clinical evidence of cardiovascular benefit. Its 'superfood' reputation is unfounded."
+          },
+          {
+            "title": "Natural ≠ safe",
+            "body": "Raw milk is natural and unprocessed, yet pasteurisation — a form of processing — was introduced because raw milk caused outbreaks of tuberculosis and other infections. The processing makes it safer, not worse."
+          },
+          {
+            "title": "The unprocessed assumption",
+            "body": "Tinned sardines, mackerel and tuna are widely recommended as excellent omega-3 sources, yet are classified as processed. The processing preserves the fish and makes it available affordably all year round."
+          },
+          {
+            "title": "Not all ultra-processed is unhealthy",
+            "body": "Margarine high in unsaturated fat is NOVA Group 4 (ultra-processed), yet fits a healthy diet. Plant sterol-enriched margarine is also Group 4, yet carries an EU-authorised cholesterol-lowering claim no unprocessed food can make."
+          }
+        ]
+      }
+    },
+    {
+      "component": "CTANext",
+      "props": {
+        "sub": "Next page",
+        "label": "Why Choose Margarine",
+        "href": "/benefits"
+      }
+    }
+  ]
+}

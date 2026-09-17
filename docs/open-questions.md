@@ -20,6 +20,9 @@ depart from the design export, and who signed them off) and **open questions**
 | 8 | Skip-to-content link and `<th scope>` on the Stats table added for accessibility | Proposed by the build, flagged |
 | 9 | Routes shortened from `content.json` ids: `/ingredients`, `/benefits`, `/planet`, `/professionals`, `/mythbusters` | Project owner, this build |
 | 10 | Content config at `src/content.config.ts` (Astro 7 Content Layer API), not `src/content/config.ts` as the requirements state | Forced by the framework version |
+| 11 | `GlossaryList` added as an 11th block type, so the Glossary stays a normal ordered-block page composing a Hero and CTANext from data rather than a hand-built template | Follows from deviations 1 and 2 |
+| 12 | Site chrome (`src/content/site.json`) is a plain import validated with Zod rather than a content collection — a single nested entry would otherwise need a one-item array or a three-way union every call site has to narrow. Decap edits it as a `file` collection either way | Proposed by the build, flagged |
+| 13 | The nav's link list is derived from the pages collection (title/route/order) rather than stored in `site.json`, so there is one source of truth for what pages exist | Proposed by the build, flagged |
 
 ---
 
@@ -98,3 +101,38 @@ placeholders.
 
 Identity line, blurb and legal labels are seeded as placeholders for the client
 to fill in via Decap.
+
+### 6. New copy written by this build — needs client sign-off
+
+None of the following comes from the design export. It exists because the
+Glossary page was added after the design was handed over, and because the site
+gained a footer. All of it is editable in Decap; it is seeded so the pages
+render, not because the wording is approved.
+
+| Where | String |
+|---|---|
+| Nav + page title | "Glossary" |
+| Glossary hero body | "The words that come up when people talk about margarine — what they mean, in plain language." |
+| Glossary photo slot | "Margarine ingredients, close up" |
+| Mythbusters callout eyebrow | "Terms Worth Knowing" |
+| Mythbusters callout body | "The terms that come up throughout this site — from ALA to trans fatty acids — are explained in the [glossary](/glossary)." |
+| Mythbusters CTA label | "Glossary" |
+| Footer blurb | "IMACE is the European Margarine Association." |
+| Footer legal labels | "Privacy statement", "Legal notice" — both pointing at imace.org pending real URLs |
+| Footer headings | "Pages", "Legal" |
+
+Reused from the export rather than invented: the glossary list heading ("Terms
+worth knowing") and the outbound CTA ("Stay in the loop" / "Visit IMACE.org"),
+which simply moved from Mythbusters to the Glossary page as the sequence's new
+final step.
+
+### 7. Glossary anchors are fixed from now on
+
+The ten `/glossary#<slug>` anchors were assigned once in
+`scripts/seed-content.mjs` and stored explicitly in each entry's frontmatter.
+They are deliberately not derived from the term text. Changing a `slug` after
+launch breaks any inbound link using it, so treat them as permanent:
+
+`ala` · `cholesterol` · `emulsifier` · `fractionation` ·
+`interesterification` · `ldl-cholesterol` · `nova` ·
+`plant-sterols-and-stanols` · `rspo` · `trans-fatty-acids`

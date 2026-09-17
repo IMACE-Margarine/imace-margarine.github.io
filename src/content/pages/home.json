@@ -1,0 +1,105 @@
+{
+  "title": "Home",
+  "route": "",
+  "order": 0,
+  "description": "The simple, delicious and nutritious staple in your fridge.",
+  "blocks": [
+    {
+      "component": "Hero",
+      "props": {
+        "headline": "Margarine",
+        "body": "The simple, delicious and nutritious staple in your fridge.\n\nMany of us have grown up with margarine on our toast. But have you ever wondered what margarine actually is? How is it made? And why is it good for us and the planet?\n\nWell, we're here to help you understand everything there is to know about margarine.",
+        "photoLabel": "Nature — a field of sunflowers or rapeseed in bloom"
+      }
+    },
+    {
+      "component": "Prose",
+      "props": {
+        "variant": "section",
+        "tone": "sage",
+        "eyebrow": "The Journey",
+        "heading": "This is the story of how margarine travels from farm to fork.",
+        "body": "Every tub, bottle and block begins its journey in a field; sunflowers turning towards the sun across European plains, rapeseed blooming golden-yellow in spring, soy growing across Eastern Europe and the Americas. From these crops, plant oils are pressed, refined and blended with care to create the kitchen staple you know and love."
+      }
+    },
+    {
+      "component": "MediaText",
+      "props": {
+        "eyebrow": "A Food With a Story",
+        "heading": "A food with a story",
+        "body": "Margarine was invented in 1869 in response to a challenge. Napoleon III of France organised a competition seeking an affordable, nutritious spread for the French army and the working classes. The winner was Hippolyte Mège-Mouriès, a French chemist, whose recipe blended animal fat, skimmed milk and water. He named it 'margarine', from the Greek word margarites, meaning pearl, inspired by its pearly, lustrous appearance.\n\nOver the 150 years that followed, margarine has evolved continuously, always guided by nutritional science and consumer needs.",
+        "timelineItems": [
+          {
+            "year": "1869",
+            "text": "First margarine recipe written by Hippolyte Mège-Mouriès in France — beef tallow, skimmed milk and water, offering affordable nutrition."
+          },
+          {
+            "year": "Around 1900",
+            "text": "Animal fats replaced by plant oils and fats. Margarine becomes the plant-rich food we recognise today."
+          },
+          {
+            "year": "1925",
+            "text": "Fortification with vitamins A and D begins, safeguarding household health, especially children's."
+          },
+          {
+            "year": "1960s",
+            "text": "Soft tub and liquid bottle formats arrive. The first low-fat (40%) margarine appears."
+          },
+          {
+            "year": "1990s",
+            "text": "The European sector leads a major voluntary reformulation, progressively eliminating trans fats."
+          },
+          {
+            "year": "2000s",
+            "text": "Plant sterol-enriched margarines receive an EU-authorised LDL cholesterol health claim."
+          },
+          {
+            "year": "2021",
+            "text": "EU regulation caps industrial trans fats at 2g/100g fat — European margarines already met this standard."
+          },
+          {
+            "year": "Today",
+            "text": "A nutritious, plant-rich food: fortified, virtually free of trans fats, and continuously improving."
+          }
+        ]
+      }
+    },
+    {
+      "component": "Carousel",
+      "props": {
+        "eyebrow": "Explore",
+        "heading": "Where would you like to start?",
+        "items": [
+          {
+            "title": "What's in Margarine",
+            "body": "Every ingredient in margarine is there for a reason: for taste, nutrition and function. Learn more about what makes margarine the product we know and love."
+          },
+          {
+            "title": "Why Choose Margarine",
+            "body": "What makes margarine so special is that it is delicious, nutritious and affordable for all. Learn more about why margarine is so good for us."
+          },
+          {
+            "title": "Margarine for the Planet",
+            "body": "The food we choose every day shapes both our health and that of the planet. Learn more about why margarine is part of the answer."
+          },
+          {
+            "title": "Margarine for Professionals",
+            "body": "Behind every great dish in a restaurant, hotel or factory is a chef who knows their ingredients inside out. Learn more about why margarine is trusted by professionals worldwide."
+          },
+          {
+            "title": "Margarine Mythbusters",
+            "body": "Margarine, the humble staple, has long been misunderstood. Learn everything there is to know so you can make an informed choice."
+          }
+        ]
+      }
+    },
+    {
+      "component": "CTANext",
+      "props": {
+        "sub": "Next page",
+        "label": "What's in Margarine",
+        "href": "/ingredients"
+      }
+    }
+  ]
+}

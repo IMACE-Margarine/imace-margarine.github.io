@@ -1,0 +1,180 @@
+import { defineCollection, z } from 'astro:content';
+import { glob } from 'astro/loaders';
+
+/* ---------------------------------------------------------------------------
+   Content schemas.
+
+   These mirror the prop contracts in requirements/design-export/components.md.
+   Where the export's own data contradicts that document, the data wins and the
+   difference is recorded in docs/open-questions.md.
+
+   Fields marked "markdown" are rendered through @astrojs/markdown-remark, which
+   is what allows body copy to carry links (notably to /glossary#<slug>). Every
+   other string is plain text.
+--------------------------------------------------------------------------- */
+
+const timelineItem = z.object({
+  year: z.string(),
+  text: z.string(),
+});
+
+const titleBody = z.object({
+  title: z.string(),
+  body: z.string(), // markdown
+});
+
+/* 2. Hero — full-bleed page header, once at the top of every page. */
+const hero = z.object({
+  eyebrow: z.string().optional(),
+  headline: z.string(),
+  body: z.string(), // markdown
+  photoLabel: z.string(),
+});
+
+/* 3. Prose — long-form reading block.
+   `dark` is part of the tone scale in components.md but unused in the export. */
+const prose = z.object({
+  variant: z.enum(['section', 'card', 'callout']),
+  tone: z.enum(['cream', 'sage', 'paper', 'dark']),
+  eyebrow: z.string().optional(),
+  heading: z.string().optional(),
+  body: z.string(), // markdown
+});
+
+/* 4. MediaText — text beside a photo, or beside a vertical timeline.
+   components.md lists photoLabel and reverse as plain props, but the export's
+   single instance carries neither: it is the timeline variant. Both are
+   optional here, and the refinement enforces that a block is one thing or the
+   other rather than silently rendering an empty column. */
+const mediaText = z
+  .object({
+    eyebrow: z.string().optional(),
+    heading: z.string(),
+    body: z.string(), // markdown
+    photoLabel: z.string().optional(),
+    timelineItems: z.array(timelineItem).min(1).optional(),
+    reverse: z.boolean().default(false),
+  })
+  .refine((v) => Boolean(v.photoLabel) !== Boolean(v.timelineItems), {
+    message: 'MediaText needs exactly one of photoLabel or timelineItems',
+  });
+
+/* 5. BoxGrid — colour-blocked grid; a box spans wide when its body is long. */
+const boxGrid = z.object({
+  eyebrow: z.string().optional(),
+  heading: z.string().optional(),
+  intro: z.string().optional(), // markdown
+  items: z.array(titleBody).min(1),
+});
+
+/* 6. Carousel — horizontal scroll-snap row of cards. */
+const carousel = z.object({
+  eyebrow: z.string().optional(),
+  heading: z.string().optional(),
+  items: z.array(titleBody).min(1),
+});
+
+/* 7. Quote — pull-quote band. `pending` is a real "not yet approved for
+   publish" state, not decoration. */
+const quote = z.object({
+  quote: z.string(),
+  attribution: z.string(),
+  pending: z.boolean().default(false),
+});
+
+/* 8. Stats — a labelled comparison table or a row of big-number tiles.
+   The two variants carry disjoint fields, so this is a union rather than one
+   object full of optionals: a `tiles` block cannot acquire stray table rows. */
+const stats = z.discriminatedUnion('variant', [
+  z.object({
+    variant: z.literal('table'),
+    eyebrow: z.string().optional(),
+    heading: z.string().optional(),
+    colA: z.string(),
+    colB: z.string(),
+    rows: z.array(z.object({ label: z.string(), a: z.string(), b: z.string() })).min(1),
+  }),
+  z.object({
+    variant: z.literal('tiles'),
+    eyebrow: z.string().optional(),
+    heading: z.string().optional(),
+    tiles: z.array(z.object({ value: z.string(), label: z.string() })).min(1),
+  }),
+]);
+
+/* 9. AudienceChooser — two-pill switch revealing one of two panels. */
+const audienceChooser = z.object({
+  intro: z.string(), // markdown
+  labelA: z.string(),
+  headingA: z.string(),
+  bodyA: z.string(), // markdown
+  labelB: z.string(),
+  headingB: z.string(),
+  bodyB: z.string(), // markdown
+});
+
+/* 10. CTANext — footer band linking to the next page in the sequence. */
+const ctaNext = z.object({
+  sub: z.string().default('Next'),
+  label: z.string(),
+  href: z.string(),
+});
+
+/* GlossaryList — not in the design export.
+   The Glossary is a required page with a bespoke layout (see deviations 1 and 2
+   in docs/open-questions.md). Modelling it as a block keeps the glossary page a
+   normal ordered-block page rather than a hand-built template, so it still
+   composes a Hero and a CTANext from data. It takes no items: the entries come
+   from the `glossary` collection below. */
+const glossaryList = z.object({
+  eyebrow: z.string().optional(),
+  heading: z.string().optional(),
+  intro: z.string().optional(), // markdown
+});
+
+/* Nav is deliberately absent. In the export it is blocks[0] on every page with
+   identical props; here it is site chrome, driven by src/content/site.json.
+   See deviation 7. */
+const block = z.discriminatedUnion('component', [
+  z.object({ component: z.literal('Hero'), props: hero }),
+  z.object({ component: z.literal('Prose'), props: prose }),
+  z.object({ component: z.literal('MediaText'), props: mediaText }),
+  z.object({ component: z.literal('BoxGrid'), props: boxGrid }),
+  z.object({ component: z.literal('Carousel'), props: carousel }),
+  z.object({ component: z.literal('Quote'), props: quote }),
+  z.object({ component: z.literal('Stats'), props: stats }),
+  z.object({ component: z.literal('AudienceChooser'), props: audienceChooser }),
+  z.object({ component: z.literal('CTANext'), props: ctaNext }),
+  z.object({ component: z.literal('GlossaryList'), props: glossaryList }),
+]);
+
+const pages = defineCollection({
+  loader: glob({ pattern: '*.json', base: './src/content/pages' }),
+  schema: z.object({
+    title: z.string(),
+    /* The URL path, without slashes. Empty string is the home page.
+       Set once and stored explicitly — never derived from `title`, so renaming
+       a page in Decap cannot silently change its URL and break inbound links.
+       Named `route` rather than `slug` because the glob loader treats a `slug`
+       field as an override for the entry id. */
+    route: z.string(),
+    /* Position in the nav and in the CTANext chain. */
+    order: z.number().int(),
+    /* Meta description. Seeded from the hero's opening sentence; editable. */
+    description: z.string().optional(),
+    blocks: z.array(block).min(1),
+  }),
+});
+
+const glossary = defineCollection({
+  loader: glob({ pattern: '*.md', base: './src/content/glossary' }),
+  schema: z.object({
+    term: z.string(),
+    /* The anchor target, as /glossary#<slug>. Set once at seed time and then
+       fixed: deriving it from `term` would mean that editing a term's wording
+       silently breaks every link pointing at the old anchor. */
+    slug: z.string(),
+  }),
+});
+
+export const collections = { pages, glossary };

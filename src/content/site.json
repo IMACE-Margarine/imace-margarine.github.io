@@ -1,0 +1,39 @@
+{
+  "nav": {
+    "openLabel": "Open site menu",
+    "closeLabel": "Close menu",
+    "footline": "Margarine — an IMACE site"
+  },
+  "hero": {
+    "wordmark": "Margarine",
+    "scrollCue": "Scroll",
+    "photoPrefix": "Photo —"
+  },
+  "carousel": {
+    "previousLabel": "Previous",
+    "nextLabel": "Next"
+  },
+  "audienceChooser": {
+    "question": "Are you…?"
+  },
+  "a11y": {
+    "skipToContent": "Skip to content"
+  },
+  "footer": {
+    "identity": "IMACE",
+    "blurb": "IMACE is the European Margarine Association.",
+    "pagesHeading": "Pages",
+    "legalHeading": "Legal",
+    "legal": [
+      {
+        "label": "Privacy statement",
+        "href": "https://www.imace.org/"
+      },
+      {
+        "label": "Legal notice",
+        "href": "https://www.imace.org/"
+      }
+    ],
+    "copyright": "© {year} IMACE"
+  }
+}
