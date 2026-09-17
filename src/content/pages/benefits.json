@@ -145,9 +145,8 @@
       }
     },
     {
-      "component": "Stats",
+      "component": "StatsTable",
       "props": {
-        "variant": "table",
         "colA": "Butter",
         "colB": "Margarine",
         "rows": [
@@ -210,9 +209,8 @@
       }
     },
     {
-      "component": "Stats",
+      "component": "StatsTiles",
       "props": {
-        "variant": "tiles",
         "tiles": [
           {
             "value": "7–12%",

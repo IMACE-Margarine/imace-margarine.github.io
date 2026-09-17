@@ -23,6 +23,8 @@ depart from the design export, and who signed them off) and **open questions**
 | 11 | `GlossaryList` added as an 11th block type, so the Glossary stays a normal ordered-block page composing a Hero and CTANext from data rather than a hand-built template | Follows from deviations 1 and 2 |
 | 12 | Site chrome (`src/content/site.json`) is a plain import validated with Zod rather than a content collection — a single nested entry would otherwise need a one-item array or a three-way union every call site has to narrow. Decap edits it as a `file` collection either way | Proposed by the build, flagged |
 | 13 | The nav's link list is derived from the pages collection (title/route/order) rather than stored in `site.json`, so there is one source of truth for what pages exist | Proposed by the build, flagged |
+| 14 | `Stats` split into two block types, `StatsTable` and `StatsTiles`, instead of one component with a `variant` prop. Both render through a single `Stats.astro` — it is a content-modelling split, not a second component | Project owner, this build |
+| 15 | The Glossary page has no Hero. Every other page opens with a full-bleed 88vh photo band; a reference page reached from `/glossary#<slug>` links should not put a screen-height header in front of the list. `GlossaryList` carries the heading and intro | Project owner, this build |
 
 ---
 
@@ -112,8 +114,7 @@ render, not because the wording is approved.
 | Where | String |
 |---|---|
 | Nav + page title | "Glossary" |
-| Glossary hero body | "The words that come up when people talk about margarine — what they mean, in plain language." |
-| Glossary photo slot | "Margarine ingredients, close up" |
+| Glossary intro | "The words that come up when people talk about margarine — what they mean, in plain language." |
 | Mythbusters callout eyebrow | "Terms Worth Knowing" |
 | Mythbusters callout body | "The terms that come up throughout this site — from ALA to trans fatty acids — are explained in the [glossary](/glossary)." |
 | Mythbusters CTA label | "Glossary" |
@@ -136,3 +137,36 @@ launch breaks any inbound link using it, so treat them as permanent:
 `ala` · `cholesterol` · `emulsifier` · `fractionation` ·
 `interesterification` · `ldl-cholesterol` · `nova` ·
 `plant-sterols-and-stanols` · `rspo` · `trans-fatty-acids`
+
+---
+
+## Decap CMS notes
+
+Confirmed against the Decap docs while modelling the content:
+
+- A `list` widget takes `types` (all object widgets) and a `typeKey`, which
+  defaults to `type` and is renameable. `typeKey: component` reproduces the
+  `{component, props}` shape the content already uses.
+- Collections support `json`, `yaml`, `toml` and four frontmatter variants. The
+  editing UI is identical across them, so the choice of JSON is about git
+  history and hand-editing, not about the CMS. **Pages stay JSON.**
+- **Decap has no conditional field visibility.** A field cannot be shown or
+  hidden based on another field's value. This is what drove deviation 14.
+
+### Still exposed to the same limitation: MediaText
+
+`MediaText` has the same disjoint-variant shape as Stats did — `photoLabel` for
+the photo column, `timelineItems` for the timeline column — and a Zod refinement
+enforcing exactly one of them. Decap will show both fields together, and an
+editor filling both or neither gets a failed build rather than an inline error.
+
+Left as-is deliberately: there is exactly one MediaText block in the whole site,
+it is the timeline variant, and the photo variant is never used. If a second one
+is ever added, split it the same way as Stats.
+
+### Sync between `config.yml` and the Zod schemas
+
+Nothing enforces this automatically — the schemas validate content at build
+time, and Decap validates its own required fields in the browser, but the two
+definitions are written by hand and can drift. Worth revisiting in step 8:
+generating `config.yml` from the schemas would remove the class of bug entirely.

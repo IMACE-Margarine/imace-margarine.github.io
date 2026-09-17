@@ -82,25 +82,33 @@ const quote = z.object({
   pending: z.boolean().default(false),
 });
 
-/* 8. Stats — a labelled comparison table or a row of big-number tiles.
-   The two variants carry disjoint fields, so this is a union rather than one
-   object full of optionals: a `tiles` block cannot acquire stray table rows. */
-const stats = z.discriminatedUnion('variant', [
-  z.object({
-    variant: z.literal('table'),
-    eyebrow: z.string().optional(),
-    heading: z.string().optional(),
-    colA: z.string(),
-    colB: z.string(),
-    rows: z.array(z.object({ label: z.string(), a: z.string(), b: z.string() })).min(1),
-  }),
-  z.object({
-    variant: z.literal('tiles'),
-    eyebrow: z.string().optional(),
-    heading: z.string().optional(),
-    tiles: z.array(z.object({ value: z.string(), label: z.string() })).min(1),
-  }),
-]);
+/* 8. Stats — a labelled comparison table, or a row of big-number tiles.
+
+   components.md models this as one component with a `variant` prop, but the
+   two variants share no fields at all. They are split into two block types
+   here so that Decap can offer them as separate entries in its block menu,
+   each showing only its own fields.
+
+   Decap has no conditional field visibility: a single Stats type would render
+   colA, colB, rows and tiles together, and an editor filling the wrong ones
+   would see no error until the next build failed with a Zod message they
+   cannot act on. Splitting makes that state impossible to create.
+
+   Both still render through one Stats.astro — this is a content-modelling
+   split, not a second component. Deviation 14. */
+const statsTable = z.object({
+  eyebrow: z.string().optional(),
+  heading: z.string().optional(),
+  colA: z.string(),
+  colB: z.string(),
+  rows: z.array(z.object({ label: z.string(), a: z.string(), b: z.string() })).min(1),
+});
+
+const statsTiles = z.object({
+  eyebrow: z.string().optional(),
+  heading: z.string().optional(),
+  tiles: z.array(z.object({ value: z.string(), label: z.string() })).min(1),
+});
 
 /* 9. AudienceChooser — two-pill switch revealing one of two panels. */
 const audienceChooser = z.object({
@@ -142,7 +150,8 @@ const block = z.discriminatedUnion('component', [
   z.object({ component: z.literal('BoxGrid'), props: boxGrid }),
   z.object({ component: z.literal('Carousel'), props: carousel }),
   z.object({ component: z.literal('Quote'), props: quote }),
-  z.object({ component: z.literal('Stats'), props: stats }),
+  z.object({ component: z.literal('StatsTable'), props: statsTable }),
+  z.object({ component: z.literal('StatsTiles'), props: statsTiles }),
   z.object({ component: z.literal('AudienceChooser'), props: audienceChooser }),
   z.object({ component: z.literal('CTANext'), props: ctaNext }),
   z.object({ component: z.literal('GlossaryList'), props: glossaryList }),

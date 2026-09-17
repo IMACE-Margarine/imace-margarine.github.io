@@ -113,6 +113,15 @@ function convertBlock(block) {
   if (block.component === 'CTANext' && HREFS[props.href]) {
     props.href = HREFS[props.href];
   }
+
+  /* Stats splits into two block types so Decap can show each variant's fields
+     on their own; `variant` is then redundant with the component name.
+     See deviation 14. */
+  if (block.component === 'Stats') {
+    const { variant, ...rest } = props;
+    return { component: variant === 'table' ? 'StatsTable' : 'StatsTiles', props: rest };
+  }
+
   return { component: block.component, props };
 }
 
@@ -129,9 +138,8 @@ const firstSentence = (text) => (text.trim().match(/^.*?[.!?](?=\s|$)/s)?.[0] ??
 const NEW_COPY = {
   glossaryNavLabel: 'Glossary',
   glossaryTitle: 'Glossary',
-  glossaryHeroBody:
+  glossaryIntro:
     'The words that come up when people talk about margarine — what they mean, in plain language.',
-  glossaryPhotoLabel: 'Margarine ingredients, close up',
   mythbustersCalloutEyebrow: 'Terms Worth Knowing',
   mythbustersCalloutBody:
     'The terms that come up throughout this site — from ALA to trans fatty acids — are explained in the [glossary](/glossary).',
@@ -206,24 +214,25 @@ source.pages.forEach((page, index) => {
 });
 
 /* The glossary page: a normal ordered-block page, with GlossaryList standing in
-   for the entries so the layout stays data-driven like every other page. */
+   for the entries so the layout stays data-driven like every other page.
+
+   Deliberately has NO Hero. Every other page opens with a full-bleed 88vh photo
+   band, but the glossary is a reference page — you arrive at it from a
+   /glossary#<slug> link wanting one definition, and a screen-height header
+   before the list is exactly what makes a glossary unscannable. GlossaryList
+   carries the page heading and intro instead. */
 pages.push({
   file: 'glossary',
   data: {
     title: NEW_COPY.glossaryTitle,
     route: 'glossary',
     order: source.pages.length,
-    description: NEW_COPY.glossaryHeroBody,
+    description: NEW_COPY.glossaryIntro,
     blocks: [
       {
-        component: 'Hero',
-        props: {
-          headline: NEW_COPY.glossaryTitle,
-          body: NEW_COPY.glossaryHeroBody,
-          photoLabel: NEW_COPY.glossaryPhotoLabel,
-        },
+        component: 'GlossaryList',
+        props: { heading: NEW_COPY.glossaryTitle, intro: NEW_COPY.glossaryIntro },
       },
-      { component: 'GlossaryList', props: { heading: 'Terms worth knowing' } },
       { component: 'CTANext', props: outboundCta },
     ],
   },
