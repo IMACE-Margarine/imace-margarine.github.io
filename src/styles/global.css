@@ -1,20 +1,29 @@
 @import "tailwindcss";
 
-/* ---------------------------------------------------------------------------
+/* ===========================================================================
    Design tokens — the single source of truth for the whole site.
-   Values transcribed from requirements/design-export/tokens/tokens.css and
-   expressed as Tailwind v4 theme variables, so every token is reachable as a
-   utility class and nothing needs hand-written CSS.
 
-   Still to land (step 2): the fluid type scale and the design's custom
-   breakpoints (640 / 1024 / 1440 for the carousel, 760 for the BoxGrid reflow).
---------------------------------------------------------------------------- */
+   Transcribed from requirements/design-export/ and expressed as Tailwind v4
+   theme variables, so every token is reachable as a utility class and the
+   project needs no hand-written CSS rules.
+
+   Each --text-* token carries its size, line-height, weight and (where the
+   design has one) letter-spacing, so a single `text-eyebrow` sets all four
+   and call sites stay free of arbitrary values.
+   =========================================================================== */
+
 @theme {
-  /* Typefaces, wired to the CSS variables Astro's Fonts API emits in <head>. */
+  /* -------------------------------------------------------------------------
+     Typefaces — wired to the CSS variables Astro's Fonts API emits in <head>.
+     ------------------------------------------------------------------------- */
   --font-sans: var(--font-inter);
   --font-serif: var(--font-noto-serif);
 
-  /* Palette */
+  /* -------------------------------------------------------------------------
+     Palette — verbatim from tokens.css.
+     The hairline border (--line, verdigris-ink at 14%) is written as
+     border-verdigris-ink/14 at the call site, so it stays visibly derived.
+     ------------------------------------------------------------------------- */
   --color-verdigris: #576238;     /* primary */
   --color-verdigris-ink: #2c331d; /* body text, dark backgrounds */
   --color-shadow: #8d844d;        /* primary */
@@ -24,7 +33,113 @@
   --color-sage-tint: #eef1e2;     /* derived bg */
   --color-paper: #fffdf8;         /* derived bg */
 
-  /* The hairline border (--line in the export) is verdigris-ink at 14%.
-     Written as border-verdigris-ink/14 at the call site rather than as its own
-     colour token, so it stays visibly derived from the ink. */
+  /* -------------------------------------------------------------------------
+     Breakpoints.
+     The design uses 640 / 1024 / 1440 for the carousel's 1/2/3/4-up steps and
+     760 for the BoxGrid single-column reflow. 640 and 1024 are already
+     Tailwind's `sm` and `lg` exactly. 1440 is added as `wide` — named rather
+     than numbered, because calling it `3xl` would sort it below the default
+     `2xl` (1536) and read as larger than it is.
+
+     760 deliberately uses the default `md` (768px) instead of its own
+     breakpoint: an 8px difference in where a grid reflows is imperceptible,
+     and it keeps the system to one custom breakpoint.
+     ------------------------------------------------------------------------- */
+  --breakpoint-wide: 90rem; /* 1440px */
+
+  /* -------------------------------------------------------------------------
+     Type scale.
+
+     Tailwind's default size scale (text-xs … text-9xl) is cleared below, so
+     these tokens are the only font sizes available and type can't drift to an
+     off-system value by accident. Each token carries size, line-height, weight
+     and (where the design has one) letter-spacing, so `text-eyebrow` sets all
+     four at once.
+
+     The export has 34 type declarations; they reduce to these 11 tokens plus a
+     handful of genuinely one-off values written at their single call site.
+     Declarations are merged only where the size differs by =<1px at matching
+     line-height and weight — imperceptible at these sizes. Anything larger is
+     a design change and is left alone.
+
+     Merged here:
+       11px 600, tracking .08/.14/.18em, + th 12px/700  -> --text-micro
+       13px 600, tracking .16/.22em,     + .attr 14px   -> --text-eyebrow
+       18px/1.3 700 + .car-card h3 19px/1.3 700         -> --text-card
+       17px/1.7 + .bg-intro /1.65 + .mt-body 16px/1.7   -> --text-body
+       14.5px /1.55, /1.6, /1.5                         -> --text-note
+
+     Left inline at their one call site (see each component):
+       .mark-lg 72px · .tile .val 44px · .choicepanel h3 24px
+       .q 22px · .tyear 20px
+       blockquote.pending 20px · th,td 15px/1.5 · .pill 15px/1 600
+       .footline 13px/1.5 500 · .choicepanel p 15.5px/1.7
+     ------------------------------------------------------------------------- */
+  --text-*: initial;
+
+  /* Display — Noto Serif ................................................... */
+
+  /* .hero h1 */
+  --text-hero: clamp(40px, 6vw, 84px);
+  --text-hero--line-height: 1.02;
+  --text-hero--font-weight: 900;
+
+  /* h2 — every section heading */
+  --text-h2: clamp(26px, 3vw, 40px);
+  --text-h2--line-height: 1.2;
+  --text-h2--font-weight: 900;
+
+  /* blockquote — note weight 400, see docs/open-questions.md.
+     The `pending` state overrides size and adds italic. */
+  --text-quote: 26px;
+  --text-quote--line-height: 1.5;
+  --text-quote--font-weight: 400;
+
+  /* .lbl — CTANext's next-page label */
+  --text-cta: 26px;
+  --text-cta--line-height: 1.15;
+  --text-cta--font-weight: 700;
+
+  /* .box h3 and .car-card h3 — card and box titles */
+  --text-card: 18px;
+  --text-card--line-height: 1.3;
+  --text-card--font-weight: 700;
+
+  /* Body — Inter ........................................................... */
+
+  /* .link — nav panel link */
+  --text-navlink: clamp(24px, 4vw, 38px);
+  --text-navlink--line-height: 1.12;
+  --text-navlink--font-weight: 600;
+  --text-navlink--letter-spacing: -0.01em;
+
+  /* .hero p, .ac-intro — intro copy */
+  --text-lead: 18px;
+  --text-lead--line-height: 1.6;
+  --text-lead--font-weight: 400;
+
+  /* .body, .bg-intro, .mt-body — long-form reading copy */
+  --text-body: 17px;
+  --text-body--line-height: 1.7;
+  --text-body--font-weight: 400;
+
+  /* .ttext, .box p, .car-card p, .tile .lbl — short supporting copy */
+  --text-note: 14.5px;
+  --text-note--line-height: 1.55;
+  --text-note--font-weight: 400;
+
+  /* .eyebrow — the label the "mark" device sits before.
+     Also .word (tracking-[.22em]) and .attr (tracking-[.05em]). */
+  --text-eyebrow: 13px;
+  --text-eyebrow--line-height: 1;
+  --text-eyebrow--font-weight: 600;
+  --text-eyebrow--letter-spacing: 0.16em;
+
+  /* .photolabel, .photo span — caption chips.
+     Also .sub (tracking-[.14em]), .scrollcue span (tracking-[.18em])
+     and th (font-bold). */
+  --text-micro: 11px;
+  --text-micro--line-height: 1;
+  --text-micro--font-weight: 600;
+  --text-micro--letter-spacing: 0.08em;
 }
