@@ -1,0 +1,48 @@
+---
+import { Font } from 'astro:assets';
+import '../styles/global.css';
+
+interface Props {
+  title: string;
+  description?: string;
+}
+
+const { title, description } = Astro.props;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+---
+
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" href="/favicon.ico" />
+    <link rel="canonical" href={canonical} />
+    <meta name="generator" content={Astro.generator} />
+
+    <title>{title}</title>
+    {description && <meta name="description" content={description} />}
+
+    {/* Preload only the faces that render above the fold on every page (the
+        Hero's headline, intro copy and eyebrow). The remaining weights and the
+        latin-ext subset load on demand — preloading all 15 files would put 15
+        requests at top priority and hurt LCP. */}
+    <Font
+      cssVariable="--font-inter"
+      preload={[
+        { weight: 400 },
+        { weight: 600 },
+      ]}
+    />
+    <Font cssVariable="--font-noto-serif" preload={[{ weight: 900 }]} />
+
+    <!-- Analytics placeholder. No provider is wired up in this phase; a script
+         tag goes here (or is passed into the "analytics" slot) when one is
+         chosen. Kept empty deliberately — see the requirements. -->
+    <slot name="analytics" />
+  </head>
+
+  <body class="bg-ecru font-sans text-verdigris-ink antialiased">
+    <slot />
+  </body>
+</html>

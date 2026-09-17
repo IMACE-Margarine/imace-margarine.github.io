@@ -1,0 +1,30 @@
+@import "tailwindcss";
+
+/* ---------------------------------------------------------------------------
+   Design tokens — the single source of truth for the whole site.
+   Values transcribed from requirements/design-export/tokens/tokens.css and
+   expressed as Tailwind v4 theme variables, so every token is reachable as a
+   utility class and nothing needs hand-written CSS.
+
+   Still to land (step 2): the fluid type scale and the design's custom
+   breakpoints (640 / 1024 / 1440 for the carousel, 760 for the BoxGrid reflow).
+--------------------------------------------------------------------------- */
+@theme {
+  /* Typefaces, wired to the CSS variables Astro's Fonts API emits in <head>. */
+  --font-sans: var(--font-inter);
+  --font-serif: var(--font-noto-serif);
+
+  /* Palette */
+  --color-verdigris: #576238;     /* primary */
+  --color-verdigris-ink: #2c331d; /* body text, dark backgrounds */
+  --color-shadow: #8d844d;        /* primary */
+  --color-dandelion: #ffd95e;     /* accent — the "mark" colour */
+  --color-gold-deep: #e8ab2e;     /* derived accent, highlights */
+  --color-ecru: #f0eadc;          /* secondary bg, light text on dark */
+  --color-sage-tint: #eef1e2;     /* derived bg */
+  --color-paper: #fffdf8;         /* derived bg */
+
+  /* The hairline border (--line in the export) is verdigris-ink at 14%.
+     Written as border-verdigris-ink/14 at the call site rather than as its own
+     colour token, so it stays visibly derived from the ink. */
+}

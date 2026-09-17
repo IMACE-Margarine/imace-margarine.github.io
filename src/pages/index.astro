@@ -1,17 +1,33 @@
 ---
+// TEMPORARY smoke test for step 1 (tooling). Replaced in step 6 by the real
+// Home page rendered from the content collections.
+import BaseLayout from '../layouts/BaseLayout.astro';
 
+const swatches = [
+  ['verdigris', 'bg-verdigris text-ecru'],
+  ['verdigris-ink', 'bg-verdigris-ink text-ecru'],
+  ['shadow', 'bg-shadow text-ecru'],
+  ['dandelion', 'bg-dandelion text-verdigris-ink'],
+  ['gold-deep', 'bg-gold-deep text-verdigris-ink'],
+  ['ecru', 'bg-ecru text-verdigris-ink'],
+  ['sage-tint', 'bg-sage-tint text-verdigris-ink'],
+  ['paper', 'bg-paper text-verdigris-ink'],
+] as const;
 ---
 
-<html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro</title>
-	</head>
-	<body>
-		<h1>Astro</h1>
-	</body>
-</html>
+<BaseLayout title="Tooling smoke test — Margarine">
+  <main class="mx-auto flex max-w-3xl flex-col gap-8 p-16">
+    <h1 class="font-serif text-5xl font-black">Noto Serif, 900</h1>
+    <p class="font-serif text-2xl">Noto Serif, 400 — the pull-quote weight.</p>
+    <p class="text-lg">Inter 400. <span class="font-medium">500.</span>
+      <span class="font-semibold">600.</span> <span class="font-bold">700.</span></p>
+
+    <div class="grid grid-cols-2 gap-3 sm:grid-cols-4">
+      {swatches.map(([name, cls]) => (
+        <div class={`rounded-2xl border border-verdigris-ink/14 p-4 text-xs font-semibold ${cls}`}>
+          {name}
+        </div>
+      ))}
+    </div>
+  </main>
+</BaseLayout>

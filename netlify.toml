@@ -1,0 +1,10 @@
+[build]
+  command = "pnpm build"
+  publish = "dist"
+
+[build.environment]
+  NODE_VERSION = "24"
+
+# Static site: every route is prerendered, so no adapter or redirect rules are
+# needed yet. Decap's admin route and Identity/git-gateway wiring are a later
+# phase and deliberately absent.
