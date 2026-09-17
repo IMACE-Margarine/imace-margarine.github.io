@@ -2,7 +2,12 @@
 /* Maps a page's ordered {component, props} list onto components.
 
    Adding a page is data, not code. Adding a block *type* means three edits: the
-   Zod union in src/content.config.ts, a component, and an arm here. */
+   Zod union in src/content.config.ts, a component, and a line here.
+
+   A block carrying an `anchor` gets a zero-height target rendered just before
+   it, so in-page links can point at any block without every component having to
+   accept an id. scroll-mt clears the fixed nav toggle, which would otherwise
+   sit on top of whatever you just jumped to. */
 import type { CollectionEntry } from 'astro:content';
 import Hero from './blocks/Hero.astro';
 import Prose from './blocks/Prose.astro';
@@ -24,30 +29,20 @@ const { blocks } = Astro.props;
 ---
 
 {
-  blocks.map((block) => {
-    switch (block.component) {
-      case 'Hero':
-        return <Hero {...block.props} />;
-      case 'Prose':
-        return <Prose {...block.props} />;
-      case 'MediaText':
-        return <MediaText {...block.props} />;
-      case 'BoxGrid':
-        return <BoxGrid {...block.props} />;
-      case 'Carousel':
-        return <Carousel {...block.props} />;
-      case 'Quote':
-        return <Quote {...block.props} />;
-      case 'StatsTable':
-        return <StatsTable {...block.props} />;
-      case 'StatsTiles':
-        return <StatsTiles {...block.props} />;
-      case 'AudienceChooser':
-        return <AudienceChooser {...block.props} />;
-      case 'CTANext':
-        return <CTANext {...block.props} />;
-      case 'GlossaryList':
-        return <GlossaryList {...block.props} />;
-    }
-  })
+  blocks.map((block) => (
+    <>
+      {block.anchor && <div id={block.anchor} class="scroll-mt-24" />}
+      {block.component === 'Hero' && <Hero {...block.props} />}
+      {block.component === 'Prose' && <Prose {...block.props} />}
+      {block.component === 'MediaText' && <MediaText {...block.props} />}
+      {block.component === 'BoxGrid' && <BoxGrid {...block.props} />}
+      {block.component === 'Carousel' && <Carousel {...block.props} />}
+      {block.component === 'Quote' && <Quote {...block.props} />}
+      {block.component === 'StatsTable' && <StatsTable {...block.props} />}
+      {block.component === 'StatsTiles' && <StatsTiles {...block.props} />}
+      {block.component === 'AudienceChooser' && <AudienceChooser {...block.props} />}
+      {block.component === 'CTANext' && <CTANext {...block.props} />}
+      {block.component === 'GlossaryList' && <GlossaryList {...block.props} />}
+    </>
+  ))
 }

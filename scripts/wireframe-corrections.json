@@ -1,0 +1,50 @@
+{
+  "_source": "requirements/MARGARINE - WIREFRAMES.docx — PAGE FIVE: MARGARINE FOR PROFESSIONALS",
+  "_why": "The design export's content.json collapsed two whole page sections into the AudienceChooser's bodyA/bodyB panels. The wireframe (paras 395-398) specifies the two buttons as jump links: the first to the section that follows, the second to 'Margarine in Professional Kitchens' — 'section later in this page'. Restoring the sections at their wireframe positions is what makes those links mean anything.",
+  "_paragraphs": "intro/items for 'food ingredient' from 404-416; 'professional kitchens' from 464-477",
+  "foodIngredient": {
+    "heading": "Margarine as a Food Ingredient",
+    "body": "Margarine fats are used across a wide range of industrial food categories. In each case, the fat is not just a nutritional component, it is a functional one, shaping the texture, structure, appearance and shelf life of the finished product.",
+    "items": [
+      {
+        "title": "Laminated dough products",
+        "body": "This is where margarine excels. Croissants, pains au chocolat, Danish pastries and puff pastry cases all depend on a fat that can be sheeted into thin, even layers between dough without melting, tearing or leaking during the repeated folding and rolling of the lamination process. Specialist lamination margarines are made precisely for this, with a melting point, workability range and crystal structure calibrated to the specific dough type and production process.\n\nThe result is the characteristic layered crumb and flaky exterior that consumers expect, delivered consistently, batch after batch, at any volume."
+      },
+      {
+        "title": "Biscuits, cookies and crackers",
+        "body": "In short-dough biscuit production, fat controls the spread, snap and quality of the finished product. The fat coats flour particles, limiting gluten development and producing the characteristic short, crumbly texture of a good biscuit."
+      },
+      {
+        "title": "Cakes, muffins and sponge products",
+        "body": "In cake production, the fat must aerate efficiently during the creaming or batter stage, incorporating air bubbles that expand during baking to give the cake its volume and light crumb. Aeration margarines are formulated to optimise this process, delivering consistent volume and crumb structure at high production speeds."
+      },
+      {
+        "title": "Filled chocolates and confectionery fillings",
+        "body": "Margarines with carefully selected fractionated and interesterified fats are widely used in confectionery fillings, pralines and compound coatings. The precise control of melting point and crystal form ensures the right melt-in-the-mouth sensation, bloom resistance and shelf stability, critical quality parameters for premium confectionery."
+      },
+      {
+        "title": "Enriched breads and morning goods",
+        "body": "A small addition of fat to bread dough improves crumb softness, extends shelf life and enhances eating quality. In brioche, milk bread, burger buns and other enriched doughs, margarine adds richness and a tender crumb. Its neutral flavour allows the bread's own character to come through clearly."
+      }
+    ]
+  },
+  "professionalKitchens": {
+    "heading": "Margarine in Professional Kitchens",
+    "body": "Behind every great dish in a restaurant, hotel or catering kitchen is a chef who knows their ingredients inside out. Margarine is a trusted tool in that kitchen: consistent, versatile, functional and increasingly aligned with the demand for plant-based, lower saturated fat options.\n\nThis section is for foodservice professionals, HoReCa operators, catering managers and culinary teams who want to understand what margarine can do in a professional setting.\n\nProfessional kitchens operate at speed, scale and precision. Every ingredient must perform reliably, batch after batch, service after service. Margarine delivers exactly that: consistent quality, predictable behaviour under heat, and the versatility to work across an enormous range of dishes.",
+    "photoLabel": "cooks in professional kitchen",
+    "items": [
+      {
+        "title": "Sauces and roux",
+        "body": "Margarine is an excellent base for the classic French mother sauces. In a béchamel, the fat coats the flour particles evenly before liquid is added, preventing lumps and ensuring a smooth, glossy sauce. In a velouté, it provides the clean, neutral fat base that lets the stock flavour speak for itself. For a soubise, espagnole or any reduction-based sauce, margarine performs with the same reliability as butter,  and with a lower saturated fat content in the finished dish.\n\nA professional-grade margarine with 80% fat content behaves very similarly to butter in sauce work. The flavour profile is slightly milder, which some chefs find an advantage, as it allows other ingredients in the dish to shine."
+      },
+      {
+        "title": "Sautéing, frying and finishing",
+        "body": "Liquid margarine is well suited to the frying and sautéing demands of a professional kitchen. It heats evenly, gives food an attractive golden colour, and does not burn as quickly as whole butter. For delicate fish, scallops, or vegetables that need a clean, even sear, this matters.\n\nAs a finishing fat, a quality soft margarine provides the richness and gloss without the saturated fat of butter."
+      },
+      {
+        "title": "Pastry and patisserie",
+        "body": "In the patisserie kitchen, margarine's functional properties come to the fore even more. Professional-grade lamination margarines are specifically engineered for this purpose: they maintain their workability across a range of working temperatures, produce consistent lift and flakiness, and perform reliably across large batch sizes, something that can be harder to guarantee with butter."
+      }
+    ]
+  }
+}

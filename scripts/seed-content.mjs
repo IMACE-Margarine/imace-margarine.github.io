@@ -35,6 +35,28 @@ const force = process.argv.includes('--force');
 
 const source = JSON.parse(readFileSync(join(here, 'content.json'), 'utf8'));
 
+/* Content restored from the original wireframes, where the design export's
+   content.json lost it. See that file's own _why field. */
+const corrections = JSON.parse(readFileSync(join(here, 'wireframe-corrections.json'), 'utf8'));
+
+const ANCHOR_FOOD_INGREDIENT = 'margarine-as-a-food-ingredient';
+const ANCHOR_PROFESSIONAL_KITCHENS = 'margarine-in-professional-kitchens';
+
+/** A Prose section plus its BoxGrid, restored from the wireframe. */
+const restoredSection = (section, anchor, tone) => [
+  {
+    anchor,
+    component: 'Prose',
+    props: { variant: 'section', tone, heading: section.heading, body: toMarkdown(section.body) },
+  },
+  {
+    component: 'BoxGrid',
+    props: {
+      items: section.items.map((i) => ({ title: i.title, body: toMarkdown(i.body) })),
+    },
+  },
+];
+
 /* ---------------------------------------------------------------------------
    Routes. Shortened from the export's page ids — the whole site is about
    margarine, so repeating the word in every URL earns nothing. Stored
@@ -110,11 +132,20 @@ function convertBlock(block) {
   if (MARKDOWN_ITEM_FIELDS.includes(block.component) && Array.isArray(props.items)) {
     props.items = props.items.map((i) => ({ ...i, body: toMarkdown(i.body) }));
   }
-  /* The two audience sections are anchor targets; ids are assigned once here
-     rather than derived from the labels. See deviation 6. */
+  /* AudienceChooser keeps only its labels and the anchors they jump to. The
+     export folded both audience sections' copy into bodyA/bodyB; those sections
+     are restored to their wireframe positions below instead. */
   if (block.component === 'AudienceChooser') {
-    props.anchorA = 'food-manufacturer';
-    props.anchorB = 'foodservice';
+    return {
+      component: 'AudienceChooser',
+      props: {
+        intro: toMarkdown(props.intro),
+        labelA: props.labelA,
+        anchorA: ANCHOR_FOOD_INGREDIENT,
+        labelB: props.labelB,
+        anchorB: ANCHOR_PROFESSIONAL_KITCHENS,
+      },
+    };
   }
 
   if (block.component === 'CTANext' && HREFS[props.href]) {
@@ -205,6 +236,28 @@ source.pages.forEach((page, index) => {
     }
 
     blocks.push(convertBlock(block));
+
+    /* Restore the two sections the export collapsed into AudienceChooser
+       panels, at the positions the wireframe puts them: the food-ingredient
+       section immediately after the chooser, and the professional-kitchens
+       section further down, after "Want to Work With Us?" and before the
+       Chef's Note quote. */
+    if (page.id === 'margarine-for-professionals') {
+      if (block.component === 'AudienceChooser') {
+        blocks.push(
+          ...restoredSection(corrections.foodIngredient, ANCHOR_FOOD_INGREDIENT, 'paper')
+        );
+      }
+      if (block.component === 'Prose' && block.props.eyebrow === 'Want to Work With Us?') {
+        blocks.push(
+          ...restoredSection(
+            corrections.professionalKitchens,
+            ANCHOR_PROFESSIONAL_KITCHENS,
+            'sage'
+          )
+        );
+      }
+    }
   }
 
   const heroBody = page.blocks.find((b) => b.component === 'Hero')?.props.body ?? '';

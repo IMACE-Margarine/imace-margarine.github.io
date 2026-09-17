@@ -1,19 +1,16 @@
 ---
-/* 9. AudienceChooser — a signpost for two audiences.
-   Used once, on /professionals, to serve food-manufacturer and chef readers
-   from one page.
+/* 9. AudienceChooser — a signpost to two audience sections.
+   Used once, at the top of /professionals.
 
-   components.md describes a two-pill switch revealing one of two panels. Both
-   sections are rendered instead, and the pills are in-page anchor links
-   (deviation 6). With only one panel visible at a time you can never see the
-   two together, and the manufacturer copy reads much like the chef copy until
-   both headings are on screen at once. Rendering both also means no
-   JavaScript, no hidden content, in-page search that works, and both sections
-   visible to crawlers.
+   The wireframe (MARGARINE - WIREFRAMES.docx, paras 395-398) specifies a
+   question and two buttons that take you to "the section relevant to you", the
+   second being "a section later in this page". The design export instead folded
+   both sections' copy into panels inside this block — which is why both
+   audiences read alike and neither button led anywhere. The sections are now
+   ordinary blocks at their wireframe positions, and this is purely the
+   signpost that points at them.
 
-   Anchors come from content, assigned once, so editing a label cannot break a
-   link pointing at the old one. */
-import Eyebrow from '../ui/Eyebrow.astro';
+   No state, no JavaScript: two links. */
 import RichText from '../ui/RichText.astro';
 import { site } from '../../lib/site';
 import { BAND_X } from '../../lib/layout';
@@ -22,59 +19,40 @@ interface Props {
   intro: string;
   labelA: string;
   anchorA: string;
-  headingA: string;
-  bodyA: string;
   labelB: string;
   anchorB: string;
-  headingB: string;
-  bodyB: string;
 }
 
-const {
-  intro,
-  labelA, anchorA, headingA, bodyA,
-  labelB, anchorB, headingB, bodyB,
-} = Astro.props;
+const { intro, labelA, anchorA, labelB, anchorB } = Astro.props;
 
 const audiences = [
-  { label: labelA, anchor: anchorA, heading: headingA, body: bodyA },
-  { label: labelB, anchor: anchorB, heading: headingB, body: bodyB },
+  { label: labelA, anchor: anchorA },
+  { label: labelB, anchor: anchorB },
 ];
-
-const pill =
-  'cursor-pointer rounded-full border-2 border-verdigris-ink px-7.5 py-4 text-[15px]/none font-semibold text-verdigris-ink no-underline transition-colors hover:bg-verdigris-ink hover:text-ecru focus-visible:outline-2 focus-visible:outline-offset-2 motion-reduce:transition-none';
 ---
 
 <section class:list={[BAND_X, 'w-full bg-sage-tint py-12 md:py-18']}>
-  <div class="mx-auto flex max-w-240 flex-col items-center gap-7">
-    <RichText content={intro} class="max-w-170 text-center text-lead opacity-90" />
+  <nav
+    class="mx-auto flex max-w-240 flex-col items-center gap-7 text-center"
+    aria-label={site.audienceChooser.question}
+  >
+    <RichText content={intro} class="max-w-170 text-lead opacity-90" />
 
-    <nav class="flex flex-col items-center gap-6" aria-label={site.audienceChooser.question}>
-      <p class="font-serif text-[22px]/none font-black">{site.audienceChooser.question}</p>
-      <ul class="flex flex-wrap justify-center gap-4">
-        {
-          audiences.map((audience) => (
-            <li>
-              <a href={`#${audience.anchor}`} class={pill}>
-                {audience.label}
-              </a>
-            </li>
-          ))
-        }
-      </ul>
-    </nav>
+    <p class="font-serif text-[22px]/none font-black">{site.audienceChooser.question}</p>
 
-    {
-      audiences.map((audience) => (
-        <article
-          id={audience.anchor}
-          class="flex w-full max-w-205 scroll-mt-24 flex-col gap-3 rounded-[20px] border border-verdigris-ink/14 bg-paper p-8 md:px-11 md:py-10"
-        >
-          <Eyebrow text={audience.label} />
-          <h2 class="font-serif text-[24px]/[1.25] font-black">{audience.heading}</h2>
-          <RichText content={audience.body} class="text-[15.5px]/[1.7] opacity-92" />
-        </article>
-      ))
-    }
-  </div>
+    <ul class="flex flex-wrap justify-center gap-4">
+      {
+        audiences.map((audience) => (
+          <li>
+            <a
+              href={`#${audience.anchor}`}
+              class="inline-flex cursor-pointer rounded-full border-2 border-verdigris-ink px-7.5 py-4 text-[15px]/none font-semibold text-verdigris-ink no-underline transition-colors hover:bg-verdigris-ink hover:text-ecru focus-visible:outline-2 focus-visible:outline-offset-2 motion-reduce:transition-none"
+            >
+              {audience.label}
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </nav>
 </section>

@@ -15,7 +15,7 @@ depart from the design export, and who signed them off) and **open questions**
 | 3 | Site-wide footer added — absent from the design export entirely | Project owner, this build |
 | 4 | Carousel arrows step one card at a time, not ~90% of track width as `components.md` specifies | Project owner, this build |
 | 5 | Body copy is markdown-rendered rather than `white-space: pre-line` | Project owner, this build |
-| 6 | AudienceChooser renders both audience sections and uses the two pills as in-page anchor links, rather than the switch revealing one panel that `components.md` describes. With one panel hidden the two are never visible together, and the manufacturer copy reads much like the chef copy until both headings are on screen. Also means no JavaScript, working in-page search, and both sections visible to crawlers | Project owner, this build |
+| 6 | AudienceChooser is a signpost holding only two labels and the anchors they jump to. The two audience sections are ordinary blocks at their wireframe positions — not panels inside the block. This restores what the wireframe actually specifies; see open question 8 | Project owner, this build |
 | 7 | Nav lifted out of each page's block list into the layout (identical props on all 6 pages; leaving it deletable per-page is a content-modelling hazard) | Proposed by the build, flagged |
 | 8 | Skip-to-content link and `<th scope>` on the Stats table added for accessibility | Proposed by the build, flagged |
 | 9 | Routes shortened from `content.json` ids: `/ingredients`, `/benefits`, `/planet`, `/professionals`, `/mythbusters` | Project owner, this build |
@@ -143,6 +143,62 @@ launch breaks any inbound link using it, so treat them as permanent:
 `plant-sterols-and-stanols` · `rspo` · `trans-fatty-acids`
 
 ---
+
+## URGENT — `content.json` is a lossy conversion of the wireframes
+
+### 8. What went wrong on /professionals
+
+The original wireframe (`requirements/MARGARINE - WIREFRAMES.docx`, paras
+395-398) specifies the page opening with "Are you?" and two buttons:
+
+> A food manufacturer, product developer or R&D specialist
+> A foodservice professional, HoReCa operator, catering manager or culinary team
+> member **(section later in this page)**
+> By clicking the button it will lead you to the section relevant to you
+
+And at para 463, before "Margarine in Professional Kitchens":
+
+> [Highlighting section to link to. Can we make this like the opening of the site
+> but on the same page?]
+
+The design export's `content.json` collapsed **both whole page sections** —
+"Margarine as a Food Ingredient" with its five sub-sections, and "Margarine in
+Professional Kitchens" with its three — into `bodyA`/`bodyB` panels inside the
+AudienceChooser block. Eight sub-sections of copy were lost, and the second
+button pointed at a panel sitting immediately beside the first rather than at a
+section further down the page.
+
+**Fixed.** Both sections are restored from the wireframe at their specified
+positions, and the buttons are jump links. The restored copy is checked in at
+`scripts/wireframe-corrections.json` with its provenance.
+
+**Still outstanding:** the wireframe asks for the Professional Kitchens section
+to be treated "like the opening of the site but on the same page" — i.e. a
+hero-like full-bleed band with a photo (para 468, "cooks in professional
+kitchen"), mid-page. It currently renders as a standard Prose section. Building
+that needs a Hero variant with a non-h1 heading level, which is a design
+decision rather than a conversion fix.
+
+### 9. The same conversion loss affects other pages
+
+Comparing the wireframe against the seeded content turns up ~107 wireframe
+headings with no counterpart. Many are noise — photo directions, source URLs,
+and items merely reworded ("Natural does not mean safe" became "Natural ≠
+safe"). But at least one other case is real content loss:
+
+**Home — the five-step journey is missing entirely.** The wireframe has "The
+Journey" introducing farm-to-fork, then five steps: **The Field · The Press ·
+The Blend · The Magic · The Table**, each with body copy (paras 33-42).
+`content.json` keeps the introduction and drops all five steps, so the page
+currently promises a journey it never shows. The wireframe notes "[I propose
+designed icons to guide through the journey]", so this may have been deferred
+as bespoke artwork — but nothing in the export's scope notes says so, and the
+copy itself is simply gone.
+
+**Decision needed:** whether to audit all six pages against the wireframe and
+restore what was lost, or treat `content.json` as the agreed scope and accept
+the export as-is. The requirements name `content.json` as the content source of
+truth, so this is a scope change either way.
 
 ## Decap CMS notes
 

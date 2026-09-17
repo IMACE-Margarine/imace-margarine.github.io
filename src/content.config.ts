@@ -110,29 +110,23 @@ const statsTiles = z.object({
   tiles: z.array(z.object({ value: z.string(), label: z.string() })).min(1),
 });
 
-/* 9. AudienceChooser — a signpost for two audiences.
+/* 9. AudienceChooser — a signpost to two audience sections.
 
-   components.md describes a switch that reveals one of two panels. Both
-   sections are rendered instead, with the two pills as in-page anchor links
-   (deviation 6). Hiding one audience's content behind a toggle meant the two
-   were never visible together, so a reader could not tell which one they were
-   looking at — and the manufacturer copy reads much like the chef copy until
-   you can see both headings at once. It also keeps both sections readable
-   without JavaScript, searchable in-page, and present for crawlers.
+   The wireframe (MARGARINE - WIREFRAMES.docx, paras 395-398) specifies this as
+   a question and two buttons that jump to "the section relevant to you", the
+   second being "a section later in this page". The design export instead
+   collapsed both sections' copy into panels inside this block, which is why the
+   two audiences read alike and neither button went anywhere meaningful.
 
-   Anchors are stored explicitly rather than derived from the labels, for the
-   same reason as the glossary slugs: editing a label should not silently break
-   a link pointing at the old anchor. */
+   It carries no body copy at all now — only the two labels and the anchors they
+   point at. The sections themselves are ordinary blocks in the page, at their
+   wireframe positions. Deviation 6. */
 const audienceChooser = z.object({
   intro: z.string(), // markdown
   labelA: z.string(),
   anchorA: z.string(),
-  headingA: z.string(),
-  bodyA: z.string(), // markdown
   labelB: z.string(),
   anchorB: z.string(),
-  headingB: z.string(),
-  bodyB: z.string(), // markdown
 });
 
 /* 10. CTANext — footer band linking to the next page in the sequence. */
@@ -157,18 +151,24 @@ const glossaryList = z.object({
 /* Nav is deliberately absent. In the export it is blocks[0] on every page with
    identical props; here it is site chrome, driven by src/content/site.json.
    See deviation 7. */
+/* Any block may be given an anchor, making it the target of an in-page link.
+   Stored beside `props` rather than inside them, so it works for every block
+   type and can never collide with a component's own prop names.
+
+   Like the glossary slugs, anchors are set explicitly and never derived from a
+   heading: editing the wording of a heading must not silently break a link. */
 const block = z.discriminatedUnion('component', [
-  z.object({ component: z.literal('Hero'), props: hero }),
-  z.object({ component: z.literal('Prose'), props: prose }),
-  z.object({ component: z.literal('MediaText'), props: mediaText }),
-  z.object({ component: z.literal('BoxGrid'), props: boxGrid }),
-  z.object({ component: z.literal('Carousel'), props: carousel }),
-  z.object({ component: z.literal('Quote'), props: quote }),
-  z.object({ component: z.literal('StatsTable'), props: statsTable }),
-  z.object({ component: z.literal('StatsTiles'), props: statsTiles }),
-  z.object({ component: z.literal('AudienceChooser'), props: audienceChooser }),
-  z.object({ component: z.literal('CTANext'), props: ctaNext }),
-  z.object({ component: z.literal('GlossaryList'), props: glossaryList }),
+  z.object({ anchor: z.string().optional(), component: z.literal('Hero'), props: hero }),
+  z.object({ anchor: z.string().optional(), component: z.literal('Prose'), props: prose }),
+  z.object({ anchor: z.string().optional(), component: z.literal('MediaText'), props: mediaText }),
+  z.object({ anchor: z.string().optional(), component: z.literal('BoxGrid'), props: boxGrid }),
+  z.object({ anchor: z.string().optional(), component: z.literal('Carousel'), props: carousel }),
+  z.object({ anchor: z.string().optional(), component: z.literal('Quote'), props: quote }),
+  z.object({ anchor: z.string().optional(), component: z.literal('StatsTable'), props: statsTable }),
+  z.object({ anchor: z.string().optional(), component: z.literal('StatsTiles'), props: statsTiles }),
+  z.object({ anchor: z.string().optional(), component: z.literal('AudienceChooser'), props: audienceChooser }),
+  z.object({ anchor: z.string().optional(), component: z.literal('CTANext'), props: ctaNext }),
+  z.object({ anchor: z.string().optional(), component: z.literal('GlossaryList'), props: glossaryList }),
 ]);
 
 const pages = defineCollection({
