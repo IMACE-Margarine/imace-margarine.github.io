@@ -12,13 +12,6 @@
    and call sites stay free of arbitrary values.
    =========================================================================== */
 
-/* `anim:` — utilities that apply only once a script has marked the document as
-   animating. The layout sets data-anim on <html> in the head, and only when the
-   reader has not asked for reduced motion, so the hidden half of a reveal never
-   exists for someone without JavaScript or without motion. Reveal state is
-   data-shown, which outweighs this by one attribute. */
-@custom-variant anim (&:where([data-anim] *));
-
 @theme {
   /* -------------------------------------------------------------------------
      Typefaces — wired to the CSS variables Astro's Fonts API emits in <head>.

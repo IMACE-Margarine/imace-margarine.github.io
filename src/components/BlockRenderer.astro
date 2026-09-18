@@ -26,27 +26,12 @@ interface Props {
 }
 
 const { blocks } = Astro.props;
-
-/* Reveal on scroll: a band fades up as it comes into view, once.
-
-   The hidden half is written with the `anim:` variant, so it only exists when
-   the script in the layout has said motion is wanted — without JavaScript, or
-   with prefers-reduced-motion, these classes compile to nothing that applies
-   and every band is simply visible.
-
-   The opening Hero is excluded. It is the largest contentful paint on every
-   page and holds the h1; fading it in delays the one thing the reader came
-   for. */
-const REVEAL =
-  'transition duration-500 ease-out anim:opacity-0 anim:translate-y-3 ' +
-  'anim:data-shown:translate-y-0 anim:data-shown:opacity-100';
 ---
 
 {
   blocks.map((block) => (
     <>
       {block.anchor && <div id={block.anchor} class="scroll-mt-24" />}
-      <div data-reveal={block.component === 'Hero' ? undefined : ''} class={block.component === 'Hero' ? undefined : REVEAL}>
       {block.component === 'Hero' && <Hero {...block.props} />}
       {block.component === 'Prose' && <Prose {...block.props} />}
       {block.component === 'MediaText' && <MediaText {...block.props} />}
@@ -58,7 +43,6 @@ const REVEAL =
       {block.component === 'AudienceChooser' && <AudienceChooser {...block.props} />}
       {block.component === 'CTANext' && <CTANext {...block.props} />}
       {block.component === 'GlossaryList' && <GlossaryList {...block.props} />}
-      </div>
     </>
   ))
 }

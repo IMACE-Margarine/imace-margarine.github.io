@@ -33,23 +33,6 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
     <Font cssVariable="--font-inter" preload={[{ weight: 400 }, { weight: 600 }]} />
     <Font cssVariable="--font-noto-serif" preload={[{ weight: 900 }]} />
 
-    {/* Set before the body paints, so a band that reveals on scroll is never
-        drawn and then hidden. Absent this attribute the `anim:` utilities match
-        nothing, which is exactly what someone with JavaScript off or with
-        prefers-reduced-motion should get: no motion, and nothing invisible. */}
-    <script is:inline>
-      if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
-        var root = document.documentElement;
-        root.dataset.anim = '';
-        /* If the observer below never reports for duty, drop the attribute and
-           every band is simply visible. A page that hides copy until a script
-           says otherwise is a page that can lose the copy. */
-        setTimeout(function () {
-          if (!('animReady' in root.dataset)) delete root.dataset.anim;
-        }, 2000);
-      }
-    </script>
-
     <!-- Analytics placeholder. No provider is wired up in this phase; a script
          tag goes here (or is passed into the "analytics" slot) when one is
          chosen. Kept empty deliberately — see the requirements. -->
@@ -74,37 +57,5 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
     <div data-nav-outside>
       <Footer />
     </div>
-
-    <script>
-      /* One observer for every band on the page. A band reveals once and is
-         then forgotten — re-animating on the way back up is the thing that
-         makes a page feel like it is fighting the reader. */
-      const bands = document.querySelectorAll<HTMLElement>('[data-reveal]');
-      const show = (el: HTMLElement) => (el.dataset.shown = '');
-
-      /* Tells the failsafe in the head that the reveal is in hand. */
-      document.documentElement.dataset.animReady = '';
-
-      if ('IntersectionObserver' in window) {
-        const observer = new IntersectionObserver(
-          (entries) => {
-            for (const entry of entries) {
-              if (!entry.isIntersecting) continue;
-              show(entry.target as HTMLElement);
-              observer.unobserve(entry.target);
-            }
-          },
-          /* Start the fade once the band is a little way in, rather than the
-             instant its first pixel crosses the edge. */
-          { rootMargin: '0px 0px -10% 0px' }
-        );
-        bands.forEach((band) => observer.observe(band));
-      } else {
-        bands.forEach(show);
-      }
-
-      /* A printed page has no scrolling, so nothing would ever reveal. */
-      window.addEventListener('beforeprint', () => bands.forEach(show));
-    </script>
   </body>
 </html>
