@@ -1,31 +1,25 @@
 #!/usr/bin/env node
 /**
- * Seeds src/content/ from the design export.
+ * Seeds src/content/ from the client's wireframe.
  *
  *   pnpm seed          # writes any files that don't exist yet
  *   pnpm seed --force  # overwrites existing files
  *
- * The seed data lives beside this script in ./content.json, a copy of the
- * design export's file, so seeding is reproducible from a clean checkout and
- * doesn't depend on requirements/ (which is gitignored).
+ * The wireframe text IS the final copy. Every customer-facing paragraph in
+ * requirements/MARGARINE - WIREFRAMES.docx must appear on the site verbatim:
+ * nothing cut, nothing summarised. `pnpm verify:copy` asserts exactly that.
  *
- * After the first run, src/content/ is the source of truth — this script is
- * not part of the build, and re-running it without --force will not clobber
- * edits made in Decap.
+ * Content comes from scripts/wireframe-content.json (produced by
+ * scripts/extract-wireframe.mjs and checked in, so seeding is reproducible
+ * without the 11 MB source document). The design export's content.json is no
+ * longer a content source: it was a condensed draft carrying about half the
+ * copy, and rebuilding from the wireframe is what this replaces.
  *
- * What it does beyond copying:
- *   - drops the Nav block from every page (it is site chrome; deviation 7)
- *   - rewrites *.html hrefs to real routes
- *   - converts body copy from plain text to markdown (bullets become a list)
- *   - lifts the Mythbusters glossary carousel into the glossary collection and
- *     replaces that block with a callout pointing at /glossary (deviation 2)
- *   - repoints the Mythbusters CTA at /glossary and gives the new glossary
- *     page the outbound CTA that used to end the sequence
- *   - extracts chrome strings into site.json, so no UI string is typed into a
- *     component template
+ * After the first run src/content/ is the source of truth — this script is not
+ * part of the build, and without --force it will not clobber Decap edits.
  */
 
-import { readFileSync, writeFileSync, mkdirSync, existsSync } from 'node:fs';
+import { readFileSync, writeFileSync, mkdirSync, existsSync, rmSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -33,342 +27,337 @@ const here = dirname(fileURLToPath(import.meta.url));
 const root = join(here, '..');
 const force = process.argv.includes('--force');
 
-const source = JSON.parse(readFileSync(join(here, 'content.json'), 'utf8'));
+const wireframe = JSON.parse(readFileSync(join(here, 'wireframe-content.json'), 'utf8'));
+const section = (pageId, i) => wireframe.pages.find((p) => p.id === pageId).sections[i];
 
-/* Content restored from the original wireframes, where the design export's
-   content.json lost it. See that file's own _why field. */
-const corrections = JSON.parse(readFileSync(join(here, 'wireframe-corrections.json'), 'utf8'));
+/* --------------------------------------------------------------- the pages */
 
-const ANCHOR_FOOD_INGREDIENT = 'margarine-as-a-food-ingredient';
-const ANCHOR_PROFESSIONAL_KITCHENS = 'margarine-in-professional-kitchens';
-
-/** A Prose section plus its BoxGrid, restored from the wireframe. */
-const restoredSection = (section, anchor, tone) => [
-  {
-    anchor,
-    component: 'Prose',
-    props: { variant: 'section', tone, heading: section.heading, body: toMarkdown(section.body) },
-  },
-  {
-    component: 'BoxGrid',
-    props: {
-      items: section.items.map((i) => ({ title: i.title, body: toMarkdown(i.body) })),
-    },
-  },
+const PAGES = [
+  { id: 'home',          title: 'Home',                        route: '',              next: { label: "What's in Margarine",        href: '/ingredients' } },
+  { id: 'ingredients',   title: "What's in Margarine",         route: 'ingredients',   next: { label: 'Why Choose Margarine',       href: '/benefits' } },
+  { id: 'benefits',      title: 'Why Choose Margarine',        route: 'benefits',      next: { label: 'Margarine for the Planet',   href: '/planet' } },
+  { id: 'planet',        title: 'Margarine for the Planet',    route: 'planet',        next: { label: 'Margarine for Professionals', href: '/professionals' } },
+  { id: 'professionals', title: 'Margarine for Professionals', route: 'professionals', next: { label: 'Margarine Mythbusters',      href: '/mythbusters' } },
+  { id: 'mythbusters',   title: 'Margarine Mythbusters',       route: 'mythbusters',   next: { label: 'Glossary',                   href: '/glossary' } },
 ];
 
-/* ---------------------------------------------------------------------------
-   Routes. Shortened from the export's page ids — the whole site is about
-   margarine, so repeating the word in every URL earns nothing. Stored
-   explicitly on each page so renaming a title never moves a URL.
---------------------------------------------------------------------------- */
-const ROUTES = {
-  home: '',
-  'whats-in-margarine': 'ingredients',
-  'why-choose-margarine': 'benefits',
-  'margarine-for-the-planet': 'planet',
-  'margarine-for-professionals': 'professionals',
-  'margarine-mythbusters': 'mythbusters',
+/* Sections whose heading is really the first item of a list, not a section
+   title — "Plant oils" heading a grid of the other nine ingredients, and so on.
+   Listed explicitly: no rule separates these from a genuine heading with an
+   intro without getting several of them wrong. */
+const FOLD_HEADING_INTO_ITEMS = new Set([
+  'ingredients:1',   // the ten things in every tub
+  'ingredients:3',   // the five core oils
+  'benefits:5',      // vitamins A, D and E
+  'planet:5',        // sustainable sourcing certifications
+  'planet:9',        // packaging formats
+  'planet:10',       // reducing waste
+  'professionals:3', // what makes industrial margarine work
+  'professionals:9', // margarine in professional kitchens
+  'professionals:12',// functional advantages
+]);
+
+const ANCHORS = {
+  'professionals:1': 'margarine-as-a-food-ingredient',
+  'professionals:8': 'margarine-in-professional-kitchens',
 };
 
-/** The export's hrefs are filenames; map them onto real routes. */
-const HREFS = {
-  'Home.html': '/',
-  'WhatsInMargarine.html': '/ingredients',
-  'WhyChoose.html': '/benefits',
-  'Planet.html': '/planet',
-  'Professionals.html': '/professionals',
-  'Mythbusters.html': '/mythbusters',
-};
+/* ------------------------------------------------------------- conversion */
 
-/* Glossary anchors, assigned once here and then fixed. Deliberately NOT
-   derived from the term text: if they were, editing a term's wording in Decap
-   would silently break every /glossary#<slug> link pointing at the old one. */
-const GLOSSARY_SLUGS = {
-  'ALA — Alpha-linolenic acid': 'ala',
-  Cholesterol: 'cholesterol',
-  Emulsifier: 'emulsifier',
-  Fractionation: 'fractionation',
-  Interesterification: 'interesterification',
-  'LDL cholesterol': 'ldl-cholesterol',
-  NOVA: 'nova',
-  'Plant sterols & stanols': 'plant-sterols-and-stanols',
-  RSPO: 'rspo',
-  'Trans fatty acids (TFA)': 'trans-fatty-acids',
-};
-
-/* ---------------------------------------------------------------------------
-   Text -> markdown.
-
-   The export's copy is plain text held together by \n\n and rendered with
-   white-space: pre-line. Blank-line-separated paragraphs are already valid
-   markdown, so the only real conversion is the bullet list on the Planet page.
-   Checked across all 51 blocks: no other markdown-significant characters
-   appear, so nothing needs escaping.
---------------------------------------------------------------------------- */
-const toMarkdown = (text) =>
-  text
+/**
+ * The wireframe's copy is plain text. Two conversions, both minimal:
+ * bullet characters become real list markup, and anything else markdown would
+ * read as a list marker is escaped so it renders as the client wrote it —
+ * "1. Hydrogenation" must stay "1. Hydrogenation", not become a list item that
+ * drops the number from the text.
+ */
+const md = (lines) =>
+  (Array.isArray(lines) ? lines : [lines])
+    .join('\n\n')
     .split('\n')
-    .map((line) => (line.startsWith('• ') ? `- ${line.slice(2)}` : line))
+    .map((l) =>
+      l.startsWith('• ')
+        ? `- ${l.slice(2)}`
+        : l.replace(/^(\s*)(\d+)\.(\s)/, '$1$2\\.$3').replace(/^(\s*)([*+-])(\s)/, '$1\\$2$3')
+    )
     .join('\n')
     .trim();
 
-/** Fields that hold prose, per component. Everything else stays plain text. */
-const MARKDOWN_FIELDS = {
-  Hero: ['body'],
-  Prose: ['body'],
-  MediaText: ['body'],
-  BoxGrid: ['intro'],
-  AudienceChooser: ['intro', 'bodyA', 'bodyB'],
-};
-/** Components whose `items` array carries a markdown `body` per item. */
-const MARKDOWN_ITEM_FIELDS = ['BoxGrid', 'Carousel'];
+/** Body copy plus any source citations the wireframe prints under a section. */
+const bodyOf = (sec) => md([...sec.body, ...sec.sources]);
 
-function convertBlock(block) {
-  const props = { ...block.props };
-  for (const field of MARKDOWN_FIELDS[block.component] ?? []) {
-    if (typeof props[field] === 'string') props[field] = toMarkdown(props[field]);
+const items = (list) => list.map((i) => ({ title: i.title, body: md(i.body) }));
+
+let toneFlip = 0;
+const nextTone = () => (toneFlip++ % 2 === 0 ? 'paper' : 'sage');
+
+function sectionToBlocks(pageId, index, sec) {
+  const key = `${pageId}:${index}`;
+  const anchor = ANCHORS[key];
+  const withAnchor = (block) => (anchor ? { anchor, ...block } : block);
+  const grid = () => ({ component: 'BoxGrid', props: { items: items(sec.items) } });
+
+  /* A photo direction wins over the prose layouts: it reaches the page as the
+     caption naming the shot the placeholder stands in for, which only the
+     text-beside-photo component renders. */
+  if (sec.photo && (sec.render === 'section' || sec.render === 'card')) {
+    const blocks = [withAnchor({
+      component: 'MediaText',
+      props: { heading: sec.heading ?? '', body: bodyOf(sec), photoLabel: sec.photo },
+    })];
+    if (sec.items.length) blocks.push(grid());
+    return blocks;
   }
-  if (MARKDOWN_ITEM_FIELDS.includes(block.component) && Array.isArray(props.items)) {
-    props.items = props.items.map((i) => ({ ...i, body: toMarkdown(i.body) }));
+
+  switch (sec.render) {
+    /* A testimonial the client has not yet cleared for publication. */
+    case 'quote-pending':
+      return [{
+        component: 'Quote',
+        props: { quote: sec.heading, attribution: 'Quote to be confirmed', pending: true },
+      }];
+
+    /* Pull quotes: the quote itself, then its attribution. */
+    case 'quote': {
+      const lines = [...sec.body, ...sec.items.map((i) => i.title)];
+      return [{ component: 'Quote', props: { quote: lines[0], attribution: lines[1] ?? '' } }];
+    }
+
+    case 'callout':
+      return [{
+        component: 'Prose',
+        props: { variant: 'callout', tone: 'cream', eyebrow: sec.calloutTitle, body: bodyOf(sec) },
+      }];
+
+    /* The home page's history timeline. */
+    case 'timeline':
+      return [{
+        component: 'MediaText',
+        props: {
+          heading: sec.heading,
+          body: md(sec.body),
+          timelineItems: sec.items.map((i) => ({ year: i.title, text: md(i.body) })),
+        },
+      }];
+
+    /* The home page's quick links to the other pages. */
+    case 'carousel':
+      return [{
+        component: 'Carousel',
+        props: { items: items([{ title: sec.heading, body: sec.body }, ...sec.items]) },
+      }];
+
+    case 'card': {
+      const blocks = [withAnchor({
+        component: 'Prose',
+        props: {
+          variant: 'card',
+          tone: nextTone(),
+          ...(sec.heading ? { heading: sec.heading } : {}),
+          body: bodyOf(sec),
+        },
+      })];
+      if (sec.items.length) blocks.push(grid());
+      return blocks;
+    }
+
+    default:
+      break;
   }
-  /* AudienceChooser keeps only its labels and the anchors they jump to. The
-     export folded both audience sections' copy into bodyA/bodyB; those sections
-     are restored to their wireframe positions below instead. */
-  if (block.component === 'AudienceChooser') {
-    return {
-      component: 'AudienceChooser',
+
+  /* Everything else: a prose section, plus a grid when it has sub-sections. */
+  const folded = FOLD_HEADING_INTO_ITEMS.has(key);
+  const list = folded ? [{ title: sec.heading, body: [...sec.body, ...sec.sources] }, ...sec.items] : sec.items;
+
+  const blocks = [];
+  if (!folded && (sec.heading || sec.body.length)) {
+    blocks.push(withAnchor({
+      component: 'Prose',
       props: {
-        intro: toMarkdown(props.intro),
-        labelA: props.labelA,
-        anchorA: ANCHOR_FOOD_INGREDIENT,
-        labelB: props.labelB,
-        anchorB: ANCHOR_PROFESSIONAL_KITCHENS,
+        variant: 'section',
+        tone: nextTone(),
+        ...(sec.heading ? { heading: sec.heading } : {}),
+        body: bodyOf(sec),
       },
-    };
+    }));
   }
-
-  if (block.component === 'CTANext' && HREFS[props.href]) {
-    props.href = HREFS[props.href];
+  if (list.length) {
+    const g = { component: 'BoxGrid', props: { items: items(list) } };
+    blocks.push(blocks.length ? g : withAnchor(g));
   }
-
-  /* Stats splits into two block types so Decap can show each variant's fields
-     on their own; `variant` is then redundant with the component name.
-     See deviation 14. */
-  if (block.component === 'Stats') {
-    const { variant, ...rest } = props;
-    return { component: variant === 'table' ? 'StatsTable' : 'StatsTiles', props: rest };
-  }
-
-  return { component: block.component, props };
+  return blocks;
 }
 
-/** First sentence of the hero copy, as a starting meta description. */
-const firstSentence = (text) => (text.trim().match(/^.*?[.!?](?=\s|$)/s)?.[0] ?? '').trim();
-
-/* ---------------------------------------------------------------------------
-   New copy introduced by this build.
-
-   None of it comes from the export. It exists because the Glossary page was
-   added after the design was handed over. Flagged in docs/open-questions.md
-   as needing client sign-off.
---------------------------------------------------------------------------- */
-const NEW_COPY = {
-  glossaryNavLabel: 'Glossary',
-  glossaryTitle: 'Glossary',
-  glossaryIntro:
-    'The words that come up when people talk about margarine — what they mean, in plain language.',
-  mythbustersCalloutEyebrow: 'Terms Worth Knowing',
-  mythbustersCalloutBody:
-    'The terms that come up throughout this site — from ALA to trans fatty acids — are explained in the [glossary](/glossary).',
-  mythbustersCtaLabel: 'Glossary',
-  footerBlurb: 'IMACE is the European Margarine Association.',
-  footerLegal: [
-    { label: 'Privacy statement', href: 'https://www.imace.org/' },
-    { label: 'Legal notice', href: 'https://www.imace.org/' },
-  ],
+/* The butter-vs-margarine comparison is a Word table, which flattens into a run
+   of cells when the document is read as paragraphs. Transcribed here. */
+const COMPARISON_TABLE = {
+  component: 'StatsTable',
+  props: {
+    colA: 'Butter',
+    colB: 'Margarine',
+    rows: [
+      { label: 'Saturated Fat', a: '~63% of total fat', b: '30% and less in modern soft tub margarine.' },
+      { label: 'Cholesterol', a: 'present in butter', b: 'absent in margarine (plant-based)' },
+      { label: 'Trans Fat', a: 'between 2.6 % to 6.8 % of total fatty acids in butter, varying with season and country of origin.', b: 'effectively zero in modern European margarine' },
+      { label: 'Vitamin A & D', a: 'present in butter naturally but at more variable levels.', b: 'rich in margarines due to fortification' },
+    ],
+  },
 };
 
 /* ------------------------------------------------------------------ build */
 
+const firstSentence = (t) => (t.trim().match(/^.*?[.!?](?=\s|$)/s)?.[0] ?? '').trim();
+
 const pages = [];
 const glossaryEntries = [];
-let outboundCta = null; // the "Visit IMACE.org" band, moved to the glossary page
 
-source.pages.forEach((page, index) => {
-  const route = ROUTES[page.id];
-  if (route === undefined) throw new Error(`No route mapped for page id "${page.id}"`);
-
+for (const page of PAGES) {
+  const secs = wireframe.pages.find((p) => p.id === page.id).sections;
   const blocks = [];
-  for (const block of page.blocks) {
-    // Nav is site chrome, not page content.
-    if (block.component === 'Nav') continue;
+  toneFlip = 0;
 
-    // The Mythbusters glossary carousel becomes the glossary collection.
-    if (page.id === 'margarine-mythbusters' && block.component === 'Carousel'
-        && block.props.eyebrow === 'Glossary') {
-      for (const item of block.props.items) {
-        const slug = GLOSSARY_SLUGS[item.title];
-        if (!slug) throw new Error(`No glossary slug mapped for term "${item.title}"`);
-        glossaryEntries.push({ term: item.title, slug, definition: toMarkdown(item.body) });
-      }
-      blocks.push({
-        component: 'Prose',
-        props: {
-          variant: 'callout',
-          tone: 'cream',
-          eyebrow: NEW_COPY.mythbustersCalloutEyebrow,
-          body: NEW_COPY.mythbustersCalloutBody,
-        },
-      });
-      continue;
-    }
-
-    // Mythbusters' outbound CTA moves to the glossary page, which now ends
-    // the sequence; Mythbusters points at the glossary instead.
-    if (page.id === 'margarine-mythbusters' && block.component === 'CTANext') {
-      outboundCta = convertBlock(block).props;
-      blocks.push({
-        component: 'CTANext',
-        props: { sub: 'Next page', label: NEW_COPY.mythbustersCtaLabel, href: '/glossary' },
-      });
-      continue;
-    }
-
-    blocks.push(convertBlock(block));
-
-    /* Restore the two sections the export collapsed into AudienceChooser
-       panels, at the positions the wireframe puts them: the food-ingredient
-       section immediately after the chooser, and the professional-kitchens
-       section further down, after "Want to Work With Us?" and before the
-       Chef's Note quote. */
-    if (page.id === 'margarine-for-professionals') {
-      if (block.component === 'AudienceChooser') {
-        blocks.push(
-          ...restoredSection(corrections.foodIngredient, ANCHOR_FOOD_INGREDIENT, 'paper')
-        );
-      }
-      if (block.component === 'Prose' && block.props.eyebrow === 'Want to Work With Us?') {
-        blocks.push(
-          ...restoredSection(
-            corrections.professionalKitchens,
-            ANCHOR_PROFESSIONAL_KITCHENS,
-            'sage'
-          )
-        );
-      }
-    }
+  /* Hero. Professionals opens with the "Are you?" buttons, so its hero copy
+     sits after them in the same section. */
+  const hero = secs[0];
+  if (page.id === 'professionals') {
+    blocks.push({
+      component: 'Hero',
+      props: { headline: hero.items[0].title, body: md(hero.items[0].body), photoLabel: hero.photo },
+    });
+    blocks.push({
+      component: 'AudienceChooser',
+      props: {
+        labelA: hero.heading,
+        anchorA: ANCHORS['professionals:1'],
+        labelB: hero.body[0],
+        anchorB: ANCHORS['professionals:8'],
+      },
+    });
+  } else {
+    blocks.push({
+      component: 'Hero',
+      props: { headline: hero.heading, body: md(hero.body), photoLabel: hero.photo },
+    });
   }
 
-  const heroBody = page.blocks.find((b) => b.component === 'Hero')?.props.body ?? '';
+  for (let i = 1; i < secs.length; i++) {
+    const key = `${page.id}:${i}`;
+    if (key === 'benefits:8') {
+      blocks.push(COMPARISON_TABLE);
+      /* The table's own source line, which has nowhere to live inside a table. */
+      const src = secs[i].items.flatMap((it) => it.body).find((b) => b.startsWith('Murray Skeaff'));
+      if (src) blocks.push({ component: 'Prose', props: { variant: 'section', tone: nextTone(), body: md(src) } });
+      continue;
+    }
+    if (key === 'mythbusters:19') {
+      for (const item of secs[i].items) {
+        glossaryEntries.push({ term: item.title, definition: md(item.body) });
+      }
+      continue;
+    }
+    blocks.push(...sectionToBlocks(page.id, i, secs[i]));
+  }
+
+  blocks.push({ component: 'CTANext', props: { sub: 'Next page', ...page.next } });
+
   pages.push({
-    file: route === '' ? 'home' : route,
+    file: page.route === '' ? 'home' : page.route,
     data: {
       title: page.title,
-      route,
-      order: index,
-      description: firstSentence(heroBody),
+      route: page.route,
+      order: PAGES.indexOf(page),
+      description: firstSentence(blocks[0].props.body ?? ''),
       blocks,
     },
   });
-});
+}
 
-/* The glossary page: a normal ordered-block page, with GlossaryList standing in
-   for the entries so the layout stays data-driven like every other page.
+/* ------------------------------------------------------------- glossary */
 
-   Deliberately has NO Hero. Every other page opens with a full-bleed 88vh photo
-   band, but the glossary is a reference page — you arrive at it from a
-   /glossary#<slug> link wanting one definition, and a screen-height header
-   before the list is exactly what makes a glossary unscannable. GlossaryList
-   carries the page heading and intro instead. */
+/* Slugs are assigned once and then fixed: deriving them from term text would
+   mean editing a term in Decap silently breaks every /glossary#<slug> link
+   aimed at the old one. The first ten shipped already. */
+const GLOSSARY_SLUGS = {
+  'Alpha-linolenic acid (ALA)': 'ala', Cholesterol: 'cholesterol', Emulsifier: 'emulsifier',
+  'Essential fatty acids': 'essential-fatty-acids', 'Fat rearrangement (interesterification)': 'interesterification',
+  'Fat-soluble vitamins': 'fat-soluble-vitamins', Fractionation: 'fractionation',
+  "HDL cholesterol ('good' cholesterol)": 'hdl-cholesterol', Hydrogenation: 'hydrogenation',
+  "LDL cholesterol ('bad' cholesterol)": 'ldl-cholesterol', Lecithin: 'lecithin',
+  'Linoleic acid (LA)': 'linoleic-acid', Margarine: 'margarine',
+  'MUFA (Monounsaturated fatty acids)': 'mufa', NOVA: 'nova',
+  'Plant sterols and stanols (phytosterols)': 'plant-sterols-and-stanols',
+  'PUFA (Polyunsaturated fatty acids)': 'pufa', 'RSPO (Round Table on Sustainable Palm Oil)': 'rspo',
+  'RTRS (Round Table on Responsible Soy)': 'rtrs', 'Saturated fat (SFA)': 'saturated-fat',
+  'Seed oils': 'seed-oils', 'Spread / fat spread': 'fat-spread',
+  'Trans fatty acids (TFA)': 'trans-fatty-acids', 'Unsaturated fat': 'unsaturated-fat',
+  'Vitamin A': 'vitamin-a', 'Vitamin D': 'vitamin-d', 'Vitamin E': 'vitamin-e',
+};
+const PUBLISHED_SLUGS = ['ala','cholesterol','emulsifier','fractionation','interesterification',
+  'ldl-cholesterol','nova','plant-sterols-and-stanols','rspo','trans-fatty-acids'];
+
+for (const entry of glossaryEntries) {
+  entry.slug = GLOSSARY_SLUGS[entry.term];
+  if (!entry.slug) throw new Error(`No slug mapped for glossary term "${entry.term}"`);
+}
+for (const slug of PUBLISHED_SLUGS) {
+  if (!glossaryEntries.some((e) => e.slug === slug)) {
+    throw new Error(`Published anchor "${slug}" is gone — /glossary#${slug} would 404`);
+  }
+}
+
+const glossarySection = section('mythbusters', 19);
 pages.push({
   file: 'glossary',
   data: {
-    title: NEW_COPY.glossaryTitle,
+    title: 'Glossary',
     route: 'glossary',
-    order: source.pages.length,
-    description: NEW_COPY.glossaryIntro,
+    order: PAGES.length,
+    description: glossarySection.body[0] ?? '',
     blocks: [
-      {
-        component: 'GlossaryList',
-        props: { heading: NEW_COPY.glossaryTitle, intro: NEW_COPY.glossaryIntro },
-      },
-      { component: 'CTANext', props: outboundCta },
+      { component: 'GlossaryList', props: { heading: glossarySection.heading, intro: md(glossarySection.body) } },
+      { component: 'CTANext', props: { sub: 'Stay in the loop', label: 'Visit IMACE.org', href: 'https://www.imace.org' } },
     ],
   },
 });
 
-/* Site chrome. Every string a component would otherwise hardcode lives here, so
-   adding a language later is a routing change rather than a content audit.
-   The nav's link list is NOT stored here — it is derived from the pages
-   collection's title/route/order, so there is one source of truth. */
+/* --------------------------------------------------------------- site chrome */
+
 const site = {
-  nav: {
-    openLabel: 'Open site menu',
-    closeLabel: 'Close menu',
-    footline: 'Margarine — an IMACE site',
-  },
-  hero: {
-    wordmark: 'Margarine',
-    scrollCue: 'Scroll',
-    photoPrefix: 'Photo —',
-  },
-  carousel: {
-    previousLabel: 'Previous',
-    nextLabel: 'Next',
-  },
-  audienceChooser: {
-    question: 'Are you…?',
-  },
-  a11y: {
-    skipToContent: 'Skip to content',
-  },
+  nav: { openLabel: 'Open site menu', closeLabel: 'Close menu', footline: 'Margarine — an IMACE site' },
+  hero: { wordmark: 'Margarine', scrollCue: 'Scroll', photoPrefix: 'Photo —' },
+  carousel: { previousLabel: 'Previous', nextLabel: 'Next' },
+  audienceChooser: { question: 'Are you…?' },
+  a11y: { skipToContent: 'Skip to content' },
   footer: {
-    identity: 'IMACE',
-    blurb: NEW_COPY.footerBlurb,
-    pagesHeading: 'Pages',
-    legalHeading: 'Legal',
-    legal: NEW_COPY.footerLegal,
+    identity: 'IMACE', blurb: 'IMACE is the European Margarine Association.',
+    pagesHeading: 'Pages', legalHeading: 'Legal',
+    legal: [
+      { label: 'Privacy statement', href: 'https://www.imace.org/' },
+      { label: 'Legal notice', href: 'https://www.imace.org/' },
+    ],
     copyright: '© {year} IMACE',
   },
 };
 
 /* ------------------------------------------------------------------ write */
 
-let written = 0;
-let skipped = 0;
-
-function write(path, contents) {
+let written = 0, skipped = 0;
+const write = (path, contents) => {
   const full = join(root, path);
-  if (existsSync(full) && !force) {
-    skipped++;
-    return;
-  }
+  if (existsSync(full) && !force) { skipped++; return; }
   mkdirSync(dirname(full), { recursive: true });
   writeFileSync(full, contents);
   written++;
-}
+};
 
-for (const page of pages) {
-  write(`src/content/pages/${page.file}.json`, JSON.stringify(page.data, null, 2) + '\n');
-}
+if (force) rmSync(join(root, 'src/content/glossary'), { recursive: true, force: true });
 
-for (const entry of glossaryEntries) {
-  const frontmatter = [
-    '---',
-    `term: ${JSON.stringify(entry.term)}`,
-    `slug: ${JSON.stringify(entry.slug)}`,
-    '---',
-    '',
-    entry.definition,
-    '',
-  ].join('\n');
-  write(`src/content/glossary/${entry.slug}.md`, frontmatter);
+for (const page of pages) write(`src/content/pages/${page.file}.json`, JSON.stringify(page.data, null, 2) + '\n');
+for (const e of glossaryEntries) {
+  write(`src/content/glossary/${e.slug}.md`,
+    ['---', `term: ${JSON.stringify(e.term)}`, `slug: ${JSON.stringify(e.slug)}`, '---', '', e.definition, ''].join('\n'));
 }
-
 write('src/content/site.json', JSON.stringify(site, null, 2) + '\n');
 
-console.log(
-  `seed: ${written} written, ${skipped} skipped${force ? '' : ' (use --force to overwrite)'}\n` +
-    `      ${pages.length} pages, ${glossaryEntries.length} glossary entries`
-);
+console.log(`seed: ${written} written, ${skipped} skipped${force ? '' : ' (use --force to overwrite)'}`);
+console.log(`      ${pages.length} pages, ${pages.reduce((n, p) => n + p.data.blocks.length, 0)} blocks, ${glossaryEntries.length} glossary entries`);

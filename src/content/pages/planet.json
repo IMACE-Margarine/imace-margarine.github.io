@@ -8,8 +8,8 @@
       "component": "Hero",
       "props": {
         "headline": "Everyday Green",
-        "body": "The food we eat shapes not only our own health but the health of the planet. Feeding a growing world sustainably is one of the defining challenges of our time — and margarine is part of the answer.\n\nAs a predominantly plant-based food, margarine has a significantly lower environmental footprint than animal-based fats: lower greenhouse gas emissions, reduced land use, less water consumption, and fewer animal welfare concerns.",
-        "photoLabel": "Thriving nature"
+        "body": "The food we eat shapes not only our own health but the health of the planet. Feeding a growing world sustainably is one of the defining challenges of our time.\n\nAnd margarine is part of the answer.\n\nAs a predominantly plant-based food, margarine has a significantly lower environmental footprint than animal-based fats across almost every dimension: lower greenhouse gas emissions, far reduced land use, less water consumption, and fewer animal welfare concerns. Its ingredients are grown in fields, not raised in barns. And because margarine is accessible and affordable for households across all income levels, it makes sustainable nutrition available to everyone, not just those who can afford premium alternatives.\n\nChoosing margarine is a small, everyday act with a genuinely positive impact on your plate, your budget, and the planet we share.",
+        "photoLabel": "thriving nature"
       }
     },
     {
@@ -18,61 +18,7 @@
         "variant": "section",
         "tone": "paper",
         "heading": "Plant-rich Means a Lower Footprint",
-        "body": "Arguably, the single most impactful act an individual can make towards a more sustainable diet is to eat less animal product and more plants. Margarine, made primarily from plant oils, is one of the easiest swaps you can make.\n\nMargarine is not the only answer to sustainable eating, but it is a genuinely accessible, evidence-backed one. Switching from butter to soft margarine costs nothing in convenience or taste, and delivers a real reduction in dietary environmental impact."
-      }
-    },
-    {
-      "component": "Prose",
-      "props": {
-        "variant": "section",
-        "tone": "sage",
-        "heading": "It's Kinder to Animals",
-        "body": "While some margarines contain a small amount of dairy for mouthfeel, many do not — no animals are involved in their production at all. This matters increasingly to consumers concerned about dairy cattle welfare in intensive farming systems.\n\nUnlike dairy, which requires continuous lactation cycles and herd management, margarine production raises next to no animal welfare questions — a straightforward, nutritionally complete alternative for anyone looking to reduce their connection to intensive animal agriculture."
-      }
-    },
-    {
-      "component": "Quote",
-      "props": {
-        "quote": "Shifting from animal-based to plant-based fats is one of the dietary transitions with the clearest environmental benefits. Plant-based spreads and oils are part of the sustainable food system we need to build — and they have the advantage of already being widely available, affordable and nutritionally well-established.",
-        "attribution": "Marco Springmann, University of Oxford"
-      }
-    },
-    {
-      "component": "Prose",
-      "props": {
-        "variant": "section",
-        "tone": "paper",
-        "heading": "Margarine versus Butter",
-        "body": "The most comprehensive, peer-reviewed comparative life cycle assessment (LCA) found striking differences between margarine and butter consumed in the UK, Germany and France. Water footprint matters too: producing 1kg of butter requires around 5,000–6,000 litres of water, while the plant oils used in margarine require 12–47% less."
-      }
-    },
-    {
-      "component": "StatsTiles",
-      "props": {
-        "tiles": [
-          {
-            "value": "⅓",
-            "label": "of the carbon footprint of butter, or less"
-          },
-          {
-            "value": "½",
-            "label": "the land use of butter, roughly"
-          },
-          {
-            "value": "12–47%",
-            "label": "less water than dairy butter production"
-          }
-        ]
-      }
-    },
-    {
-      "component": "Prose",
-      "props": {
-        "variant": "section",
-        "tone": "sage",
-        "eyebrow": "Our Commitment",
-        "heading": "Sustainable Sourcing",
-        "body": "The oils used in margarine are grown and traded across the globe, and that reach comes with responsibility. The European margarine sector is committed to sourcing raw ingredients in a way that protects ecosystems, supports fair treatment of workers, and ensures the security of supply."
+        "body": "Arguably,  the single most impactful act an individual can make towards a more sustainable diet is to eat less animal products and more plants. Margarine, which is made primarily from plant oils, is one of the easiest swaps you can make.\n\nMargarine is not the only answer to sustainable eating, but it is a genuinely accessible, evidence-backed one. Switching from butter to soft margarine costs nothing in convenience or taste, and delivers a real reduction in dietary environmental impact. A lifecycle analysis on butter and margarine revealed the emissions related to margarine range between 0.98 to 6.93 kg CO₂eq while dairy butter ranges from 8.08 to 16.93 kg CO₂eq.\n\nSources: Liao et al., 2020"
       }
     },
     {
@@ -80,32 +26,17 @@
       "props": {
         "items": [
           {
-            "title": "Palm oil & the RSPO",
-            "body": "The Round Table on Sustainable Palm Oil certifies producers on deforestation, fire-based clearing, worker treatment and community consultation. European producers only use certified sustainable palm oil, ahead of incoming EUDR regulation."
-          },
-          {
-            "title": "Soy & the RTRS",
-            "body": "The Round Table on Responsible Soy promotes responsible production and trading globally — covering land use, worker rights, water management and supply chain transparency."
-          },
-          {
-            "title": "Rapeseed & sunflower",
-            "body": "The two oils most widely used in European margarines are largely grown within Europe, subject to the EU's strict environmental and agricultural regulations — shorter, more traceable supply chains."
-          },
-          {
-            "title": "A sector-wide commitment",
-            "body": "Beyond individual certification schemes, the sector supports full supply chain traceability, firm no-deforestation commitments, and continuous improvement in environmental performance."
+            "title": "It’s kinder to animals",
+            "body": "While some margarines contain a small amount of dairy to give the mouthfeel of butter, many do not. As a result no animals are involved in its production. This is becoming more and more important to consumers who are increasingly concerned about the welfare conditions of dairy cattle in intensive farming systems.\n\nUnlike dairy production, which requires continuous lactation cycles and the associated management of dairy herds, margarine production raises next to no animal welfare questions. For consumers who wish to reduce their connection to intensive animal agriculture, margarine offers a straightforward and nutritionally complete alternative."
           }
         ]
       }
     },
     {
-      "component": "Prose",
+      "component": "Quote",
       "props": {
-        "variant": "card",
-        "tone": "paper",
-        "eyebrow": "An Honest Conversation",
-        "heading": "Let's Talk About Palm Oil",
-        "body": "Margarine does contain palm oil. It's used because it gives margarine its spreadable texture at room temperature, without the need for partial hydrogenation.\n\nThe concern about deforestation is legitimate and taken seriously. The sector's position is clear: the answer to unsustainable palm oil is not less palm oil, it is certified sustainable palm oil, sourced through the RSPO, which requires:\n\n- No new deforestation — protecting High Conservation Value and High Carbon Stock areas\n- No burning of land for clearance\n- Fair treatment of workers and local communities\n- Full supply chain traceability\n- No new development on peatland\n\nPalm oil is the most land-efficient oil crop in the world. If it were replaced entirely with sunflower, rapeseed or soybean oil, the total agricultural land required would be significantly higher. By the end of 2026, EU Regulation 2023/1115 requires mandatory, plot-level proof that all palm oil and soy entering the EU supply chain is deforestation-free."
+        "quote": "\"Shifting from animal-based to plant-based fats is one of the dietary transitions with the clearest environmental benefits. Plant-based spreads and oils are part of the sustainable food system we need to build -- and they have the advantage of already being widely available, affordable and nutritionally well-established.\" [Adapt based on approved quote.",
+        "attribution": "Marco Springmann, University of Oxford"
       }
     },
     {
@@ -113,8 +44,96 @@
       "props": {
         "variant": "section",
         "tone": "sage",
-        "heading": "Margarine Packaging Formats",
-        "body": "A product's environmental story does not end when it leaves the factory. Margarine is sold in three main formats, each with its own packaging profile and recyclability."
+        "heading": "Margarine versus butter",
+        "body": "So how does margarine compare to butter? Well, the most comprehensive, peer-reviewed comparative life cycle assessment (LCA) found striking differences between margarine and butter consumed in the UK, Germany and France:\n\nLess than ⅓ of the carbon footprint.\n\nAround ½ the land use.\n\nSources: Mekonnen MM and Hoekstra AY. A global assessment of the water footprint of farm animal products. Ecosystems. 2012;15(3):401-415. And Nilsson et al 2010, Corrado et al., 2019; De Laurentiis et al., 2019."
+      }
+    },
+    {
+      "component": "BoxGrid",
+      "props": {
+        "items": [
+          {
+            "title": "Water: an often-overlooked advantage",
+            "body": "In the face of more frequent droughts, water footprint is an important aspect of food sustainability. And yet again, margarine compares favourably to butter.\n\nDairy cattle require large volumes of water for drinking, cleaning and growing feed.  Research shows that producing 1kg of butter requires around 5,000 to 6,000 litres of water, while plant oils used in margarine require 12-47% less water.\n\nIn a world where freshwater scarcity is a growing concern across many regions, including Europe, the water efficiency of plant-rich fat production is a real and relevant advantage."
+          }
+        ]
+      }
+    },
+    {
+      "component": "Prose",
+      "props": {
+        "variant": "section",
+        "tone": "paper",
+        "heading": "Sustainable Sourcing:  Our Commitment to the Planet",
+        "body": "The oils used in margarine are grown and traded across the globe and that reach comes with responsibility. The European margarine sector has and always will be committed to sourcing its raw ingredients in a way that protects the planet's ecosystems, supports fair treatment of workers and farming communities, and ensures the security of supply."
+      }
+    },
+    {
+      "component": "BoxGrid",
+      "props": {
+        "items": [
+          {
+            "title": "Palm oil and the RSPO",
+            "body": "The Round Table on Sustainable Palm Oil (RSPO) is the leading global certification body for sustainable palm oil production. RSPO-certified producers must meet strict requirements: significantly reduced use of pesticides and fire-based land clearing, fair treatment of workers, protection of high conservation value areas, and meaningful consultation with local communities before any new plantation development.\n\nEuropean margarine producers only use certified sustainable palm oil, ahead of EUDR regulation that comes into effect next year, ensuring all palm oil imported into the EU is deforestation free.\n\nSource: Nilsson K et al. Comparative Life Cycle Assessment of margarine and butter consumed in the UK, Germany and France. International Journal of Life Cycle Assessment. 2010;15:916-926."
+          },
+          {
+            "title": "For more information visit www.rspo.org",
+            "body": ""
+          },
+          {
+            "title": "Soy and the RTRS",
+            "body": "The Round Table on Responsible Soy (RTRS) promotes responsible production, processing and trading of soy on a global level, aiming to reduce social and environmental impacts while maintaining economic viability for farmers and producers.\n\nResponsible soy certification covers land-use practices, worker rights, water management and transparency throughout the supply chain."
+          },
+          {
+            "title": "For more information visit www.responsiblesoy.org",
+            "body": ""
+          },
+          {
+            "title": "Rapeseed and sunflower",
+            "body": "The two oils most widely used in European margarines are largely grown within Europe, subject to EU environmental and agricultural regulations. This means shorter supply chains, greater traceability, and compliance with some of the world's strictest standards for pesticide use, water management and soil protection."
+          },
+          {
+            "title": "A sector-wide commitment",
+            "body": "Beyond individual certification schemes, the European margarine sector supports full supply chain traceability, firm no-deforestation commitments, and continuous improvement in environmental performance. Sustainability is not a checkbox, it is an ongoing process of accountability and progress."
+          }
+        ]
+      }
+    },
+    {
+      "component": "MediaText",
+      "props": {
+        "heading": "Let’s talk about palm oil",
+        "body": "Margarine does contain palm oil. It is used because it gives margarine its spreadable texture at room temperature without the need for partial hydrogenation.\n\nThe concern about deforestation is legitimate and is taken very seriously. The European margarine sector's position is clear: the answer to unsustainable palm oil is not less palm oil,  it is certified sustainable palm oil. That is why the sector is committed to sourcing through the Round Table on Sustainable Palm Oil (RSPO), which sets strict requirements for:\n\nNo new deforestation -- protecting High Conservation Value and High Carbon Stock areas.\n\nNo burning of land for clearance.\n\nFair treatment of workers and local communities.\n\nFull supply chain traceability.\n\nOngoing monitoring and certification renewal.\n\nSources: IMACE/Spread the Word 'Nieuwe teksten' | Round Table on Sustainable Palm Oil: www.rspo.org | Nilsson K et al. LCA 2010 (land use comparison) | IMACE/Spread the Word 'margarine is everyday green'",
+        "photoLabel": "palm oil forest (no burning or cutting down of palm)"
+      }
+    },
+    {
+      "component": "BoxGrid",
+      "props": {
+        "items": [
+          {
+            "title": "No new development on peatland",
+            "body": "This is important, because the bigger picture is far more complex than the media suggests.\n\nPalm oil is the most land-efficient oil crop in the world, producing more oil per hectare than any alternative. If all palm oil used in food production were replaced with sunflower, rapeseed or soybean oil, the total agricultural land required would be significantly higher. Eliminating palm oil does not automatically improve the environmental outcome. It depends entirely on what replaces it and how that is produced.\n\nCertified sustainable palm oil production, when genuinely implemented, protects biodiversity, supports local livelihoods and ensures traceability from plantation to product. The sector continues to work towards increasing the share of RSPO-certified palm oil in European margarines.\n\nBy the end of 2026, EU Regulation 2023/1115 comes into full force. It will require mandatory proof that all palm oil and soy entering the EU supply chain is free from deforestation, with full plot-level traceability from origin to product."
+          }
+        ]
+      }
+    },
+    {
+      "component": "Prose",
+      "props": {
+        "variant": "section",
+        "tone": "sage",
+        "heading": "Reducing Waste at Every Step",
+        "body": "A product's environmental story does not end when it leaves the factory. Packaging, distribution and end-of-life waste are all part of the full picture, and the European margarine sector is committed to continuous improvement."
+      }
+    },
+    {
+      "component": "Prose",
+      "props": {
+        "variant": "section",
+        "tone": "paper",
+        "heading": "Margarine packaging formats",
+        "body": "Margarine is sold in three main formats, each with its own packaging profile and recyclability."
       }
     },
     {
@@ -123,26 +142,36 @@
         "items": [
           {
             "title": "Tubs",
-            "body": "Plastic tubs and lids for soft spreadable margarines are typically HDPE or PP — both widely recyclable in Europe."
+            "body": "Plastic tubs and lids (for soft spreadable margarines) are typically made from HDPE or PP, both of which are widely recyclable in Europe."
           },
           {
             "title": "Bottles",
-            "body": "Plastic or composite bottles are also widely recyclable. The move towards mono-material bottles improves recyclability further."
+            "body": "Plastic or composite bottles are also widely recyclable. The move towards mono-material bottles, using a single type of plastic throughout, improves recyclability even further."
           },
           {
             "title": "Blocks",
-            "body": "Foil or paper-wrapped blocks use minimal packaging. Renewable, compostable paper wrappers are increasingly replacing foil."
+            "body": "Foil or paper-wrapped blocks use minimal packaging material. Paper-based wrappers are renewable and compostable, and are increasingly replacing the foil wrappers of old."
           }
         ]
       }
     },
     {
-      "component": "Prose",
+      "component": "BoxGrid",
       "props": {
-        "variant": "section",
-        "tone": "paper",
-        "heading": "Reducing Waste at Every Step",
-        "body": "Margarine's relatively long shelf life means less food waste than more perishable fats — typically several months from production, reducing spoilage risk at retail and at home. Dairy fat production requires intensive refrigeration from farm to retail; margarine does not have the same energy requirements, lowering its distribution footprint.\n\nThe European margarine sector, through its member companies and IMACE, is committed to progress on sustainable packaging, waste reduction and circular economy principles — working towards fully recyclable, reusable or compostable packaging wherever possible."
+        "items": [
+          {
+            "title": "Reducing food waste",
+            "body": "Margarine has relatively long shelf life and consistent quality resulting in less food waste compared to more perishable fat products. Margarine's shelf life is typically several months from production, reducing the risk of spoilage at retail and at home."
+          },
+          {
+            "title": "Efficient distribution",
+            "body": "Dairy fat production requires intensive refrigeration from farm to retail, whereas margarine does not have the same energy requirements. This contributes to a lower overall carbon footprint across the distribution chain."
+          },
+          {
+            "title": "A sector committed to doing more",
+            "body": "The European margarine sector, through its member companies and IMACE, is committed to progress on sustainable packaging, waste reduction and circular economy principles. This means working towards fully recyclable, reusable or compostable packaging, increasing the use of recycled content, and reducing packaging weight and complexity wherever possible without compromising food safety."
+          }
+        ]
       }
     },
     {

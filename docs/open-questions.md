@@ -27,7 +27,6 @@ depart from the design export, and who signed them off) and **open questions**
 | 18 | `/specimen` is a temporary type-and-primitive reference page, not part of the site. **Delete before launch** — it is not in the nav, the footer, or the CTA chain, but it would still be crawlable | Build scaffolding |
 | 19 | Glossary terms use the card-title token over supporting-copy definitions, matching how terms and definitions were already styled in the system, rather than the section-heading + body pair. A 40px heading per term would make a ten-entry reference page harder to scan, not easier | Proposed by the build, flagged |
 | 16 | Horizontal band padding steps down to 24px below `md`, then returns to the export's 64px. A flat 64px leaves only 247px of content on a 375px phone | Proposed by the build, flagged |
-| 17 | Markdown rendering applies smartypants, so straight apostrophes and quotes become typographic ones ("it's" → "it's"). The export renders copy as plain text, so they stayed straight. Better typography, but it does change rendered glyphs | Proposed by the build, flagged |
 | 15 | The Glossary page has no Hero. Every other page opens with a full-bleed 88vh photo band; a reference page reached from `/glossary#<slug>` links should not put a screen-height header in front of the list. `GlossaryList` carries the heading and intro | Project owner, this build |
 
 ---
@@ -144,61 +143,59 @@ launch breaks any inbound link using it, so treat them as permanent:
 
 ---
 
-## URGENT — `content.json` is a lossy conversion of the wireframes
+## The wireframe is the source of copy
 
-### 8. What went wrong on /professionals
+`content.json` from the design export is **no longer a content source**. It was
+a condensed draft carrying about half the client's copy, and in places it
+dropped whole sections — most visibly on /professionals, where two entire page
+sections had been folded into panels inside a component.
 
-The original wireframe (`requirements/MARGARINE - WIREFRAMES.docx`, paras
-395-398) specifies the page opening with "Are you?" and two buttons:
+All seven pages are now built from `requirements/MARGARINE - WIREFRAMES.docx`,
+whose text is the final copy. The rule is absolute: **every customer-facing
+paragraph appears on the site verbatim — nothing cut, nothing summarised.**
+Only the designer's own instructions are dropped: bracketed notes, "Scroll down
+to…" markers, page banners and the document preamble.
 
-> A food manufacturer, product developer or R&D specialist
-> A foodservice professional, HoReCa operator, catering manager or culinary team
-> member **(section later in this page)**
-> By clicking the button it will lead you to the section relevant to you
+### How that is enforced
 
-And at para 463, before "Margarine in Professional Kitchens":
+- `pnpm extract:wireframe` converts the document into
+  `scripts/wireframe-content.json` (checked in, so seeding works without the
+  11 MB source).
+- `pnpm seed --force` builds the pages and glossary from it.
+- **`pnpm verify:copy` asserts every one of the 540 customer-facing paragraphs
+  appears verbatim, both in `src/content/` and in the rendered HTML.** It runs
+  as part of `pnpm check` and of the Netlify build command, so a deploy that
+  has lost copy fails rather than shipping quietly.
 
-> [Highlighting section to link to. Can we make this like the opening of the site
-> but on the same page?]
+The site now carries 100% of the wireframe's copy, up from 53%.
 
-The design export's `content.json` collapsed **both whole page sections** —
-"Margarine as a Food Ingredient" with its five sub-sections, and "Margarine in
-Professional Kitchens" with its three — into `bodyA`/`bodyB` panels inside the
-AudienceChooser block. Eight sub-sections of copy were lost, and the second
-button pointed at a panel sitting immediately beside the first rather than at a
-section further down the page.
+### Consequences worth knowing
 
-**Fixed.** Both sections are restored from the wireframe at their specified
-positions, and the buttons are jump links. The restored copy is checked in at
-`scripts/wireframe-corrections.json` with its provenance.
+- **Pages are much longer.** Mythbusters answers all eighteen questions in full
+  (the export had reduced eleven of them to one-line grid entries and dropped
+  four questions altogether). The glossary carries all 27 terms, not 10.
+- **Markdown smartypants is off.** It rewrote the client's punctuation — `--`
+  became an en dash, straight quotes became curly. Typographic polish is the
+  client's call to make in their copy, not ours to apply silently.
+- **Literal list markers are escaped.** "1. Hydrogenation" must render as
+  written rather than becoming a list item that drops the number.
+- **Source citations are rendered.** Lines beginning "Sources:" appear as body
+  copy beneath their section. They are customer-facing text in the document, so
+  they are on the page; if they were meant as internal references, that is a
+  content decision to make in the copy.
+- **Design intent that the export encoded is not all recovered.** The export
+  had made presentational choices the wireframe only hints at — for example the
+  Planet page's carbon and land-use figures as big-number tiles. Those
+  paragraphs are now rendered as body copy, verbatim. Turning specific
+  sentences back into tiles means editing the content to carry a value and a
+  label, which changes the words.
 
-**Still outstanding:** the wireframe asks for the Professional Kitchens section
-to be treated "like the opening of the site but on the same page" — i.e. a
-hero-like full-bleed band with a photo (para 468, "cooks in professional
-kitchen"), mid-page. It currently renders as a standard Prose section. Building
-that needs a Hero variant with a non-h1 heading level, which is a design
-decision rather than a conversion fix.
+### Still open
 
-### 9. The same conversion loss affects other pages
-
-Comparing the wireframe against the seeded content turns up ~107 wireframe
-headings with no counterpart. Many are noise — photo directions, source URLs,
-and items merely reworded ("Natural does not mean safe" became "Natural ≠
-safe"). But at least one other case is real content loss:
-
-**Home — the five-step journey is missing entirely.** The wireframe has "The
-Journey" introducing farm-to-fork, then five steps: **The Field · The Press ·
-The Blend · The Magic · The Table**, each with body copy (paras 33-42).
-`content.json` keeps the introduction and drops all five steps, so the page
-currently promises a journey it never shows. The wireframe notes "[I propose
-designed icons to guide through the journey]", so this may have been deferred
-as bespoke artwork — but nothing in the export's scope notes says so, and the
-copy itself is simply gone.
-
-**Decision needed:** whether to audit all six pages against the wireframe and
-restore what was lost, or treat `content.json` as the agreed scope and accept
-the export as-is. The requirements name `content.json` as the content source of
-truth, so this is a scope change either way.
+The wireframe asks for the Professional Kitchens section to be treated "like
+the opening of the site but on the same page" (para 463) — a hero-like band
+mid-page. It renders as text beside a photo slot. Doing it properly needs a
+Hero variant with a non-h1 heading level.
 
 ## Decap CMS notes
 

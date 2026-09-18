@@ -1,6 +1,6 @@
 ---
-term: "RSPO"
+term: "RSPO (Round Table on Sustainable Palm Oil)"
 slug: "rspo"
 ---
 
-The Round Table on Sustainable Palm Oil — the leading global certification body, requiring no deforestation, no burning and fair worker treatment.
+The leading global certification body for sustainable palm oil. RSPO certification requires no deforestation, no burning, fair worker treatment, and community consultation. European margarine producers are committed to RSPO-certified palm oil sourcing. More: www.rspo.org

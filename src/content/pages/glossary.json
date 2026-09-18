@@ -2,13 +2,13 @@
   "title": "Glossary",
   "route": "glossary",
   "order": 6,
-  "description": "The words that come up when people talk about margarine — what they mean, in plain language.",
+  "description": "A plain-language guide to the terms you are most likely to encounter when reading about margarine.",
   "blocks": [
     {
       "component": "GlossaryList",
       "props": {
-        "heading": "Glossary",
-        "intro": "The words that come up when people talk about margarine — what they mean, in plain language."
+        "heading": "Glossary of Terms",
+        "intro": "A plain-language guide to the terms you are most likely to encounter when reading about margarine."
       }
     },
     {

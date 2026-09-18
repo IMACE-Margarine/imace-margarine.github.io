@@ -122,7 +122,7 @@ const statsTiles = z.object({
    point at. The sections themselves are ordinary blocks in the page, at their
    wireframe positions. Deviation 6. */
 const audienceChooser = z.object({
-  intro: z.string(), // markdown
+  intro: z.string().optional(), // markdown
   labelA: z.string(),
   anchorA: z.string(),
   labelB: z.string(),
