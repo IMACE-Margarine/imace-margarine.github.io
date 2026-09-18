@@ -15,7 +15,7 @@
 import Eyebrow from '../ui/Eyebrow.astro';
 import RichText from '../ui/RichText.astro';
 import Sources from '../ui/Sources.astro';
-import { BOX_COLOURS, TONE, WIDE_BOX_THRESHOLD } from '../../lib/tokens';
+import { BOX_COLOURS, GROUP_SURFACE, TONE, WIDE_BOX_THRESHOLD } from '../../lib/tokens';
 import { BAND_X } from '../../lib/layout';
 
 interface Item {
@@ -66,7 +66,12 @@ const laid = items.map((item) => ({
     {
       laid.map((item) =>
         item.children ? (
-          <li class="flex basis-full flex-col gap-4 rounded-[18px] border border-current/14 px-7 py-6.5">
+          <li
+            class:list={[
+              'flex basis-full flex-col gap-4 rounded-[18px] border border-current/14 px-7 py-6.5',
+              GROUP_SURFACE[tone],
+            ]}
+          >
             <div class="flex flex-col gap-2.5">
               {/* One-off, like .choicepanel h3 in the export: bigger than the
                   boxes it contains, smaller than a section heading. */}
