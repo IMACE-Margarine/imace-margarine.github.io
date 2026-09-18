@@ -26,6 +26,7 @@
       "props": {
         "variant": "section",
         "tone": "sage",
+        "eyebrow": "Fats Explained",
         "heading": "Fats Explained",
         "body": "Not all fats are equal. The type of fat you eat matters just as much as the amount. Understanding the difference between 'good' and 'bad' fats is the first step to making better dietary choices."
       }
@@ -97,7 +98,7 @@
         "items": [
           {
             "title": "Vitamin A",
-            "body": "Vitamin A is essential for maintaining healthy vision, skin and immune function. While vitamin A is found in liver, eggs and orange-coloured vegetables, margarine provides a reliable everyday source for everyone.\n\nSources: IMACE/IFMA 'Facts on Fats' factsheet | EFSA nutrient reference values for vitamins A, D and E | European Commission nutrition surveys | IMACE/Spread the Word website content 'Nieuwe teksten'"
+            "body": "Vitamin A is essential for maintaining healthy vision, skin and immune function. While vitamin A is found in liver, eggs and orange-coloured vegetables, margarine provides a reliable everyday source for everyone."
           },
           {
             "title": "Vitamin D",
@@ -111,6 +112,9 @@
             "title": "https://www.sciencedirect.com/science/article/pii/S0960076025000895",
             "body": ""
           }
+        ],
+        "sources": [
+          "Sources: IMACE/IFMA 'Facts on Fats' factsheet | EFSA nutrient reference values for vitamins A, D and E | European Commission nutrition surveys | IMACE/Spread the Word website content 'Nieuwe teksten'"
         ]
       }
     },
@@ -120,7 +124,7 @@
         "variant": "section",
         "tone": "sage",
         "heading": "What Science and Dietary Guidelines Say",
-        "body": "The nutritional case for margarine, specifically for replacing saturated animal fats with unsaturated plant-based fats, is strongly backed up by nutritional science.\n\nSources: IMACE/IFMA 'Nutritional recommendations' factsheet | WHO Healthy Diet fact sheet | EFSA NDA Panel | Voedingscentrum (NL) | NHS Eatwell Guide (UK) | Canada's Food Guide | Nordic Nutrition Recommendations"
+        "body": "The nutritional case for margarine, specifically for replacing saturated animal fats with unsaturated plant-based fats, is strongly backed up by nutritional science."
       }
     },
     {
@@ -151,6 +155,9 @@
             "title": "Nordic countries",
             "body": ""
           }
+        ],
+        "sources": [
+          "Sources: IMACE/IFMA 'Nutritional recommendations' factsheet | WHO Healthy Diet fact sheet | EFSA NDA Panel | Voedingscentrum (NL) | NHS Eatwell Guide (UK) | Canada's Food Guide | Nordic Nutrition Recommendations"
         ]
       }
     },
@@ -222,7 +229,10 @@
         "variant": "callout",
         "tone": "cream",
         "eyebrow": "Did you know?",
-        "body": "A 2025 cohort analysis across three large US studies reported a 15% higher total mortality risk for the highest butter intake versus the lowest. Replacing just 10g per day of butter with plant-based oils was associated with a 17% lower total mortality risk. The direction of evidence is clear.\n\nSources: 'Margarine, NOVA and the Butter Comparison' (IMACE, 2026) | IMACE/IFMA 'Facts on Fats' | WHO Healthy Diet fact sheet | EFSA NDA Panel | UK SACN UPF review | Guasch-Ferre et al. (2025) JAMA Internal Medicine | Hooper L et al. (2020) Cochrane Review -- saturated fat and cardiovascular disease"
+        "body": "A 2025 cohort analysis across three large US studies reported a 15% higher total mortality risk for the highest butter intake versus the lowest. Replacing just 10g per day of butter with plant-based oils was associated with a 17% lower total mortality risk. The direction of evidence is clear.",
+        "sources": [
+          "Sources: 'Margarine, NOVA and the Butter Comparison' (IMACE, 2026) | IMACE/IFMA 'Facts on Fats' | WHO Healthy Diet fact sheet | EFSA NDA Panel | UK SACN UPF review | Guasch-Ferre et al. (2025) JAMA Internal Medicine | Hooper L et al. (2020) Cochrane Review -- saturated fat and cardiovascular disease"
+        ]
       }
     },
     {
@@ -230,8 +240,9 @@
       "props": {
         "variant": "section",
         "tone": "sage",
+        "eyebrow": "Beyond Good Fat",
         "heading": "Plant Sterols and Stanols",
-        "body": "Some margarines go beyond good fat quality to deliver an additional, clinically proven cardiovascular benefit: plant sterols and stanols. This is the only food category in Europe authorised by EFSA to carry a health claim for reducing blood cholesterol. A disease risk reduction claim that very few foods can make.\n\nSources: EFSA -- Commission Regulation (EC) No 983/2009 and Regulation (EU) No 686/2014 on plant sterol/stanol health claims | EFSA NDA Panel opinion on plant sterols | Demonty I et al. (2009) systematic review -- plant sterol LDL reduction, Circulation | IMACE/IFMA 'Facts on Fats' factsheet"
+        "body": "Some margarines go beyond good fat quality to deliver an additional, clinically proven cardiovascular benefit: plant sterols and stanols. This is the only food category in Europe authorised by EFSA to carry a health claim for reducing blood cholesterol. A disease risk reduction claim that very few foods can make."
       }
     },
     {
@@ -250,6 +261,9 @@
             "title": "Who benefits most?",
             "body": "Plant sterol-enriched margarines are particularly important for adults with mild to moderately elevated LDL cholesterol, a group that includes a significant proportion of European adults, many of whom are not on medication. For this group, a daily intake of 1.5-3 g plant sterols can lower (LDL-) cholesterol in 2 to 3 weeks as part of a healthy diet and lifestyle."
           }
+        ],
+        "sources": [
+          "Sources: EFSA -- Commission Regulation (EC) No 983/2009 and Regulation (EU) No 686/2014 on plant sterol/stanol health claims | EFSA NDA Panel opinion on plant sterols | Demonty I et al. (2009) systematic review -- plant sterol LDL reduction, Circulation | IMACE/IFMA 'Facts on Fats' factsheet"
         ]
       }
     },

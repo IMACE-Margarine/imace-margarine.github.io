@@ -15,6 +15,7 @@
     {
       "component": "BoxGrid",
       "props": {
+        "eyebrow": "No Secrets",
         "items": [
           {
             "title": "Plant oils",
@@ -71,6 +72,7 @@
     {
       "component": "BoxGrid",
       "props": {
+        "eyebrow": "Five Core Oils",
         "items": [
           {
             "title": "Rapeseed oil (canola)",
@@ -98,6 +100,7 @@
     {
       "component": "MediaText",
       "props": {
+        "eyebrow": "A Tale of Two Plant Oils",
         "heading": "A tale of two plant oils",
         "body": "Rapeseed and sunflower seed are the heroes of this story. Not only do they provide essential nutritional benefits to margarine, these mighty European crops are also crucial to supporting sustainable farming in Europe.",
         "photoLabel": "close up of sunflower or rapeseed"
@@ -134,6 +137,7 @@
       "props": {
         "variant": "section",
         "tone": "sage",
+        "eyebrow": "A Turning Point",
         "heading": "The Industry That Reinvented Itself",
         "body": "This is a story of how the industry listened to science and stepped up to solve its biggest problem. Yes, once upon a time, margarine contained industrial trans fats. The margarine sector is proud of how they stepped up proactively, driven by science and commitment to consumers.\n\nThere are three acts in this story."
       }
@@ -198,6 +202,7 @@
       "props": {
         "variant": "section",
         "tone": "sage",
+        "eyebrow": "A Common Misconception",
         "heading": "Is Natural Always Better?",
         "body": "It’s understandable to think that natural automatically equals good, and that processed equals bad. However, it is important to remember that this is not always the case, as supported by scientific evidence. In fact, the comparison between margarine and butter is a good example of this!"
       }

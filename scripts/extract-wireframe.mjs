@@ -163,6 +163,7 @@ function resolveRender(sec) {
   if (note.includes('did you know') || note.includes('what the science tells us')) {
     return { render: 'callout', calloutTitle: title ?? 'Did you know?' };
   }
+  if (note.includes('stats stand out')) return { render: 'stats' };
   if (note.includes('timeline')) return { render: 'timeline' };
   if (note.includes('quick links')) return { render: 'carousel' };
   if (note.includes('box out')) return { render: 'card' };

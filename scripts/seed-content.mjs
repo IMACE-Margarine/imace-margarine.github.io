@@ -28,6 +28,10 @@ const root = join(here, '..');
 const force = process.argv.includes('--force');
 
 const wireframe = JSON.parse(readFileSync(join(here, 'wireframe-content.json'), 'utf8'));
+
+/* The designer's section kickers — the only text on the site that is not the
+   client's copy. See scripts/design-labels.json. */
+const designLabels = JSON.parse(readFileSync(join(here, 'design-labels.json'), 'utf8')).labels;
 const section = (pageId, i) => wireframe.pages.find((p) => p.id === pageId).sections[i];
 
 /* --------------------------------------------------------------- the pages */
@@ -83,8 +87,21 @@ const md = (lines) =>
     .join('\n')
     .trim();
 
-/** Body copy plus any source citations the wireframe prints under a section. */
-const bodyOf = (sec) => md([...sec.body, ...sec.sources]);
+const bodyOf = (sec) => md(sec.body);
+
+/** Citations render as a quiet footnote under the section, not as body copy. */
+const sourcesOf = (sec) => (sec.sources.length ? { sources: sec.sources } : {});
+
+/**
+ * A stat sentence split into the figure and the words around it, so it can be
+ * set as a big number without altering it: "Less than ⅓ of the carbon
+ * footprint." renders as "Less than ⅓" above "of the carbon footprint." and
+ * still reads as the one sentence the client wrote.
+ */
+const asTile = (sentence) => {
+  const m = sentence.match(/^(.*?(?:[¼½⅓⅔¾]|\d[\d.,–—-]*\s?%?))\s+(.*)$/);
+  return m ? { value: m[1].trim(), label: m[2].trim() } : { value: sentence, label: '' };
+};
 
 const items = (list) => list.map((i) => ({ title: i.title, body: md(i.body) }));
 
@@ -94,8 +111,26 @@ const nextTone = () => (toneFlip++ % 2 === 0 ? 'paper' : 'sage');
 function sectionToBlocks(pageId, index, sec) {
   const key = `${pageId}:${index}`;
   const anchor = ANCHORS[key];
+
+  /* A designer's kicker above the heading. Where it repeats the section's own
+     heading, promote the first body sentence to the heading rather than
+     printing the same words twice — which is what the design export did. */
+  let label = designLabels[key];
+  let { heading, body } = { heading: sec.heading, body: sec.body };
+  if (label && heading && label.toLowerCase() === heading.toLowerCase() && body.length > 1) {
+    /* Use the client's wording for the kicker, not the designer's recapitalised
+       copy of it: the heading has to survive verbatim, and it now lives here. */
+    label = heading;
+    heading = body[0];
+    body = body.slice(1);
+  }
+  sec = { ...sec, heading, body };
+  const eyebrow = label ? { eyebrow: label } : {};
   const withAnchor = (block) => (anchor ? { anchor, ...block } : block);
-  const grid = () => ({ component: 'BoxGrid', props: { items: items(sec.items) } });
+  const grid = (extra = {}) => ({
+    component: 'BoxGrid',
+    props: { ...extra, items: items(sec.items), ...sourcesOf(sec) },
+  });
 
   /* A photo direction wins over the prose layouts: it reaches the page as the
      caption naming the shot the placeholder stands in for, which only the
@@ -103,7 +138,7 @@ function sectionToBlocks(pageId, index, sec) {
   if (sec.photo && (sec.render === 'section' || sec.render === 'card')) {
     const blocks = [withAnchor({
       component: 'MediaText',
-      props: { heading: sec.heading ?? '', body: bodyOf(sec), photoLabel: sec.photo },
+      props: { ...eyebrow, heading: sec.heading ?? '', body: bodyOf(sec), photoLabel: sec.photo, ...sourcesOf(sec) },
     })];
     if (sec.items.length) blocks.push(grid());
     return blocks;
@@ -126,7 +161,7 @@ function sectionToBlocks(pageId, index, sec) {
     case 'callout':
       return [{
         component: 'Prose',
-        props: { variant: 'callout', tone: 'cream', eyebrow: sec.calloutTitle, body: bodyOf(sec) },
+        props: { variant: 'callout', tone: 'cream', eyebrow: sec.calloutTitle, body: bodyOf(sec), ...sourcesOf(sec) },
       }];
 
     /* The home page's history timeline. */
@@ -134,9 +169,11 @@ function sectionToBlocks(pageId, index, sec) {
       return [{
         component: 'MediaText',
         props: {
+          ...eyebrow,
           heading: sec.heading,
           body: md(sec.body),
           timelineItems: sec.items.map((i) => ({ year: i.title, text: md(i.body) })),
+          ...sourcesOf(sec),
         },
       }];
 
@@ -144,7 +181,7 @@ function sectionToBlocks(pageId, index, sec) {
     case 'carousel':
       return [{
         component: 'Carousel',
-        props: { items: items([{ title: sec.heading, body: sec.body }, ...sec.items]) },
+        props: { ...eyebrow, items: items([{ title: sec.heading, body: sec.body }, ...sec.items]) },
       }];
 
     case 'card': {
@@ -153,10 +190,36 @@ function sectionToBlocks(pageId, index, sec) {
         props: {
           variant: 'card',
           tone: nextTone(),
+          ...eyebrow,
           ...(sec.heading ? { heading: sec.heading } : {}),
           body: bodyOf(sec),
+          ...sourcesOf(sec),
         },
       })];
+      if (sec.items.length) blocks.push(grid());
+      return blocks;
+    }
+
+    /* "[I will use design elements to make these stats stand out]" — the short
+       comparison sentences become big-number tiles. */
+    case 'stats': {
+      const isStat = (line) => line.length < 60 && /[¼½⅓⅔¾]|\d\s?%/.test(line);
+      const stats = sec.body.filter(isStat);
+      const prose = sec.body.filter((l) => !isStat(l));
+      const blocks = [];
+      if (sec.heading || prose.length) {
+        blocks.push(withAnchor({
+          component: 'Prose',
+          props: {
+            variant: 'section',
+            tone: nextTone(),
+            ...eyebrow,
+            ...(sec.heading ? { heading: sec.heading } : {}),
+            body: md(prose),
+          },
+        }));
+      }
+      if (stats.length) blocks.push({ component: 'StatsTiles', props: { tiles: stats.map(asTile), ...sourcesOf(sec) } });
       if (sec.items.length) blocks.push(grid());
       return blocks;
     }
@@ -167,7 +230,7 @@ function sectionToBlocks(pageId, index, sec) {
 
   /* Everything else: a prose section, plus a grid when it has sub-sections. */
   const folded = FOLD_HEADING_INTO_ITEMS.has(key);
-  const list = folded ? [{ title: sec.heading, body: [...sec.body, ...sec.sources] }, ...sec.items] : sec.items;
+  const list = folded ? [{ title: sec.heading, body: sec.body }, ...sec.items] : sec.items;
 
   const blocks = [];
   if (!folded && (sec.heading || sec.body.length)) {
@@ -176,13 +239,16 @@ function sectionToBlocks(pageId, index, sec) {
       props: {
         variant: 'section',
         tone: nextTone(),
+        ...eyebrow,
         ...(sec.heading ? { heading: sec.heading } : {}),
         body: bodyOf(sec),
+        ...(list.length ? {} : sourcesOf(sec)),
       },
     }));
   }
   if (list.length) {
-    const g = { component: 'BoxGrid', props: { items: items(list) } };
+    const g = grid(folded ? eyebrow : {});
+    g.props.items = items(list);
     blocks.push(blocks.length ? g : withAnchor(g));
   }
   return blocks;

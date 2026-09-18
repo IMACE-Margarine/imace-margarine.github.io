@@ -27,7 +27,10 @@
         "variant": "section",
         "tone": "sage",
         "heading": "Are plant-sterol enriched margarines bad for you?",
-        "body": "No, in fact they are very good for you. Despite being classified as NOVA Group 4 (ultra-processed), they carry an EU-authorised health claim under EFSA Regulation (EC) 983/2009, stating that plant sterols reduce blood LDL cholesterol by 7-12% at intakes of 1.5-3g per day. No unprocessed food carries an equivalent evidence-based cholesterol lowering claim.\n\nSources: 'Margarine, NOVA and the Butter Comparison' (IMACE, 2026) | UK SACN UPF review | WHO Healthy Diet fact sheet | Guasch-Ferre et al. (2025) JAMA Internal Medicine | EFSA Regulation (EC) 983/2009 on plant sterols and LDL cholesterol"
+        "body": "No, in fact they are very good for you. Despite being classified as NOVA Group 4 (ultra-processed), they carry an EU-authorised health claim under EFSA Regulation (EC) 983/2009, stating that plant sterols reduce blood LDL cholesterol by 7-12% at intakes of 1.5-3g per day. No unprocessed food carries an equivalent evidence-based cholesterol lowering claim.",
+        "sources": [
+          "Sources: 'Margarine, NOVA and the Butter Comparison' (IMACE, 2026) | UK SACN UPF review | WHO Healthy Diet fact sheet | Guasch-Ferre et al. (2025) JAMA Internal Medicine | EFSA Regulation (EC) 983/2009 on plant sterols and LDL cholesterol"
+        ]
       }
     },
     {
@@ -45,7 +48,10 @@
         "variant": "callout",
         "tone": "cream",
         "eyebrow": "Did you know?",
-        "body": "Trans fat is found naturally in meat and dairy products due to partial hydrogenation in the stomachs of ruminant animals (cattle, sheep). TFA ranges between 2.6 % to 6.8 % of total fatty acids, varying with season and country of origin. EFSA has concluded that ruminant trans fats carry the same cardiovascular risk as industrial trans fats and yet there is no legal maximum for ruminant trans fat in meat and dairy products or an obligation to declare trans fat content on their labels.\n\nSources: IMACE/IFMA Factsheet 'What are trans fatty acids?' | EU Regulation 2019/649 | EFSA NDA Panel opinion on trans fats | WHO REPLACE framework | 'Margarine, NOVA and the Butter Comparison' (IMACE, 2026)"
+        "body": "Trans fat is found naturally in meat and dairy products due to partial hydrogenation in the stomachs of ruminant animals (cattle, sheep). TFA ranges between 2.6 % to 6.8 % of total fatty acids, varying with season and country of origin. EFSA has concluded that ruminant trans fats carry the same cardiovascular risk as industrial trans fats and yet there is no legal maximum for ruminant trans fat in meat and dairy products or an obligation to declare trans fat content on their labels.",
+        "sources": [
+          "Sources: IMACE/IFMA Factsheet 'What are trans fatty acids?' | EU Regulation 2019/649 | EFSA NDA Panel opinion on trans fats | WHO REPLACE framework | 'Margarine, NOVA and the Butter Comparison' (IMACE, 2026)"
+        ]
       }
     },
     {
@@ -63,7 +69,7 @@
         "variant": "section",
         "tone": "paper",
         "heading": "Margarine contains palm oil, but isn’t it bad for the planet?",
-        "body": "Some margarine does contain palm oil. It is used because it gives margarine its spreadable texture at room temperature.\n\nThe concern about deforestation is legitimate and is taken very seriously. The European margarine sector's position is clear: the answer to unsustainable palm oil is not less palm oil,  it is certified sustainable palm oil. That is why the sector is committed to sourcing through the Round Table on Sustainable Palm Oil (RSPO), which sets strict requirements for:\n\nNo new deforestation -- protecting High Conservation Value and High Carbon Stock areas.\n\nNo burning of land for clearance.\n\nFair treatment of workers and local communities.\n\nFull supply chain traceability.\n\nOngoing monitoring and certification renewal.\n\nSources: IMACE/Spread the Word 'Nieuwe teksten' | Round Table on Sustainable Palm Oil: www.rspo.org | Nilsson K et al. LCA 2010 (land use comparison) | IMACE/Spread the Word 'margarine is everyday green'"
+        "body": "Some margarine does contain palm oil. It is used because it gives margarine its spreadable texture at room temperature.\n\nThe concern about deforestation is legitimate and is taken very seriously. The European margarine sector's position is clear: the answer to unsustainable palm oil is not less palm oil,  it is certified sustainable palm oil. That is why the sector is committed to sourcing through the Round Table on Sustainable Palm Oil (RSPO), which sets strict requirements for:\n\nNo new deforestation -- protecting High Conservation Value and High Carbon Stock areas.\n\nNo burning of land for clearance.\n\nFair treatment of workers and local communities.\n\nFull supply chain traceability.\n\nOngoing monitoring and certification renewal."
       }
     },
     {
@@ -74,6 +80,9 @@
             "title": "No new development on peatland",
             "body": "This is important, because the bigger picture is far more complex than the media suggests.\n\nPalm oil is the most land-efficient oil crop in the world, producing more oil per hectare than any alternative. If all palm oil used in food production were replaced with sunflower, rapeseed or soybean oil, the total agricultural land required would be significantly higher. Eliminating palm oil does not automatically improve the environmental outcome. It depends entirely on what replaces it and how that is produced.\n\nCertified sustainable palm oil production, when genuinely implemented, protects biodiversity, supports local livelihoods and ensures traceability from plantation to product. The sector continues to work towards increasing the share of RSPO-certified palm oil in European margarines.\n\nBy the end of 2026, EU Regulation 2023/1115 comes into full force. It will require mandatory proof that all palm oil and soy entering the EU supply chain is free from deforestation, with full plot-level traceability from origin to product."
           }
+        ],
+        "sources": [
+          "Sources: IMACE/Spread the Word 'Nieuwe teksten' | Round Table on Sustainable Palm Oil: www.rspo.org | Nilsson K et al. LCA 2010 (land use comparison) | IMACE/Spread the Word 'margarine is everyday green'"
         ]
       }
     },
@@ -110,7 +119,10 @@
         "variant": "callout",
         "tone": "cream",
         "eyebrow": "What the science tells us",
-        "body": "Positive cardiovascular outcomes.  Multiple large prospective cohort studies show that higher intake of polyunsaturated fats from plant oils is associated with lower cardiovascular disease risk and all-cause mortality.\n\nReduced mortality.  A 2025 analysis of three large US cohort studies (Guasch-Ferre et al., JAMA Internal Medicine) found that replacing 10g per day of butter with plant-based oils, including margarine, was associated with a 17% reduction in total mortality.\n\nHealthy dietary patterns.  The Mediterranean and Nordic dietary patterns, among the most robustly evidence-based healthy eating patterns in the world, are rich in rapeseed and sunflower oil.\n\nThe benefits of unsaturated fats.  A 2020 Cochrane Review (Hooper et al.) found that reducing saturated fat and replacing it with unsaturated fat -- which includes seed oils -- reduced cardiovascular events by around 21%. This is one of the most thoroughly reviewed questions in nutrition science.\n\nSources: EFSA NDA Panel opinions on dietary fats and linoleic acid | American Heart Association: Dietary Fats and Cardiovascular Disease advisory (2017) | Hooper L et al. (2020) Cochrane Review -- saturated fat and cardiovascular disease | Guasch-Ferre M et al. (2025) JAMA Internal Medicine | WHO Healthy Diet fact sheet | 'Margarine, NOVA and the Butter Comparison' (IMACE, 2026) | IMACE/IFMA Factsheet: Facts on Fats"
+        "body": "Positive cardiovascular outcomes.  Multiple large prospective cohort studies show that higher intake of polyunsaturated fats from plant oils is associated with lower cardiovascular disease risk and all-cause mortality.\n\nReduced mortality.  A 2025 analysis of three large US cohort studies (Guasch-Ferre et al., JAMA Internal Medicine) found that replacing 10g per day of butter with plant-based oils, including margarine, was associated with a 17% reduction in total mortality.\n\nHealthy dietary patterns.  The Mediterranean and Nordic dietary patterns, among the most robustly evidence-based healthy eating patterns in the world, are rich in rapeseed and sunflower oil.\n\nThe benefits of unsaturated fats.  A 2020 Cochrane Review (Hooper et al.) found that reducing saturated fat and replacing it with unsaturated fat -- which includes seed oils -- reduced cardiovascular events by around 21%. This is one of the most thoroughly reviewed questions in nutrition science.",
+        "sources": [
+          "Sources: EFSA NDA Panel opinions on dietary fats and linoleic acid | American Heart Association: Dietary Fats and Cardiovascular Disease advisory (2017) | Hooper L et al. (2020) Cochrane Review -- saturated fat and cardiovascular disease | Guasch-Ferre M et al. (2025) JAMA Internal Medicine | WHO Healthy Diet fact sheet | 'Margarine, NOVA and the Butter Comparison' (IMACE, 2026) | IMACE/IFMA Factsheet: Facts on Fats"
+        ]
       }
     },
     {

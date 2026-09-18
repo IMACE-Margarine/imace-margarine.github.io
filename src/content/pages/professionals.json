@@ -107,8 +107,12 @@
       "props": {
         "variant": "card",
         "tone": "paper",
+        "eyebrow": "How It's Made",
         "heading": "The technology behind the performance",
-        "body": "Modern industrial margarine achieves its functional properties through two key processing technologies, both of which produce fats with excellent technical performance and no industrial trans fats:\n\nInteresterification (fat rearrangement) A controlled process that reorganises the arrangement of fatty acids within the fat molecule without changing the fatty acids themselves. This modifies the melting behaviour and crystal structure of the fat, producing solid or semi-solid fats from liquid plant oils without the trans fats associated with partial hydrogenation.\n\nFractionation  A process that separates a fat into solid and liquid fractions by controlled cooling and filtration. Palm oil fractionation, for example, yields a solid stearin fraction with the high melting point needed for lamination, and a liquid olein fraction used in cooking oils. Combined with interesterification, fractionation gives formulators precise control over the fat system.\n\nSources: Alfa Laval 'Margarine Plant Systems' | IMACE/IFMA 'What are trans fatty acids?' | IMACE/Spread the Word 'Nieuwe teksten' — fat rearrangement and fractionation definitions"
+        "body": "Modern industrial margarine achieves its functional properties through two key processing technologies, both of which produce fats with excellent technical performance and no industrial trans fats:\n\nInteresterification (fat rearrangement) A controlled process that reorganises the arrangement of fatty acids within the fat molecule without changing the fatty acids themselves. This modifies the melting behaviour and crystal structure of the fat, producing solid or semi-solid fats from liquid plant oils without the trans fats associated with partial hydrogenation.\n\nFractionation  A process that separates a fat into solid and liquid fractions by controlled cooling and filtration. Palm oil fractionation, for example, yields a solid stearin fraction with the high melting point needed for lamination, and a liquid olein fraction used in cooking oils. Combined with interesterification, fractionation gives formulators precise control over the fat system.",
+        "sources": [
+          "Sources: Alfa Laval 'Margarine Plant Systems' | IMACE/IFMA 'What are trans fatty acids?' | IMACE/Spread the Word 'Nieuwe teksten' — fat rearrangement and fractionation definitions"
+        ]
       }
     },
     {
@@ -148,6 +152,7 @@
       "props": {
         "variant": "card",
         "tone": "paper",
+        "eyebrow": "Want to Work With Us?",
         "body": "IMACE member companies include Europe's leading suppliers of industrial fats and margarines. Their technical and application teams work directly with food manufacturers on reformulation projects — from initial fat selection through to production trials and finished product optimisation. [Link to IMACE member companies via www.imace.org\n\nFor product-specific information, contact your supplier or visit the IMACE member company websites for detailed product specifications, technical data sheets and application guidance. [Link to IMACE member pages"
       }
     },

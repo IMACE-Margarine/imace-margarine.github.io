@@ -97,10 +97,17 @@ for (const page of wireframe.pages) {
       /* Bullet lists are the one transformation the seed applies. */
       const split = SPLIT_TABLE_CELLS.get(raw);
       const needles = (split ?? [raw]).map((n) => flatten(n).replace(/• /g, '- '));
-      if (!needles.every((n) => hay.includes(n))) {
+
+      /* The rendered page is the real test: what a reader sees. A content file
+         may legitimately split a sentence across two fields — a stat tile holds
+         the figure and the words around it separately — and it still reaches
+         the page whole. Without a build, fall back to the content files. */
+      if (rendered) {
+        if (!needles.every((n) => rendered.includes(n))) {
+          missing.push({ page: page.id, index, text: raw, where: 'rendered page' });
+        }
+      } else if (!needles.every((n) => hay.includes(n))) {
         missing.push({ page: page.id, index, text: raw, where: 'content' });
-      } else if (rendered && !needles.every((n) => rendered.includes(n))) {
-        missing.push({ page: page.id, index, text: raw, where: 'rendered page' });
       }
     }
   }
