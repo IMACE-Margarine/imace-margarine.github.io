@@ -37,6 +37,7 @@ depart from the design export, and who signed them off) and **open questions**
 | 27 | The photo placeholder's position class was written twice (`relative` and `absolute`), and Tailwind emits `.relative` last, so every full-bleed slot collapsed to zero height and the hero showed the page background instead of the export's green gradient. Fixed — not a design decision, a bug | n/a |
 | 28 | `Hero` takes a `level`. The wireframe asks for "Margarine in Professional Kitchens" to be treated "like the opening of the site but on the same page" (para 463), so it is a hero band mid-page with an h2 — a page has one h1, and it is already spent. The wordmark and scroll cue stay at the top of the page | Project owner, this build |
 | 29 | The Home page's quick-link cards are links to the pages they describe. The export renders them as plain cards, which leaves the page's own navigation inert | Project owner, this build |
+| 33 | The `/planet` and `/benefits` tile figures and the Home timeline years are `verdigris`, not the export's `gold-deep`. As text on a pale band `gold-deep` reads 1.78:1 and 2.01:1, against the 3:1 that large text needs — the tile figure is a 44px numeral carrying the tile's whole meaning. `verdigris` reads 5.71:1 and 6.44:1. `gold-deep` keeps every other job it has, all of them on dark grounds or as a background | Project owner, this build |
 | 32 | The carousel arrows are `hidden` until the script removes the attribute. The track scroll-snaps natively, so without JavaScript the carousel still works — it has no arrows rather than two dead ones | Proposed by the build, flagged |
 | 31 | The pull quote's large decorative quotation mark moved from the template into `site.json`. It is `aria-hidden`, but quotation marks are locale-specific — German sets „ and French « — so it falls under the no-hardcoded-strings rule like any other string | Proposed by the build, flagged |
 | 30 | `/llms.txt` lists every glossary term with its own `/glossary#slug` link, rather than linking the glossary page once. The definitions are the part of this site most likely to be quoted, every term already has a stable anchor, and a definition is short enough to be its own note. `/llms-full.txt`, the optional companion carrying every page's complete text, is deliberately not generated: the requirements name `llms.txt`, and the full copy is already on seven crawlable pages | Project owner, this build |
@@ -165,34 +166,27 @@ Not changed, though they look like candidates: `2.6 % to 6.8 %` keeps its space
 before the percent sign, in the table and in the copy. It is consistent
 throughout the document and may well be deliberate.
 
-### 8. Three colour pairings fail WCAG AA — designer's call
+### 8. `shadow` takes no accessible text — designer's call
 
-`pnpm qa` computes every pairing the site renders, opacity included. Three
-fail, and all three are palette decisions rather than implementation ones, so
-they are listed as known in `scripts/qa.mjs` and left alone — changing them
-would be redrawing the design rather than building it. Everything else passes.
+`pnpm qa` computes every pairing the site renders, opacity included. One is
+left failing, and it is a palette decision rather than an implementation one,
+so it is listed as known in `scripts/qa.mjs` rather than repainted here.
 
 | Where | Pairing | Ratio | Needs |
 |---|---|---|---|
 | Every fourth box, site-wide | `ecru` on `shadow` | 2.98:1 | 4.5:1 |
-| `/planet` and `/benefits` tiles | `gold-deep` on `sage-tint` | 1.78:1 | 3:1 |
-| Home timeline years | `gold-deep` on `paper` | 2.01:1 | 3:1 |
 
-**`shadow` takes no accessible text at all.** Its best case is `paper` at
-3.73:1, still short of the 4.5:1 that 14.5px box copy needs; `verdigris-ink`
-reaches 3.47:1. Either `shadow` darkens, or it leaves the box cycle, or boxes
-using it carry no body copy.
+There is no foreground that fixes it: `paper` reaches 3.73:1 and
+`verdigris-ink` 3.47:1, both short of the 4.5:1 that 14.5px box copy needs.
+Either `shadow` darkens, or it leaves the four-colour box cycle, or boxes
+drawn in it carry no body copy.
 
-**`gold-deep` is a dark-ground colour.** It is 6.44:1 on `verdigris-ink` and
-1.70–2.01:1 on every light ground the site has. Both failures above are it
-being used as text on a pale band. The tile figure at 1.78:1 is the worst
-thing on the site for legibility — a 44px numeral that is the entire point of
-the tile. `verdigris` in its place reads 5.71:1 and stays coloured;
-`verdigris-ink` reads 11.46:1.
-
-**Recommendation:** swap the tile figure and the timeline year to `verdigris`,
-and either darken `shadow` or drop it from the box cycle. All three are one-line
-changes once the call is made.
+**Settled, for the record.** Two further failures were `gold-deep` used as text
+on a pale ground — the `/planet` and `/benefits` tile figures at 1.78:1, and
+the Home timeline years at 2.01:1. `gold-deep` is a dark-ground colour: 6.44:1
+on `verdigris-ink`, but 1.70–2.01:1 on every light ground in the system. Both
+are now `verdigris`, which reads 5.71:1 and 6.44:1 respectively and stays a
+colour rather than going to ink. Deviation 33.
 
 ### 9. Glossary anchors are fixed from now on
 

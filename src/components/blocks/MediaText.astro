@@ -41,7 +41,9 @@ const { eyebrow, heading, body, photoLabel, timelineItems, reverse = false, sour
           <ol class="flex flex-col gap-5.5 border-l-2 border-verdigris-ink/14 pl-6.5">
             {timelineItems.map((item) => (
               <li>
-                <div class="relative font-serif text-[20px]/none font-bold text-gold-deep">
+                {/* verdigris, not the export's gold-deep, which reads 2.01:1
+                    on this band. See open question 8. */}
+                <div class="relative font-serif text-[20px]/none font-bold text-verdigris">
                   {/* Sits on the rail: half the 9px dot, plus the 26px inset
                       and the 2px border. */}
                   <span

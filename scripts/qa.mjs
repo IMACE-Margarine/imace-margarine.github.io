@@ -98,8 +98,8 @@ const PAIRS = [
   ['nav footline', 'verdigris-ink', 'sage-tint', 0.7],
   ['carousel arrow', 'verdigris-ink', 'sage-tint', 0.55, 'ui'],
   // Large text: headings and figures.
-  ['tile figure', 'gold-deep', 'sage-tint', 1, 'large'],
-  ['timeline year', 'gold-deep', 'paper', 1, 'large'],
+  ['tile figure', 'verdigris', 'sage-tint', 1, 'large'],
+  ['timeline year', 'verdigris', 'paper', 1, 'large'],
   ['heading', 'verdigris-ink', 'paper', 1, 'large'],
   ['heading', 'verdigris-ink', 'sage-tint', 1, 'large'],
   ['heading', 'verdigris-ink', 'ecru', 1, 'large'],
@@ -117,8 +117,6 @@ const PAIRS = [
  */
 const ACCEPTED = new Map([
   ['box copy: ecru/94 on shadow', 'shadow takes no accessible text; see open question 8'],
-  ['tile figure: gold-deep on sage-tint', 'gold-deep is a dark-ground colour; see open question 8'],
-  ['timeline year: gold-deep on paper', 'gold-deep is a dark-ground colour; see open question 8'],
 ]);
 
 const accepted = new Set();
