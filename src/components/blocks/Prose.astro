@@ -3,6 +3,7 @@
    site (35 of 51 blocks). Three variants, each taking any of four tones. */
 import Eyebrow from '../ui/Eyebrow.astro';
 import RichText from '../ui/RichText.astro';
+import Sources from '../ui/Sources.astro';
 import { TONE } from '../../lib/tokens';
 import { BAND_X } from '../../lib/layout';
 
@@ -12,9 +13,10 @@ interface Props {
   eyebrow?: string;
   heading?: string;
   body: string;
+  sources?: string[];
 }
 
-const { variant, tone, eyebrow, heading, body } = Astro.props;
+const { variant, tone, eyebrow, heading, body, sources } = Astro.props;
 const toned = TONE[tone];
 ---
 
@@ -25,6 +27,7 @@ const toned = TONE[tone];
         {eyebrow && <Eyebrow text={eyebrow} />}
         {heading && <h2 class="font-serif text-h2">{heading}</h2>}
         <RichText content={body} class="text-body opacity-92" />
+        <Sources sources={sources} class="mt-2" />
       </div>
     </section>
   )
@@ -42,6 +45,7 @@ const toned = TONE[tone];
         {eyebrow && <Eyebrow text={eyebrow} />}
         {heading && <h2 class="font-serif text-h2">{heading}</h2>}
         <RichText content={body} class="text-body opacity-92" />
+        <Sources sources={sources} class="mt-2" />
       </div>
     </div>
   )
@@ -59,6 +63,7 @@ const toned = TONE[tone];
         {eyebrow && <Eyebrow text={eyebrow} />}
         {heading && <h2 class="font-serif text-h2">{heading}</h2>}
         <RichText content={body} class="text-body opacity-92" />
+        <Sources sources={sources} class="mt-2" />
       </div>
     </div>
   )

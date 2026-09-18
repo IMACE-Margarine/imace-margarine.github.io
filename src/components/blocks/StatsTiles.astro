@@ -1,15 +1,17 @@
 ---
 /* 8b. Stats, tiles variant — a row of big-number callouts. */
 import Eyebrow from '../ui/Eyebrow.astro';
+import Sources from '../ui/Sources.astro';
 import { BAND_X } from '../../lib/layout';
 
 interface Props {
   eyebrow?: string;
   heading?: string;
   tiles: { value: string; label: string }[];
+  sources?: string[];
 }
 
-const { eyebrow, heading, tiles } = Astro.props;
+const { eyebrow, heading, tiles, sources } = Astro.props;
 const hasHead = Boolean(eyebrow || heading);
 ---
 
@@ -36,4 +38,6 @@ const hasHead = Boolean(eyebrow || heading);
       ))
     }
   </ul>
+
+  <Sources sources={sources} class="mx-auto mt-6 max-w-295" />
 </section>

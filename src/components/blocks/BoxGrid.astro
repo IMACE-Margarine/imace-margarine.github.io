@@ -5,6 +5,7 @@
    the same component. Reflows to one column on small screens. */
 import Eyebrow from '../ui/Eyebrow.astro';
 import RichText from '../ui/RichText.astro';
+import Sources from '../ui/Sources.astro';
 import { BOX_COLOURS, WIDE_BOX_THRESHOLD } from '../../lib/tokens';
 import { BAND_X } from '../../lib/layout';
 
@@ -13,9 +14,10 @@ interface Props {
   heading?: string;
   intro?: string;
   items: { title: string; body: string }[];
+  sources?: string[];
 }
 
-const { eyebrow, heading, intro, items } = Astro.props;
+const { eyebrow, heading, intro, items, sources } = Astro.props;
 const hasHead = Boolean(eyebrow || heading || intro);
 ---
 
@@ -48,4 +50,6 @@ const hasHead = Boolean(eyebrow || heading || intro);
       ))
     }
   </ul>
+
+  <Sources sources={sources} class="mx-auto mt-6 max-w-320" />
 </section>

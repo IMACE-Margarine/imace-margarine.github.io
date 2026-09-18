@@ -13,6 +13,11 @@ import { glob } from 'astro/loaders';
    other string is plain text.
 --------------------------------------------------------------------------- */
 
+/* Citation lines the wireframe prints under a section ("Sources: …"). They are
+   customer-facing text, so they appear on the page — but as a quiet footnote
+   under the copy rather than as another paragraph of it. */
+const sources = z.array(z.string()).optional();
+
 const timelineItem = z.object({
   year: z.string(),
   text: z.string(),
@@ -39,6 +44,7 @@ const prose = z.object({
   eyebrow: z.string().optional(),
   heading: z.string().optional(),
   body: z.string(), // markdown
+  sources,
 });
 
 /* 4. MediaText — text beside a photo, or beside a vertical timeline.
@@ -54,6 +60,7 @@ const mediaText = z
     photoLabel: z.string().optional(),
     timelineItems: z.array(timelineItem).min(1).optional(),
     reverse: z.boolean().default(false),
+    sources,
   })
   .refine((v) => Boolean(v.photoLabel) !== Boolean(v.timelineItems), {
     message: 'MediaText needs exactly one of photoLabel or timelineItems',
@@ -65,6 +72,7 @@ const boxGrid = z.object({
   heading: z.string().optional(),
   intro: z.string().optional(), // markdown
   items: z.array(titleBody).min(1),
+  sources,
 });
 
 /* 6. Carousel — horizontal scroll-snap row of cards. */
@@ -108,6 +116,7 @@ const statsTiles = z.object({
   eyebrow: z.string().optional(),
   heading: z.string().optional(),
   tiles: z.array(z.object({ value: z.string(), label: z.string() })).min(1),
+  sources,
 });
 
 /* 9. AudienceChooser — a signpost to two audience sections.

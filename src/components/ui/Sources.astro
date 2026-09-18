@@ -1,0 +1,23 @@
+---
+/* Citation lines the wireframe prints beneath a section.
+
+   They are customer-facing text in the client's document, so they appear on the
+   page — but set as a quiet footnote rather than another paragraph of body
+   copy, which is how they read in the source. */
+interface Props {
+  sources?: string[];
+  class?: string;
+}
+
+const { sources, class: className } = Astro.props;
+---
+
+{
+  sources?.length ? (
+    <div class:list={['flex flex-col gap-1 text-micro leading-[1.5] normal-case opacity-55', className]}>
+      {sources.map((line) => (
+        <p>{line}</p>
+      ))}
+    </div>
+  ) : null
+}

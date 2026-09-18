@@ -5,6 +5,7 @@
 import Eyebrow from '../ui/Eyebrow.astro';
 import PhotoSlot from '../ui/PhotoSlot.astro';
 import RichText from '../ui/RichText.astro';
+import Sources from '../ui/Sources.astro';
 import { BAND_X } from '../../lib/layout';
 
 interface Props {
@@ -14,9 +15,10 @@ interface Props {
   photoLabel?: string;
   timelineItems?: { year: string; text: string }[];
   reverse?: boolean;
+  sources?: string[];
 }
 
-const { eyebrow, heading, body, photoLabel, timelineItems, reverse = false } = Astro.props;
+const { eyebrow, heading, body, photoLabel, timelineItems, reverse = false, sources } = Astro.props;
 ---
 
 <section class:list={[BAND_X, 'w-full bg-paper py-14 md:py-22']}>
@@ -30,6 +32,7 @@ const { eyebrow, heading, body, photoLabel, timelineItems, reverse = false } = A
       {eyebrow && <Eyebrow text={eyebrow} />}
       <h2 class="font-serif text-h2">{heading}</h2>
       <RichText content={body} class="text-mt opacity-90" />
+      <Sources sources={sources} class="mt-1" />
     </div>
 
     <div class="min-w-75 shrink grow basis-105">
