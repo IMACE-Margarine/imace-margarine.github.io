@@ -1,5 +1,7 @@
 [build]
-  command = "pnpm build"
+  # verify:copy asserts that every customer-facing paragraph of the client's
+  # wireframe appears on the site verbatim. A deploy that has lost copy fails.
+  command = "pnpm build && pnpm verify:copy"
   publish = "dist"
 
 [build.environment]
