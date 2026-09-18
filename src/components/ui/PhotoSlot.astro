@@ -29,8 +29,12 @@ const framed = variant === 'framed';
 
 <div
   class:list={[
-    'relative overflow-hidden',
-    framed ? 'aspect-4/3 w-full rounded-[20px]' : 'absolute inset-0',
+    'overflow-hidden',
+    /* The position utility has to be written once, not twice: Tailwind emits
+       `.absolute` before `.relative`, so a `relative absolute` pair silently
+       resolves to `relative` and a bleed slot collapses to nothing — which is
+       how the hero came to show the page background instead of a photograph. */
+    framed ? 'relative aspect-4/3 w-full rounded-[20px]' : 'absolute inset-0',
     className,
   ]}
 >
