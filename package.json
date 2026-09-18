@@ -1,6 +1,7 @@
 {
   "name": "margarine",
   "type": "module",
+  "packageManager": "pnpm@11.2.2",
   "version": "0.0.1",
   "engines": {
     "node": ">=22.12.0"
