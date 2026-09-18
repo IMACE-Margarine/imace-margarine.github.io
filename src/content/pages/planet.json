@@ -50,11 +50,11 @@
       "props": {
         "tiles": [
           {
-            "value": "Less than ⅓",
+            "value": "Less than 1/3",
             "label": "of the carbon footprint."
           },
           {
-            "value": "Around ½",
+            "value": "Around 1/2",
             "label": "the land use."
           }
         ],

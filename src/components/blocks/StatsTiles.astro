@@ -29,10 +29,14 @@ const hasHead = Boolean(eyebrow || heading);
     {
       tiles.map((tile) => (
         <li class="flex shrink grow basis-55 flex-col gap-1.5 rounded-[18px] bg-sage-tint px-6.5 py-7.5">
-          {/* NOTE: "⅓" (U+2153) is in no Noto Serif subset and falls back to
-              Georgia here, beside a "½" that renders in Noto Serif. Unresolved —
-              see open question 1 in docs/open-questions.md. */}
-          <span class="font-serif text-[44px]/none font-black text-gold-deep">{tile.value}</span>
+          {/* Fractions are written as digits ("1/3") and composed by Noto
+              Serif's own `frac` feature, because U+2153 is in none of its
+              subsets and would fall back to Georgia beside a Noto Serif ½.
+              Where the feature is unavailable the value reads "1/3", still in
+              the right typeface. See open question 1. */}
+          <span class="font-serif text-[44px]/none font-black text-gold-deep diagonal-fractions">
+            {tile.value}
+          </span>
           <span class="text-[14.5px]/[1.5] opacity-88">{tile.label}</span>
         </li>
       ))

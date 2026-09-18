@@ -195,7 +195,7 @@ const asTile = (sentence) => {
   /* The client set the figure in bold, which says exactly where to split. */
   const bold = sentence.match(/^\*\*([^*]+)\*\*\s*(.*)$/s);
   if (bold) return { value: bold[1].trim(), label: bold[2].trim() };
-  const m = sentence.match(/^(.*?(?:[¼½⅓⅔¾]|\d[\d.,–—-]*\s?%?))\s+(.*)$/);
+  const m = sentence.match(/^(.*?(?:[¼½⅓⅔¾]|\d+\/\d+|\d[\d.,–—-]*\s?%?))\s+(.*)$/);
   return m ? { value: m[1].trim(), label: m[2].trim() } : { value: sentence, label: '' };
 };
 
@@ -317,7 +317,9 @@ function sectionToBlocks(pageId, index, raw, carried = null) {
     /* "[I will use design elements to make these stats stand out]" — the short
        comparison sentences become big-number tiles. */
     case 'stats': {
-      const isStat = (line) => line.length < 60 && /[¼½⅓⅔¾]|\d\s?%/.test(line);
+      /* A short line carrying a figure: a fraction (written as digits, see
+         copy-fixes.mjs) or a percentage. */
+      const isStat = (line) => line.length < 60 && /[¼½⅓⅔¾]|\d\s?%|\d\/\d/.test(line);
       const stats = sec.body.filter(isStat);
       const prose = sec.body.filter((l) => !isStat(l));
       const blocks = [];

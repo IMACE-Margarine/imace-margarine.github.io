@@ -21,6 +21,14 @@ export const CORRECTIONS = [
     to: 'cardiovascular disease. These fats',
     where: 'the "Trans fats (TFA)" box, /benefits',
   },
+  /* Not a typo — a font limitation, and the only fix that does not leave two
+     typefaces side by side. U+2153 (⅓) is in no Noto Serif subset: not latin,
+     not latin-ext, not math, whose range stops at U+214F. It falls back to
+     Georgia, directly above a U+00BD (½) that renders in Noto Serif, both at
+     44px on /planet. Written as digits and set with the font's own `frac`
+     feature, both tiles render as true fractions in Noto Serif. */
+  { from: '⅓', to: '1/3', where: 'the carbon-footprint tile, /planet' },
+  { from: '½', to: '1/2', where: 'the land-use tile, /planet' },
 ];
 
 /**
