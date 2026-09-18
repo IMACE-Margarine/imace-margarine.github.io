@@ -93,7 +93,7 @@ const hasHead = Boolean(eyebrow || heading || intro);
       type="button"
       data-carousel-prev
       aria-label={site.carousel.previousLabel}
-      class="cursor-pointer p-2 text-verdigris-ink opacity-55 hover:opacity-100 disabled:cursor-default disabled:opacity-20"
+      class="cursor-pointer p-2 text-verdigris-ink opacity-55 transition-opacity hover:opacity-100 disabled:cursor-default disabled:opacity-20 motion-reduce:transition-none"
     >
       <svg width="26" height="20" viewBox="0 0 26 20" fill="none" aria-hidden="true">
         <path d="M12 3L4 10L12 17" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path>
@@ -103,7 +103,7 @@ const hasHead = Boolean(eyebrow || heading || intro);
       type="button"
       data-carousel-next
       aria-label={site.carousel.nextLabel}
-      class="cursor-pointer p-2 text-verdigris-ink opacity-55 hover:opacity-100 disabled:cursor-default disabled:opacity-20"
+      class="cursor-pointer p-2 text-verdigris-ink opacity-55 transition-opacity hover:opacity-100 disabled:cursor-default disabled:opacity-20 motion-reduce:transition-none"
     >
       <svg width="26" height="20" viewBox="0 0 26 20" fill="none" aria-hidden="true">
         <path d="M14 3L22 10L14 17" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path>
