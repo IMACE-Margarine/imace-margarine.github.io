@@ -148,9 +148,10 @@
     },
     {
       "anchor": "margarine-in-professional-kitchens",
-      "component": "MediaText",
+      "component": "Hero",
       "props": {
-        "heading": "Margarine in Professional Kitchens",
+        "level": 2,
+        "headline": "Margarine in Professional Kitchens",
         "body": "Behind every great dish in a restaurant, hotel or catering kitchen is a chef who knows their ingredients inside out. Margarine is a trusted tool in that kitchen: consistent, versatile, functional and increasingly aligned with the demand for plant-based, lower saturated fat options.\n\nThis section is for foodservice professionals, HoReCa operators, catering managers and culinary teams who want to understand what margarine can do in a professional setting.\n\nProfessional kitchens operate at speed, scale and precision. Every ingredient must perform reliably, batch after batch, service after service. Margarine delivers exactly that: consistent quality, predictable behaviour under heat, and the versatility to work across an enormous range of dishes.",
         "photoLabel": "cooks in professional kitchen"
       }

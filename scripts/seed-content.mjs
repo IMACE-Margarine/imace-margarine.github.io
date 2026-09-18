@@ -72,6 +72,13 @@ const AS_CAROUSEL = new Set([
   'ingredients:3',   // the five core oils
 ]);
 
+/* Sections the wireframe asks to be treated "like the opening of the site but
+   on the same page" (para 463) — a full band with a photograph behind it,
+   mid-page. The heading is an h2: the page's h1 is its own opening. */
+const AS_HERO = new Set([
+  'professionals:8', // Margarine in Professional Kitchens
+]);
+
 const ANCHORS = {
   'professionals:1': 'margarine-as-a-food-ingredient',
   'professionals:8': 'margarine-in-professional-kitchens',
@@ -241,6 +248,20 @@ function sectionToBlocks(pageId, index, raw, carried = null) {
     component: 'BoxGrid',
     props: { ...extra, items: items(sec.items), ...sourcesOf(sec) },
   });
+
+  /* A band of its own, like the top of a page. */
+  if (AS_HERO.has(key)) {
+    return [withAnchor({
+      component: 'Hero',
+      props: {
+        level: 2,
+        ...eyebrow,
+        headline: sec.heading ?? '',
+        body: bodyOf(sec),
+        ...(sec.photo ? { photoLabel: sec.photo } : {}),
+      },
+    })];
+  }
 
   /* A photo direction wins over the prose layouts: it reaches the page as the
      caption naming the shot the placeholder stands in for, which only the
@@ -418,7 +439,8 @@ const COMPARISON_TABLE = {
 
 /* The background each block paints, for the blocks that do not choose one. */
 const FIXED_BAND = {
-  Hero: 'dark', MediaText: 'paper', Carousel: 'sage', Quote: 'dark',
+  Hero: 'dark', /* only without a photograph — see bandOf */
+  MediaText: 'paper', Carousel: 'sage', Quote: 'dark',
   StatsTable: 'paper', StatsTiles: 'paper', AudienceChooser: 'sage',
   CTANext: 'dark', GlossaryList: 'paper',
 };
@@ -431,7 +453,11 @@ const bandOf = (b) =>
     ? (b.props.variant === 'section' ? b.props.tone : 'cream') /* card and callout sit on ecru */
     : b.component === 'BoxGrid'
       ? b.props.tone
-      : FIXED_BAND[b.component];
+      : /* A photograph is its own kind of ground: it never seams against a flat
+           band, however dark the scrim over it is. */
+        b.component === 'Hero' && b.props.photoLabel
+        ? 'photo'
+        : FIXED_BAND[b.component];
 
 /**
  * Colours the bands that carry a tone, walking the page top to bottom and

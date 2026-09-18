@@ -38,12 +38,17 @@ const boxItem = titleBody.extend({
   items: z.array(titleBody).min(1).optional(),
 });
 
-/* 2. Hero — full-bleed page header, once at the top of every page. */
+/* 2. Hero — full-bleed page header, at the top of every page and once
+   mid-page. `level` is the heading it renders: a page has one h1, so the
+   Professional Kitchens band the wireframe asks for (para 463) takes an h2.
+   `photoLabel` is optional — without one the band is a flat colour, which is
+   what the Glossary uses. */
 const hero = z.object({
+  level: z.union([z.literal(1), z.literal(2)]).default(1),
   eyebrow: z.string().optional(),
   headline: z.string(),
   body: z.string(), // markdown
-  photoLabel: z.string(),
+  photoLabel: z.string().optional(),
 });
 
 /* 3. Prose — long-form reading block.

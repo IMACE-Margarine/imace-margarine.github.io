@@ -1,6 +1,16 @@
 ---
-/* 2. Hero — the full-bleed header at the top of every page except the
-   Glossary, which is a reference page and deliberately has none. */
+/* 2. Hero — the full-bleed header at the top of a page, and once mid-page.
+
+   `level` is what makes the second use possible. The wireframe asks for
+   "Margarine in Professional Kitchens" to be treated "like the opening of the
+   site but on the same page" (para 463): the same band, but a section heading,
+   because a page has one h1 and it is already spent. The wordmark and the
+   scroll cue belong to the top of a page and appear only there.
+
+   `photoLabel` is optional. Without it the band is a flat colour — which is
+   what the Glossary wants: it is a reference page, added after the design was
+   handed over, and inventing a photo direction for it would be putting words in
+   the designer's mouth. */
 import Eyebrow from '../ui/Eyebrow.astro';
 import PhotoSlot from '../ui/PhotoSlot.astro';
 import RichText from '../ui/RichText.astro';
@@ -8,38 +18,59 @@ import { site } from '../../lib/site';
 import { BAND_X } from '../../lib/layout';
 
 interface Props {
+  level?: 1 | 2;
   eyebrow?: string;
   headline: string;
   body: string;
-  photoLabel: string;
+  photoLabel?: string;
 }
 
-const { eyebrow, headline, body, photoLabel } = Astro.props;
+const { level = 1, eyebrow, headline, body, photoLabel } = Astro.props;
+const Heading = level === 1 ? 'h1' : 'h2';
+const opening = level === 1;
+
+/* A photograph wants the screen; a flat colour does not — 88vh of plain
+   verdigris above a glossary is a lot of nothing to scroll past. */
+const height = !photoLabel ? 'min-h-[52vh]' : opening ? 'min-h-[88vh]' : 'min-h-[62vh]';
 ---
 
-<header class="relative flex min-h-[88vh] w-full flex-col justify-end overflow-hidden">
-  <PhotoSlot variant="bleed" label={photoLabel} />
+<header
+  class:list={[
+    'relative flex w-full flex-col justify-end overflow-hidden',
+    height,
+    !photoLabel && 'bg-verdigris-ink',
+  ]}
+>
+  {photoLabel && <PhotoSlot variant="bleed" label={photoLabel} />}
 
   {/* The wordmark, standing in for a logo until one exists. */}
-  <span class="absolute top-8 left-8 z-3 text-eyebrow tracking-[.22em] text-ecru/85 uppercase">
-    {site.hero.wordmark}
-  </span>
+  {
+    opening && (
+      <span class="absolute top-8 left-8 z-3 text-eyebrow tracking-[.22em] text-ecru/85 uppercase">
+        {site.hero.wordmark}
+      </span>
+    )
+  }
 
   <div class:list={[BAND_X, 'relative z-2 flex max-w-230 flex-col gap-4.5 pt-14 pb-16']}>
     {eyebrow && <Eyebrow text={eyebrow} class="text-ecru/90" />}
-    <h1 class="font-serif text-hero text-white">{headline}</h1>
+    <Heading class="font-serif text-hero text-white">{headline}</Heading>
     <RichText content={body} class="max-w-160 text-lead text-paper/92" />
   </div>
 
-  <div
-    class="absolute right-9 bottom-[26px] z-3 flex flex-col items-center gap-2 text-paper/75"
-    aria-hidden="true"
-  >
-    <svg width="14" height="20" viewBox="0 0 14 20" fill="none">
-      <path d="M1 6L7 13L13 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
-    </svg>
-    <span class="text-micro tracking-[.18em] [writing-mode:vertical-rl] uppercase">
-      {site.hero.scrollCue}
-    </span>
-  </div>
+  {
+    opening && (
+      <div
+        class="absolute right-9 bottom-[26px] z-3 flex flex-col items-center gap-2 text-paper/75"
+        aria-hidden="true"
+      >
+        <svg width="14" height="20" viewBox="0 0 14 20" fill="none">
+          <path d="M1 6L7 13L13 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+        <span class="text-micro tracking-[.18em] [writing-mode:vertical-rl] uppercase">
+          {site.hero.scrollCue}
+        </span>
+      </div>
+    )
+  }
 </header>
