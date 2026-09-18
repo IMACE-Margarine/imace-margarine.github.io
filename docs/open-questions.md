@@ -260,9 +260,29 @@ Left as-is deliberately: there is exactly one MediaText block in the whole site,
 it is the timeline variant, and the photo variant is never used. If a second one
 is ever added, split it the same way as Stats.
 
-### Sync between `config.yml` and the Zod schemas
+### Sync between `config.yml` and the content — settled
 
-Nothing enforces this automatically — the schemas validate content at build
-time, and Decap validates its own required fields in the browser, but the two
-definitions are written by hand and can drift. Worth revisiting in step 8:
-generating `config.yml` from the schemas would remove the class of bug entirely.
+`public/admin/config.yml` is generated from `scripts/cms-config.mjs`, and
+`pnpm verify:cms` (in the build, and in the Netlify command) fails if either
+the committed YAML is stale or the content contains a field the model cannot
+edit. That second check is the one that matters: Decap drops keys it does not
+know about when an editor saves a block, so an undeclared field means copy
+disappears from the file with nothing failing.
+
+The opposite direction needs no guard — a field declared in the CMS but absent
+from the Zod schema produces a key the schema rejects, and the next build says
+so.
+
+Generating the model *from* the Zod schemas was the other option and was not
+taken. A Decap field needs a label, a hint, a required flag and a widget choice
+that Zod cannot imply — `string` vs `text` vs `markdown` are all `z.string()` —
+so those annotations would have had to live somewhere regardless, and half a
+generator plus half a table is harder to follow than one table.
+
+### Open: a block type with no fields
+
+`GlossaryList` takes no settings, so its Decap type has an empty `fields` list.
+Whether Decap renders that cleanly is unverified — the admin UI is a later
+phase and cannot be exercised yet. If it objects, give the block a real
+optional field rather than a hidden one, which would write a key the schema
+then strips.

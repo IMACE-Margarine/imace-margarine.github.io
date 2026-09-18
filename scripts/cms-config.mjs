@@ -1,0 +1,338 @@
+#!/usr/bin/env node
+/**
+ * The Decap CMS content model, and the writer for public/admin/config.yml.
+ *
+ *   pnpm cms:config     # regenerate public/admin/config.yml
+ *   pnpm verify:cms     # fail if the file on disk is stale, or drifts from the content
+ *
+ * The admin route and the Netlify Identity wiring are a later phase (see the
+ * requirements). This is the schema half of that work, and it ships now so it
+ * stays in step with the content model rather than being reconstructed from it
+ * months later.
+ *
+ * Why this is a module and not a hand-written .yml: the requirement is that the
+ * config stay in sync with the Zod schemas, and two hand-maintained copies of a
+ * content model drift. As data it can be checked — `scripts/verify-cms.mjs`
+ * asserts that every field the content actually uses is editable here, and that
+ * the committed YAML is what this file produces.
+ *
+ * Generating it *from* the Zod schemas was the other option and was not taken:
+ * a Decap field needs a label, a widget choice (`string` vs `text` vs
+ * `markdown`, which Zod cannot know), a hint and a required flag, so the
+ * annotations would have had to live somewhere anyway — and half a generator
+ * plus half a table is harder to follow than one honest table.
+ */
+
+import { writeFileSync, mkdirSync } from 'node:fs';
+import { join, dirname } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { stringify } from './cms-yaml.mjs';
+
+const here = dirname(fileURLToPath(import.meta.url));
+const root = join(here, '..');
+
+/* ------------------------------------------------------------ field helpers */
+
+const str = (name, label, extra = {}) => ({ label, name, widget: 'string', ...extra });
+const text = (name, label, extra = {}) => ({ label, name, widget: 'text', ...extra });
+const md = (name, label, extra = {}) => ({ label, name, widget: 'markdown', ...extra });
+const bool = (name, label, extra = {}) => ({ label, name, widget: 'boolean', ...extra });
+const select = (name, label, options, extra = {}) => ({
+  label, name, widget: 'select', options, ...extra,
+});
+const object = (name, label, fields, extra = {}) => ({
+  label, name, widget: 'object', fields, ...extra,
+});
+const list = (name, label, fields, extra = {}) => ({
+  label, name, widget: 'list', fields, ...extra,
+});
+
+/** A list of plain strings, which Decap writes as an array of scalars. */
+const stringList = (name, label, itemLabel, extra = {}) => ({
+  label, name, widget: 'list', field: str('line', itemLabel), ...extra,
+});
+
+const optional = { required: false };
+
+/* Repeated across blocks. Keeping them as one definition each means a widget
+   choice is made once, not eleven times. */
+const EYEBROW = str('eyebrow', 'Eyebrow', {
+  ...optional,
+  hint: 'Small label above the heading, with the yellow mark before it.',
+});
+const HEADING = str('heading', 'Heading', optional);
+const SOURCES = stringList('sources', 'Sources', 'Citation line', {
+  ...optional,
+  hint: 'Printed small and muted under the block. One line per citation.',
+});
+const TONE = select('tone', 'Background', ['cream', 'sage', 'paper', 'dark']);
+
+const TITLE_BODY = [str('title', 'Title'), md('body', 'Body')];
+
+/* ------------------------------------------------------------- block types */
+
+/* Each entry becomes one option in the "add block" menu. `name` is written to
+   the block's `component` key, so it matches the component file exactly.
+   `anchor` sits beside `props`, which is why every type declares both. */
+const ANCHOR = str('anchor', 'Anchor', {
+  ...optional,
+  hint: 'Makes this block the target of an in-page link, as /page#anchor. Set once — changing it breaks any link already pointing at it.',
+});
+
+const blockType = (name, summary, fields, note) => ({
+  ...(note ? { $comment: note } : {}),
+  label: name,
+  name,
+  widget: 'object',
+  summary,
+  fields: [ANCHOR, object('props', name, fields)],
+});
+
+const BLOCK_TYPES = [
+  blockType('Hero', '{{fields.props.headline}}', [
+    select('level', 'Heading level', [1, 2], {
+      ...optional,
+      hint: 'Leave at 1. A page has one h1; 2 is for the one hero that sits mid-page.',
+    }),
+    EYEBROW,
+    str('headline', 'Headline'),
+    md('body', 'Body'),
+    str('photoLabel', 'Photo direction', {
+      ...optional,
+      hint: 'Describes the photograph this slot stands in for. Leave empty for a flat colour band.',
+    }),
+  ]),
+
+  blockType('Prose', '{{fields.props.heading}}', [
+    select('variant', 'Variant', ['section', 'card', 'callout']),
+    TONE,
+    EYEBROW,
+    HEADING,
+    md('body', 'Body'),
+    SOURCES,
+  ]),
+
+  blockType(
+    'MediaText',
+    '{{fields.props.heading}}',
+    [
+      EYEBROW,
+      str('heading', 'Heading'),
+      md('body', 'Body'),
+      str('photoLabel', 'Photo direction', optional),
+      list('timelineItems', 'Timeline', [str('year', 'Year'), text('text', 'Text')], optional),
+      bool('reverse', 'Photo on the left', optional),
+      SOURCES,
+    ],
+    [
+      'Fill in exactly one of Photo direction or Timeline — the block is either',
+      'text beside a photograph or text beside a timeline. Decap cannot hide one',
+      'when the other is filled, so filling both, or neither, fails the build',
+      'rather than showing an error here. See docs/open-questions.md.',
+    ]
+  ),
+
+  blockType('BoxGrid', '{{fields.props.heading}}', [
+    TONE,
+    EYEBROW,
+    HEADING,
+    md('intro', 'Intro', optional),
+    list(
+      'items',
+      'Boxes',
+      [
+        ...TITLE_BODY,
+        list('items', 'Boxes inside this one', TITLE_BODY, {
+          ...optional,
+          hint: 'For a box that heads a group, such as "The four types of fat".',
+        }),
+      ],
+      { summary: '{{fields.title}}' }
+    ),
+    SOURCES,
+  ]),
+
+  blockType('Carousel', '{{fields.props.heading}}', [
+    EYEBROW,
+    HEADING,
+    md('intro', 'Intro', optional),
+    list('items', 'Cards', [...TITLE_BODY, str('href', 'Links to', optional)], {
+      summary: '{{fields.title}}',
+    }),
+  ]),
+
+  blockType('Quote', '{{fields.props.quote}}', [
+    text('quote', 'Quote'),
+    str('attribution', 'Attribution'),
+    bool('pending', 'Not yet approved for publication', {
+      ...optional,
+      hint: 'Marks the quote as awaiting sign-off, and styles it as a placeholder.',
+    }),
+  ]),
+
+  blockType('StatsTable', 'Comparison table', [
+    EYEBROW,
+    HEADING,
+    str('colA', 'First column'),
+    str('colB', 'Second column'),
+    list('rows', 'Rows', [str('label', 'Row label'), text('a', 'First column'), text('b', 'Second column')], {
+      summary: '{{fields.label}}',
+    }),
+    SOURCES,
+  ]),
+
+  blockType('StatsTiles', 'Figure tiles', [
+    EYEBROW,
+    HEADING,
+    list('tiles', 'Tiles', [str('value', 'Figure'), text('label', 'Label')], {
+      summary: '{{fields.value}}',
+    }),
+    SOURCES,
+  ]),
+
+  blockType('AudienceChooser', 'Audience signpost', [
+    md('intro', 'Intro', optional),
+    str('labelA', 'First button'),
+    str('anchorA', 'First button jumps to'),
+    str('labelB', 'Second button'),
+    str('anchorB', 'Second button jumps to'),
+  ]),
+
+  blockType('CTANext', '{{fields.props.label}}', [
+    str('sub', 'Small label above'),
+    str('label', 'Link text'),
+    str('href', 'Links to'),
+  ]),
+
+  blockType(
+    'GlossaryList',
+    'Glossary entries',
+    [],
+    [
+      'Takes no settings: the entries come from the Glossary collection, and',
+      'the page heading belongs to the Hero above it. Check this renders when',
+      'the admin UI is wired up — if Decap objects to a type with no fields,',
+      'give it a real optional field rather than a hidden one.',
+    ]
+  ),
+];
+
+/* ------------------------------------------------------------- collections */
+
+const PAGES = {
+  $comment: [
+    'The seven pages are fixed: the nav, the meta description and the',
+    '"next page" chain are all derived from this collection, so adding or',
+    'deleting one here is a code change, not a content edit.',
+  ],
+  name: 'pages',
+  label: 'Pages',
+  folder: 'src/content/pages',
+  extension: 'json',
+  format: 'json',
+  create: false,
+  delete: false,
+  identifier_field: 'title',
+  fields: [
+    str('title', 'Title', { hint: 'Shown in the nav and in the browser tab.' }),
+    str('route', 'URL path', {
+      hint: 'Without slashes; empty for the home page. Changing it breaks every link to this page, inbound and internal.',
+    }),
+    { label: 'Order', name: 'order', widget: 'number', value_type: 'int', hint: 'Position in the nav and in the "next page" chain.' },
+    text('description', 'Meta description', optional),
+    {
+      label: 'Blocks',
+      name: 'blocks',
+      widget: 'list',
+      typeKey: 'component',
+      types: BLOCK_TYPES,
+    },
+  ],
+};
+
+const GLOSSARY = {
+  name: 'glossary',
+  label: 'Glossary',
+  folder: 'src/content/glossary',
+  extension: 'md',
+  create: true,
+  identifier_field: 'term',
+  slug: '{{fields.slug}}',
+  fields: [
+    str('term', 'Term'),
+    str('slug', 'Anchor', {
+      hint: 'Set once and never changed: it is the /glossary#anchor that other pages link to. Deliberately not derived from the term, so rewording a term cannot break a link.',
+    }),
+    md('body', 'Definition'),
+  ],
+};
+
+const SITE = {
+  $comment: [
+    'Every fixed string on the site that is not page content: button labels,',
+    'aria-labels, the footer. Nothing is typed into a template, so translating',
+    'the site later is a content job rather than a code audit.',
+  ],
+  name: 'site',
+  label: 'Site chrome',
+  files: [
+    {
+      name: 'site',
+      label: 'Site chrome',
+      file: 'src/content/site.json',
+      fields: [
+        object('nav', 'Navigation', [
+          str('openLabel', 'Open menu label'),
+          str('closeLabel', 'Close menu label'),
+          str('footline', 'Line under the menu'),
+        ]),
+        object('hero', 'Hero', [
+          str('wordmark', 'Wordmark'),
+          str('scrollCue', 'Scroll cue'),
+          str('photoPrefix', 'Photo caption prefix'),
+        ]),
+        object('carousel', 'Carousel', [
+          str('previousLabel', 'Previous button label'),
+          str('nextLabel', 'Next button label'),
+        ]),
+        object('audienceChooser', 'Audience chooser', [str('question', 'Question')]),
+        object('a11y', 'Accessibility', [str('skipToContent', 'Skip link')]),
+        object('footer', 'Footer', [
+          str('identity', 'Name'),
+          text('blurb', 'Blurb'),
+          str('pagesHeading', 'Pages column heading'),
+          str('legalHeading', 'Legal column heading'),
+          list('legal', 'Legal links', [str('label', 'Label'), str('href', 'URL')], {
+            summary: '{{fields.label}}',
+          }),
+          str('copyright', 'Copyright', { hint: 'Use {year} for the current year.' }),
+        ]),
+      ],
+    },
+  ],
+};
+
+/* ------------------------------------------------------------------ config */
+
+export const config = {
+  $comment: [
+    'Generated by scripts/cms-config.mjs — edit that file, then run',
+    '`pnpm cms:config`. `pnpm verify:cms` fails the build if this copy is stale.',
+    '',
+    'The admin route and the Netlify Identity wiring are a later phase. This is',
+    'the content model only.',
+  ],
+  backend: { name: 'git-gateway', branch: 'main' },
+  media_folder: 'public/images',
+  public_folder: '/images',
+  collections: [PAGES, GLOSSARY, SITE],
+};
+
+export const OUT = join(root, 'public/admin/config.yml');
+export const yaml = () => stringify(config);
+
+if (import.meta.url === `file://${process.argv[1]}`) {
+  mkdirSync(dirname(OUT), { recursive: true });
+  writeFileSync(OUT, yaml());
+  console.log(`cms: wrote public/admin/config.yml (${BLOCK_TYPES.length} block types)`);
+}
