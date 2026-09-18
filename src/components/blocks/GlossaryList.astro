@@ -3,9 +3,13 @@
 
    The export renders glossary terms as a Carousel on Mythbusters, which is the
    opposite of what a glossary needs: a carousel cannot be scanned, searched, or
-   read straight through. This is the list, two columns from `md`, each entry in
-   its own card so twenty-seven definitions read as twenty-seven things rather
-   than as one wall of text.
+   read straight through. This is the list, one entry per row, each in its own
+   card so twenty-seven definitions read as twenty-seven things rather than as
+   one wall of text.
+
+   The column is the site's reading measure, the one Prose uses. Running the
+   cards the full width of the band would put a 14.5px definition on a
+   1280px line.
 
    The page's heading and intro are the Hero's, not this block's.
 
@@ -26,7 +30,7 @@ const entries = (await getCollection('glossary')).sort((a, b) =>
 ---
 
 <section class:list={[BAND_X, 'w-full bg-ecru py-14 md:py-22']}>
-  <dl class="mx-auto grid max-w-320 gap-4.5 md:grid-cols-2">
+  <dl class="mx-auto flex max-w-190 flex-col gap-4.5">
     {
       entries.map((entry) => (
         <div
