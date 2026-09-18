@@ -10,7 +10,7 @@ depart from the design export, and who signed them off) and **open questions**
 
 | # | Deviation | Approved by |
 |---|---|---|
-| 1 | Glossary built as a dedicated, unboxed linear list — not the Carousel the export uses on Mythbusters | Pre-approved in `requirements/margarine-requirements.md` |
+| 1 | Glossary built as a dedicated list — not the Carousel the export uses on Mythbusters, which cannot be scanned, searched or read straight through. Two columns from `md`, each entry in its own card | Pre-approved in `requirements/margarine-requirements.md`; boxed on the project owner's call |
 | 2 | Glossary added as a 7th nav link; Mythbusters' CTANext → `/glossary`; Glossary's CTANext → imace.org; the removed carousel block replaced by a `callout` Prose block | Project owner, this build |
 | 3 | Site-wide footer added — absent from the design export entirely | Project owner, this build |
 | 4 | Carousel arrows step one card at a time, not ~90% of track width as `components.md` specifies | Project owner, this build |
@@ -35,7 +35,9 @@ depart from the design export, and who signed them off) and **open questions**
 | 25 | The client's bold lead-ins survive. Word carries "**1. Hydrogenation**This process adds…" as two runs; the extractor marks the bold one, and the seed renders it as a sub-heading where the sentence after it starts afresh, or as inline bold where the lead-in is the sentence's own subject ("**Full hydrogenation** converts…") | Project owner, this build |
 | 26 | Citations, bare URLs and "For more information visit…" pointers that the client typed into the body of a box are moved: citations and bare URLs to the section's source footnote, pointers into the box above them. The words are unchanged and still on the same section | Project owner, this build |
 | 27 | The photo placeholder's position class was written twice (`relative` and `absolute`), and Tailwind emits `.relative` last, so every full-bleed slot collapsed to zero height and the hero showed the page background instead of the export's green gradient. Fixed — not a design decision, a bug | n/a |
-| 15 | The Glossary page has no Hero. Every other page opens with a full-bleed 88vh photo band; a reference page reached from `/glossary#<slug>` links should not put a screen-height header in front of the list. `GlossaryList` carries the heading and intro | Project owner, this build |
+| 28 | `Hero` takes a `level`. The wireframe asks for "Margarine in Professional Kitchens" to be treated "like the opening of the site but on the same page" (para 463), so it is a hero band mid-page with an h2 — a page has one h1, and it is already spent. The wordmark and scroll cue stay at the top of the page | Project owner, this build |
+| 29 | The Home page's quick-link cards are links to the pages they describe. The export renders them as plain cards, which leaves the page's own navigation inert | Project owner, this build |
+| 15 | The Glossary page has a Hero like every other page, but with no photograph — it was added after the design was handed over and has no photo direction, and inventing one would be putting words in the designer's mouth. A flat band, 52vh rather than 88vh, since there is no photograph to show | Project owner, this build |
 
 ---
 
@@ -62,41 +64,13 @@ and loaded **400/700/900**. Flagging because it contradicts the stated spec.
 
 ## Open questions
 
-### 1. `⅓` does not exist in Noto Serif — live on the Planet tiles
-
-The Planet page's two tiles read:
-
-| value | label |
-|---|---|
-| `Less than ⅓` | of the carbon footprint. |
-| `Around ½` | the land use. |
-
-`½` (U+00BD) is in the `latin` subset and renders correctly in Noto Serif.
-**`⅓` (U+2153) is in no Noto Serif subset at all** — not `latin`, not
-`latin-ext`, not `math`, whose range stops at U+214F. No unicode-range or
-provider setting reaches a glyph that is not in any of the packaged files, so
-this cannot be fixed by configuration. It falls back to Georgia, which means
-the two tiles show two different typefaces at 44px, one above the other.
-
-Options:
-
-- **a.** Set the tiles in OpenType fractions: author the copy as `1/2` and
-  `1/3` and enable `font-variant-numeric: diagonal-fractions` on the tile
-  value. Renders entirely in Noto Serif with true fraction glyphs.
-- **b.** Change the copy to plain `1/3` and `1/2`. Safe, slightly less elegant.
-- **c.** Accept the Georgia fallback for `⅓` only.
-
-**Recommendation:** (a), falling back to (b). Both change published copy — they
-would be the fifth and sixth entries in `scripts/copy-fixes.mjs` — so either
-needs client sign-off. (c) needs none but looks like a mistake.
-
-### 2. Production domain
+### 1. Production domain
 
 `astro.config.mjs` currently has a placeholder `site:
 'https://margarine.imace.org'`. It feeds canonical URLs and the absolute links
 in `/llms.txt`, so it needs confirming before launch.
 
-### 3. Image/media handling
+### 2. Image/media handling
 
 Flagged in the requirements as needing confirmation before the photo-slot
 component shape is finalised. `PhotoSlot` will take `{ label, src?, alt? }` —
@@ -104,18 +78,18 @@ placeholder while `src` is absent, `<img>` as soon as it isn't. Whether `src`
 resolves as a local asset through `astro:assets` (recommended — gives
 responsive/AVIF for free) or as a remote URL changes only that component.
 
-### 4. Footer legal links
+### 3. Footer legal links
 
 Agreed to point at IMACE's existing legal pages on imace.org rather than build
 `/privacy` and `/legal` here. The actual URLs need confirming; seeded as
 placeholders.
 
-### 5. Footer copy
+### 4. Footer copy
 
 Identity line, blurb and legal labels are seeded as placeholders for the client
 to fill in via Decap.
 
-### 6. New copy written by this build — needs client sign-off
+### 5. New copy written by this build — needs client sign-off
 
 None of the following comes from the design export. It exists because the
 Glossary page was added after the design was handed over, and because the site
@@ -138,7 +112,7 @@ worth knowing") and the outbound CTA ("Stay in the loop" / "Visit IMACE.org"),
 which simply moved from Mythbusters to the Glossary page as the sequence's new
 final step.
 
-### 7. The `/benefits` stat tiles quote the copy twice — designer to confirm
+### 6. The `/benefits` stat tiles quote the copy twice — designer to confirm
 
 `scripts/design-extras.json` gives `benefits:12` two tiles: **7–12%** ("LDL
 cholesterol reduction at a daily intake of 1.5–3g plant sterols") and
@@ -159,9 +133,9 @@ Contrast `/planet`, where the client wrote the stats as standalone sentences
 ("Less than ⅓ of the carbon footprint.") and a tile can present one whole
 without repeating anything.
 
-### 8. Four places where the site does not say what the document says
+### 7. Six places where the site does not say what the document says
 
-All four are in `scripts/copy-fixes.mjs`, which both the seed and the verifier
+All six are in `scripts/copy-fixes.mjs`, which both the seed and the verifier
 read — so this list is exhaustive by construction. Everything else is verbatim.
 
 | | Change |
@@ -170,12 +144,22 @@ read — so this list is exhaustive by construction. Everything else is verbatim
 | Typo | `cardiovascular disease.These fats` → `cardiovascular disease. These fats` (the "Trans fats (TFA)" box) |
 | Typography | `--` is set as an em dash. The client uses `--` 24 times and `—` 7 times for the same thing |
 | Typography | Runs of spaces collapse to one — "Sustainable Sourcing:  Our Commitment" and 28 others. HTML would collapse them anyway |
+| Glyph | `⅓` → `1/3` and `½` → `1/2`, in the two `/planet` tiles — one decision, see below |
+
+The fractions are not a preference. U+2153 (⅓) is in no Noto Serif subset —
+not `latin`, not `latin-ext`, not `math`, whose range stops at U+214F — so it
+fell back to Georgia directly above a U+00BD (½) rendering in Noto Serif, both
+at 44px. Written as digits and set with `font-variant-numeric:
+diagonal-fractions`, both compose as true fraction glyphs in Noto Serif: its
+`latin` subset carries the `frac`, `numr` and `dnom` features (verified by
+inflating the GSUB table out of the packaged `.woff`). Where the feature is
+unavailable the tiles read "1/3" and "1/2", still in the right typeface.
 
 Not changed, though they look like candidates: `2.6 % to 6.8 %` keeps its space
 before the percent sign, in the table and in the copy. It is consistent
 throughout the document and may well be deliberate.
 
-### 9. Glossary anchors are fixed from now on
+### 8. Glossary anchors are fixed from now on
 
 The ten `/glossary#<slug>` anchors were assigned once in
 `scripts/seed-content.mjs` and stored explicitly in each entry's frontmatter.
@@ -235,11 +219,6 @@ The site now carries 100% of the wireframe's copy, up from 53%.
   open question 7.
 
 ### Still open
-
-**Professional Kitchens wants a hero.** The wireframe asks for that section to
-be treated "like the opening of the site but on the same page" (para 463) — a
-hero-like band mid-page. It renders as text beside a photo slot. Doing it
-properly needs a Hero variant with a non-h1 heading level.
 
 **`/mythbusters` is nineteen text bands in a row.** The copy is nineteen
 questions with full answers, and each one is a full-width band; the colours
