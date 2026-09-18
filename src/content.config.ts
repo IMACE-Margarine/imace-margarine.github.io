@@ -176,13 +176,11 @@ const ctaNext = z.object({
    The Glossary is a required page with a bespoke layout (see deviations 1 and 2
    in docs/open-questions.md). Modelling it as a block keeps the glossary page a
    normal ordered-block page rather than a hand-built template, so it still
-   composes a Hero and a CTANext from data. It takes no items: the entries come
-   from the `glossary` collection below. */
-const glossaryList = z.object({
-  eyebrow: z.string().optional(),
-  heading: z.string().optional(),
-  intro: z.string().optional(), // markdown
-});
+   composes a Hero and a CTANext from data.
+
+   It has no props at all: the entries come from the `glossary` collection
+   below, and the page's heading and intro belong to its Hero. */
+const glossaryList = z.object({});
 
 /* Nav is deliberately absent. In the export it is blocks[0] on every page with
    identical props; here it is site chrome, driven by src/content/site.json.

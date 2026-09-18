@@ -636,7 +636,10 @@ pages.push({
     order: PAGES.length,
     description: glossarySection.body[0] ?? '',
     blocks: [
-      { component: 'GlossaryList', props: { heading: glossarySection.heading, intro: md(glossarySection.body) } },
+      /* A title band, with no photograph: the Glossary was added after the
+         design was handed over and has no photo direction of its own. */
+      { component: 'Hero', props: { headline: glossarySection.heading, body: md(glossarySection.body) } },
+      { component: 'GlossaryList', props: {} },
       { component: 'CTANext', props: { sub: 'Stay in the loop', label: 'Visit IMACE.org', href: 'https://www.imace.org' } },
     ],
   },

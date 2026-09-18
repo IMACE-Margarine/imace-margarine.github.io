@@ -5,11 +5,15 @@
   "description": "A plain-language guide to the terms you are most likely to encounter when reading about margarine.",
   "blocks": [
     {
-      "component": "GlossaryList",
+      "component": "Hero",
       "props": {
-        "heading": "Glossary of Terms",
-        "intro": "A plain-language guide to the terms you are most likely to encounter when reading about margarine."
+        "headline": "Glossary of Terms",
+        "body": "A plain-language guide to the terms you are most likely to encounter when reading about margarine."
       }
+    },
+    {
+      "component": "GlossaryList",
+      "props": {}
     },
     {
       "component": "CTANext",
