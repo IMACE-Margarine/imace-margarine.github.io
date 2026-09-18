@@ -884,8 +884,8 @@
           "heading": "Margarine versus butter",
           "body": [
             "So how does margarine compare to butter? Well, the most comprehensive, peer-reviewed comparative life cycle assessment (LCA) found striking differences between margarine and butter consumed in the UK, Germany and France:",
-            "Less than ⅓ of the carbon footprint.",
-            "Around ½ the land use."
+            "**Less than ⅓**of the carbon footprint.",
+            "**Around ½** the land use."
           ],
           "items": [
             {
@@ -1174,8 +1174,8 @@
           "heading": "The technology behind the performance",
           "body": [
             "Modern industrial margarine achieves its functional properties through two key processing technologies, both of which produce fats with excellent technical performance and no industrial trans fats:",
-            "Interesterification (fat rearrangement) A controlled process that reorganises the arrangement of fatty acids within the fat molecule without changing the fatty acids themselves. This modifies the melting behaviour and crystal structure of the fat, producing solid or semi-solid fats from liquid plant oils without the trans fats associated with partial hydrogenation.",
-            "Fractionation  A process that separates a fat into solid and liquid fractions by controlled cooling and filtration. Palm oil fractionation, for example, yields a solid stearin fraction with the high melting point needed for lamination, and a liquid olein fraction used in cooking oils. Combined with interesterification, fractionation gives formulators precise control over the fat system."
+            "**Interesterification (fat rearrangement)** A controlled process that reorganises the arrangement of fatty acids within the fat molecule without changing the fatty acids themselves. This modifies the melting behaviour and crystal structure of the fat, producing solid or semi-solid fats from liquid plant oils without the trans fats associated with partial hydrogenation.",
+            "**Fractionation**  A process that separates a fat into solid and liquid fractions by controlled cooling and filtration. Palm oil fractionation, for example, yields a solid stearin fraction with the high melting point needed for lamination, and a liquid olein fraction used in cooking oils. Combined with interesterification, fractionation gives formulators precise control over the fat system."
           ],
           "items": [],
           "photo": null,
@@ -1427,11 +1427,11 @@
           "heading": "What technology is used to make margarine?",
           "body": [
             "Margarine is made by taking plant oils and turning them into a solid, spreadable fat. Since oils are naturally liquid at room temperature, manufacturers rely on a few key technologies to change their texture,  historically through hydrogenation, and more commonly today through a combination of methods that avoid trans fats.",
-            "1. HydrogenationThis process adds hydrogen to the fatty acid chains in plant oil, making it more solid.",
-            "Full hydrogenation converts nearly all of the oil's chemical bonds, producing a very hard, fully saturated fat. It contains almost no trans fat, since the reaction runs to completion, but on its own it's too firm to spread.",
-            "Partial hydrogenation stops the process before it's finished, producing a softer, more spreadable fat. This was historically the standard method for making margarine, but stopping the reaction partway generates trans fats, which are linked to an increased risk of heart disease. As a result, partially hydrogenated oils have been phased out in Europe.",
-            "2. InteresterificationTo avoid partial hydrogenation, manufacturers now often blend fully hydrogenated fat with plant oil, then treat the mixture with an enzyme or catalyst that redistributes the fatty acids across the fat molecules. This rearranges the fat at a molecular level, creating a new fat with the desired texture and melting point,  without producing trans fats. It gives manufacturers a similar level of control over firmness and spreadability that partial hydrogenation once provided.",
-            "3. FractionationThe oil is cooled slowly so that higher-melting-point components crystallize out and can be separated (usually by filtering) from the remaining liquid portion. This yields a naturally firmer fraction of oil that can be used as the solid component in margarine, without any chemical alteration or trans fat formation.",
+            "**1. Hydrogenation**This process adds hydrogen to the fatty acid chains in plant oil, making it more solid.",
+            "**Full hydrogenation** converts nearly all of the oil's chemical bonds, producing a very hard, fully saturated fat. It contains almost no trans fat, since the reaction runs to completion, but on its own it's too firm to spread.",
+            "**Partial hydrogenation** stops the process before it's finished, producing a softer, more spreadable fat. This was historically the standard method for making margarine, but stopping the reaction partway generates trans fats, which are linked to an increased risk of heart disease. As a result, partially hydrogenated oils have been phased out in Europe.",
+            "**2. Interesterification**To avoid partial hydrogenation, manufacturers now often blend fully hydrogenated fat with plant oil, then treat the mixture with an enzyme or catalyst that redistributes the fatty acids across the fat molecules. This rearranges the fat at a molecular level, creating a new fat with the desired texture and melting point,  without producing trans fats. It gives manufacturers a similar level of control over firmness and spreadability that partial hydrogenation once provided.",
+            "**3. Fractionation**The oil is cooled slowly so that higher-melting-point components crystallize out and can be separated (usually by filtering) from the remaining liquid portion. This yields a naturally firmer fraction of oil that can be used as the solid component in margarine, without any chemical alteration or trans fat formation.",
             "Modern margarine production typically combines these technologies rather than relying on any single one to achieve the right firmness, melting behavior, and spreadability while avoiding the trans fats associated with partial hydrogenation."
           ],
           "items": [],
@@ -1505,10 +1505,10 @@
           "calloutTitle": "What the science tells us",
           "heading": null,
           "body": [
-            "Positive cardiovascular outcomes.  Multiple large prospective cohort studies show that higher intake of polyunsaturated fats from plant oils is associated with lower cardiovascular disease risk and all-cause mortality.",
-            "Reduced mortality.  A 2025 analysis of three large US cohort studies (Guasch-Ferre et al., JAMA Internal Medicine) found that replacing 10g per day of butter with plant-based oils, including margarine, was associated with a 17% reduction in total mortality.",
-            "Healthy dietary patterns.  The Mediterranean and Nordic dietary patterns, among the most robustly evidence-based healthy eating patterns in the world, are rich in rapeseed and sunflower oil.",
-            "The benefits of unsaturated fats.  A 2020 Cochrane Review (Hooper et al.) found that reducing saturated fat and replacing it with unsaturated fat -- which includes seed oils -- reduced cardiovascular events by around 21%. This is one of the most thoroughly reviewed questions in nutrition science."
+            "**Positive cardiovascular outcomes.**  Multiple large prospective cohort studies show that higher intake of polyunsaturated fats from plant oils is associated with lower cardiovascular disease risk and all-cause mortality.",
+            "**Reduced mortality.**  A 2025 analysis of three large US cohort studies (Guasch-Ferre et al., JAMA Internal Medicine) found that replacing 10g per day of butter with plant-based oils, including margarine, was associated with a 17% reduction in total mortality.",
+            "**Healthy dietary patterns.**  The Mediterranean and Nordic dietary patterns, among the most robustly evidence-based healthy eating patterns in the world, are rich in rapeseed and sunflower oil.",
+            "**The benefits of unsaturated fats.**  A 2020 Cochrane Review (Hooper et al.) found that reducing saturated fat and replacing it with unsaturated fat -- which includes seed oils -- reduced cardiovascular events by around 21%. This is one of the most thoroughly reviewed questions in nutrition science."
           ],
           "items": [],
           "photo": null,
@@ -1595,7 +1595,7 @@
             "AUTHORISED CLAIM  \"Plant sterols have been shown to lower/reduce blood cholesterol. High cholesterol is a risk factor in the development of coronary heart disease.\"",
             "Regulation (EC) 983/2009 and Regulation (EU) 686/2014 -- Article 14 disease risk reduction claim. Assessed and authorised by EFSA.  |  Condition: the food must provide a daily intake of 1.5-3g plant sterols/stanols. The claim must be accompanied by a statement that the beneficial effect is obtained with a daily intake of 1.5-3g plant sterols, and that the product is intended for people who want to lower their blood cholesterol.",
             "This claim is significant not only for its clinical content but for what it represents: it is one of very few disease risk reduction claims authorised for any food product in the EU. It reflects decades of clinical research and a rigorous EFSA review process. For consumers with raised LDL cholesterol, it offers a clear, evidence-backed option within their everyday diet.",
-            "For website visitors:  Look for the EFSA-authorised claim on pack when choosing a plant sterol-enriched spread. The claim, the required daily amount (1.5-3g plant sterols) and the target group (people who want to lower their blood cholesterol) must all appear on the label. See Pillar 3 (Everyday Healthy) for full guidance on how to use these products effectively.",
+            "**For website visitors:**Look for the EFSA-authorised claim on pack when choosing a plant sterol-enriched spread. The claim, the required daily amount (1.5-3g plant sterols) and the target group (people who want to lower their blood cholesterol) must all appear on the label. See Pillar 3 (Everyday Healthy) for full guidance on how to use these products effectively.",
             "Regulatory basis: EU Regulation (EC) 1924/2006 on nutrition and health claims (Annex: nutrition claims; Article 14: disease risk reduction claims). | Regulation (EC) 983/2009 and Regulation (EU) 686/2014: plant sterol/stanol health claim conditions. | EFSA NDA Panel opinions on plant sterols, omega-3 and unsaturated fat claims."
           ],
           "items": [],
@@ -1662,8 +1662,8 @@
               "body": [
                 "Hydrogenation is a chemical process in which hydrogen atoms are added to the carbon-carbon double bonds found in unsaturated fatty acids within an oil or fat. This addition of hydrogen reduces the number of double bonds present, making the fat more saturated. Because saturated fats have a higher melting point than unsaturated ones, hydrogenation has the effect of turning liquid oils into solid or semi-solid fats.",
                 "The process typically involves exposing the oil to hydrogen gas under pressure, in the presence of a metal catalyst (commonly nickel), which facilitates the reaction. The degree to which hydrogenation is carried out — full or partial — determines the properties of the resulting fat:",
-                "Full hydrogenation converts nearly all of the double bonds, producing a fully saturated, very hard fat with minimal trans fat formation.",
-                "Partial hydrogenation stops the reaction before completion, producing a softer, more spreadable fat, but in the process converts some of the remaining double bonds into the trans configuration — generating trans fats.",
+                "**Full hydrogenation** converts nearly all of the double bonds, producing a fully saturated, very hard fat with minimal trans fat formation.",
+                "**Partial hydrogenation** stops the reaction before completion, producing a softer, more spreadable fat, but in the process converts some of the remaining double bonds into the trans configuration — generating trans fats.",
                 "Hydrogenation has historically been widely used in the food industry to produce shelf-stable, solid fats for products like margarine, shortening, and baked goods, since it improves texture, extends shelf life, and increases resistance to oxidation compared to liquid oils."
               ]
             },

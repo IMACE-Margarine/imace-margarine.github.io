@@ -2,26 +2,56 @@
 /* 5. BoxGrid — colour-blocked boxes cycling through four brand colours.
    A box takes roughly double width when its body runs long, which is how the
    "ten things in every tub" grid and the 14-item mythbusters grid come out of
-   the same component. Reflows to one column on small screens. */
+   the same component. Reflows to one column on small screens.
+
+   A box may hold boxes. Where the copy has a macro-category — "The four types
+   of fat", then the four of them — the group is drawn as a titled region with
+   its members inside, rather than as a title sitting beside its own contents.
+   The colour cycle runs straight through the nesting, so no two touching boxes
+   share a colour.
+
+   The band's own background comes from `tone`, so a grid can sit on the same
+   ground as the section heading above it instead of starting a new stripe. */
 import Eyebrow from '../ui/Eyebrow.astro';
 import RichText from '../ui/RichText.astro';
 import Sources from '../ui/Sources.astro';
-import { BOX_COLOURS, WIDE_BOX_THRESHOLD } from '../../lib/tokens';
+import { BOX_COLOURS, TONE, WIDE_BOX_THRESHOLD } from '../../lib/tokens';
 import { BAND_X } from '../../lib/layout';
 
+interface Item {
+  title: string;
+  body: string;
+  items?: { title: string; body: string }[];
+}
+
 interface Props {
+  tone?: 'cream' | 'sage' | 'paper' | 'dark';
   eyebrow?: string;
   heading?: string;
   intro?: string;
-  items: { title: string; body: string }[];
+  items: Item[];
   sources?: string[];
 }
 
-const { eyebrow, heading, intro, items, sources } = Astro.props;
+const { tone = 'cream', eyebrow, heading, intro, items, sources } = Astro.props;
 const hasHead = Boolean(eyebrow || heading || intro);
+
+/* One running index over every box on the band, nested ones included. */
+let colour = 0;
+const nextColour = () => BOX_COLOURS[colour++ % BOX_COLOURS.length];
+
+/* Long boxes span about double. A group is always full width: it is a region,
+   not a box in the row. */
+const span = (body: string) => (body.length > WIDE_BOX_THRESHOLD ? 'md:basis-155' : 'md:basis-75');
+
+const laid = items.map((item) => ({
+  ...item,
+  colour: item.items ? null : nextColour(),
+  children: item.items?.map((child) => ({ ...child, colour: nextColour() })),
+}));
 ---
 
-<section class:list={[BAND_X, 'w-full bg-ecru py-14 md:py-22']}>
+<section class:list={[BAND_X, 'w-full py-14 md:py-22', TONE[tone]]}>
   {
     hasHead && (
       <div class="mx-auto mb-10 flex max-w-205 flex-col gap-3.5">
@@ -34,20 +64,47 @@ const hasHead = Boolean(eyebrow || heading || intro);
 
   <ul class="mx-auto flex max-w-320 flex-wrap gap-4.5">
     {
-      items.map((item, index) => (
-        <li
-          class:list={[
-            'flex shrink grow flex-col gap-2.5 rounded-[18px] px-7 py-6.5',
-            /* One column below md; from md up, long items span double. */
-            'basis-full',
-            item.body.length > WIDE_BOX_THRESHOLD ? 'md:basis-155' : 'md:basis-75',
-            BOX_COLOURS[index % BOX_COLOURS.length],
-          ]}
-        >
-          <h3 class="font-serif text-card">{item.title}</h3>
-          <RichText content={item.body} class="text-note opacity-94" />
-        </li>
-      ))
+      laid.map((item) =>
+        item.children ? (
+          <li class="flex basis-full flex-col gap-4 rounded-[18px] border border-current/14 px-7 py-6.5">
+            <div class="flex flex-col gap-2.5">
+              {/* One-off, like .choicepanel h3 in the export: bigger than the
+                  boxes it contains, smaller than a section heading. */}
+              <h3 class="font-serif text-[24px]/[1.25] font-bold">{item.title}</h3>
+              {item.body && <RichText content={item.body} class="max-w-205 text-note opacity-90" />}
+            </div>
+            <ul class="flex flex-wrap gap-4.5">
+              {item.children.map((child) => (
+                <li
+                  class:list={[
+                    /* Two up inside the group, whatever the length: the group
+                       is already narrower than the band, so the outer rule's
+                       double-width span would make every child full width. */
+                    'flex shrink grow basis-full flex-col gap-2.5 rounded-[14px] px-6 py-5.5 md:basis-[calc(50%-9px)]',
+                    child.colour,
+                  ]}
+                >
+                  <h4 class="font-serif text-card">{child.title}</h4>
+                  <RichText content={child.body} class="text-note opacity-94" />
+                </li>
+              ))}
+            </ul>
+          </li>
+        ) : (
+          <li
+            class:list={[
+              'flex shrink grow flex-col gap-2.5 rounded-[18px] px-7 py-6.5',
+              /* One column below md; from md up, long items span double. */
+              'basis-full',
+              span(item.body),
+              item.colour,
+            ]}
+          >
+            <h3 class="font-serif text-card">{item.title}</h3>
+            <RichText content={item.body} class="text-note opacity-94" />
+          </li>
+        )
+      )
     }
   </ul>
 

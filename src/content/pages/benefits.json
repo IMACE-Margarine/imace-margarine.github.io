@@ -18,22 +18,14 @@
         "variant": "section",
         "tone": "paper",
         "heading": "Everyday Healthy",
-        "body": "Margarine can play an important role in a healthy diet. The science is clear, and most European dietary guidelines recommend soft margarines for their fat profile.\n\nMargarine contains the unsaturated fats and the omega-3 and omega-6 fatty acids your body needs but cannot make on its own. It is often fortified with vitamins A, D and E, and some margarines go further still, with plant sterols that actively reduce LDL cholesterol.\n\nWhen compared to butter,  soft tub margarine consistently comes out on top of every cardiovascular health metric and is recommended in numerous national dietary guidelines and by the World Health Organization (WHO)."
-      }
-    },
-    {
-      "component": "Prose",
-      "props": {
-        "variant": "section",
-        "tone": "sage",
-        "eyebrow": "Fats Explained",
-        "heading": "Fats Explained",
-        "body": "Not all fats are equal. The type of fat you eat matters just as much as the amount. Understanding the difference between 'good' and 'bad' fats is the first step to making better dietary choices."
+        "body": "Margarine can play an important role in a healthy diet. The science is clear, and most European dietary guidelines recommend soft margarines for their fat profile.\n\nMargarine contains the unsaturated fats and the omega-3 and omega-6 fatty acids your body needs but cannot make on its own. It is often fortified with vitamins A, D and E, and some margarines go further still, with plant sterols that actively reduce LDL cholesterol.\n\nWhen compared to butter, soft tub margarine consistently comes out on top of every cardiovascular health metric and is recommended in numerous national dietary guidelines and by the World Health Organization (WHO)."
       }
     },
     {
       "component": "BoxGrid",
       "props": {
+        "heading": "Fats Explained",
+        "intro": "Not all fats are equal. The type of fat you eat matters just as much as the amount. Understanding the difference between 'good' and 'bad' fats is the first step to making better dietary choices.",
         "items": [
           {
             "title": "Why we need fat",
@@ -41,37 +33,45 @@
           },
           {
             "title": "The four types of fat",
-            "body": ""
-          },
-          {
-            "title": "Polyunsaturated fats (PUFA)",
-            "body": "The best fats for cardiovascular health. Replacing saturated fats with polyunsaturated fats contributes to the maintenance of normal blood cholesterol levels and margarine may be an excellent source for polyunsaturated fats like omega-3 and omega 6."
-          },
-          {
-            "title": "Monounsaturated fats (MUFA)",
-            "body": "Replacing saturated fats with monounsaturated fats also contributes to healthy blood cholesterol levels. These fats are widely present in the plant oils used in margarine."
-          },
-          {
-            "title": "Saturated fats (SFA)",
-            "body": "A bad fat! Saturated fats raise LDL ('bad') cholesterol when consumed in excess. Leading health authorities recommend keeping saturated fat intake as low as possible. Soft margarines are often below 30% saturated fat, whereas butter contains around 63%."
-          },
-          {
-            "title": "Trans fats (TFA)",
-            "body": "Trans fats are to be avoided! Elevated LDL cholesterol is a known risk factor in lowering HDL cholesterol, which is a key marker for the development of cardiovascular disease.These fats were banned by EU regulations in 2019. However, trans fats from partially hydrogenation were removed from EU margarines many years before this. It is also important to note that butter contains between 2.6 % to 6.8 % of natural ruminant trans fats, which are just as harmful to heart health as industrial trans fats."
+            "body": "",
+            "items": [
+              {
+                "title": "Polyunsaturated fats (PUFA)",
+                "body": "The best fats for cardiovascular health. Replacing saturated fats with polyunsaturated fats contributes to the maintenance of normal blood cholesterol levels and margarine may be an excellent source for polyunsaturated fats like omega-3 and omega 6."
+              },
+              {
+                "title": "Monounsaturated fats (MUFA)",
+                "body": "Replacing saturated fats with monounsaturated fats also contributes to healthy blood cholesterol levels. These fats are widely present in the plant oils used in margarine."
+              },
+              {
+                "title": "Saturated fats (SFA)",
+                "body": "A bad fat! Saturated fats raise LDL ('bad') cholesterol when consumed in excess. Leading health authorities recommend keeping saturated fat intake as low as possible. Soft margarines are often below 30% saturated fat, whereas butter contains around 63%."
+              },
+              {
+                "title": "Trans fats (TFA)",
+                "body": "Trans fats are to be avoided! Elevated LDL cholesterol is a known risk factor in lowering HDL cholesterol, which is a key marker for the development of cardiovascular disease. These fats were banned by EU regulations in 2019. However, trans fats from partially hydrogenation were removed from EU margarines many years before this. It is also important to note that butter contains between 2.6 % to 6.8 % of natural ruminant trans fats, which are just as harmful to heart health as industrial trans fats."
+              }
+            ]
           },
           {
             "title": "The essential fats",
-            "body": "There are two ‘essential’ fatty acids, which means the body cannot produce them and they must come from our diet. Both are found in the plant oils used to make margarine and both are forms of polyunsaturated fats."
-          },
-          {
-            "title": "Omega-3 (ALA)",
-            "body": "Alpha-linolenic acid (ALA), the plant-based omega-3 fatty acid, contributes to maintaining normal blood cholesterol levels, supports eye health and reduces inflammation. Rapeseed and linseed oil-based margarines provide an especially good source of ALA."
-          },
-          {
-            "title": "Omega-6 (LA)",
-            "body": "Linoleic acid (LA), the omega-6 fatty acid, is essential for normal growth and development and plays a key role in maintaining healthy blood cholesterol levels. Linoleic acid is found in abundance  in sunflower and soybean oil. By blending oils containing both omega-3 and omega-6, margarine provides a daily source of these essential fatty acids.\n\nMurray Skeaff C. Ruminant TFA intake and consumption of dairy: a modelling exercise. Annex 8 (Table A8.1), in: Saturated fatty acid and trans-fatty acid intake for adults and children: WHO guideline. Geneva: World Health Organization; 2023 (Annex 8 begins at p. 111)."
+            "body": "There are two ‘essential’ fatty acids, which means the body cannot produce them and they must come from our diet. Both are found in the plant oils used to make margarine and both are forms of polyunsaturated fats.",
+            "items": [
+              {
+                "title": "Omega-3 (ALA)",
+                "body": "Alpha-linolenic acid (ALA), the plant-based omega-3 fatty acid, contributes to maintaining normal blood cholesterol levels, supports eye health and reduces inflammation. Rapeseed and linseed oil-based margarines provide an especially good source of ALA."
+              },
+              {
+                "title": "Omega-6 (LA)",
+                "body": "Linoleic acid (LA), the omega-6 fatty acid, is essential for normal growth and development and plays a key role in maintaining healthy blood cholesterol levels. Linoleic acid is found in abundance in sunflower and soybean oil. By blending oils containing both omega-3 and omega-6, margarine provides a daily source of these essential fatty acids."
+              }
+            ]
           }
-        ]
+        ],
+        "sources": [
+          "Murray Skeaff C. Ruminant TFA intake and consumption of dairy: a modelling exercise. Annex 8 (Table A8.1), in: Saturated fatty acid and trans-fatty acid intake for adults and children: WHO guideline. Geneva: World Health Organization; 2023 (Annex 8 begins at p. 111)."
+        ],
+        "tone": "sage"
       }
     },
     {
@@ -84,17 +84,10 @@
       }
     },
     {
-      "component": "Prose",
-      "props": {
-        "variant": "section",
-        "tone": "paper",
-        "heading": "Vitamins explained",
-        "body": "Margarine has been fortified with vitamins since the 1920s. This is not a marketing gimmick, it is an intentional and long-standing nutritional commitment that has helped safeguard the health of millions of households across Europe. In several EU member states, vitamin D fortification of margarine has been a national policy for decades, recommended and endorsed by public health authorities as a practical solution to chronic dietary deficiency.\n\nVitamins A, D and E are fat-soluble vitamins, which means they need fat to be absorbed by the body. Margarine, as a fat-based product, may act as a perfect vehicle to carry these vitamins in every portion."
-      }
-    },
-    {
       "component": "BoxGrid",
       "props": {
+        "heading": "Vitamins explained",
+        "intro": "Margarine has been fortified with vitamins since the 1920s. This is not a marketing gimmick, it is an intentional and long-standing nutritional commitment that has helped safeguard the health of millions of households across Europe. In several EU member states, vitamin D fortification of margarine has been a national policy for decades, recommended and endorsed by public health authorities as a practical solution to chronic dietary deficiency.\n\nVitamins A, D and E are fat-soluble vitamins, which means they need fat to be absorbed by the body. Margarine, as a fat-based product, may act as a perfect vehicle to carry these vitamins in every portion.",
         "items": [
           {
             "title": "Vitamin A",
@@ -107,29 +100,20 @@
           {
             "title": "Vitamin E",
             "body": "Vitamin E is a powerful antioxidant that protects cells from oxidative damage, including the essential fatty acids in margarine itself. It contributes to immune function and is naturally present in many plant oils."
-          },
-          {
-            "title": "https://www.sciencedirect.com/science/article/pii/S0960076025000895",
-            "body": ""
           }
         ],
         "sources": [
-          "Sources: IMACE/IFMA 'Facts on Fats' factsheet | EFSA nutrient reference values for vitamins A, D and E | European Commission nutrition surveys | IMACE/Spread the Word website content 'Nieuwe teksten'"
-        ]
-      }
-    },
-    {
-      "component": "Prose",
-      "props": {
-        "variant": "section",
-        "tone": "sage",
-        "heading": "What Science and Dietary Guidelines Say",
-        "body": "The nutritional case for margarine, specifically for replacing saturated animal fats with unsaturated plant-based fats, is strongly backed up by nutritional science."
+          "Sources: IMACE/IFMA 'Facts on Fats' factsheet | EFSA nutrient reference values for vitamins A, D and E | European Commission nutrition surveys | IMACE/Spread the Word website content 'Nieuwe teksten'",
+          "https://www.sciencedirect.com/science/article/pii/S0960076025000895"
+        ],
+        "tone": "paper"
       }
     },
     {
       "component": "BoxGrid",
       "props": {
+        "heading": "What Science and Dietary Guidelines Say",
+        "intro": "The nutritional case for margarine, specifically for replacing saturated animal fats with unsaturated plant-based fats, is strongly backed up by nutritional science.",
         "items": [
           {
             "title": "International and European authorities",
@@ -158,15 +142,16 @@
         ],
         "sources": [
           "Sources: IMACE/IFMA 'Nutritional recommendations' factsheet | WHO Healthy Diet fact sheet | EFSA NDA Panel | Voedingscentrum (NL) | NHS Eatwell Guide (UK) | Canada's Food Guide | Nordic Nutrition Recommendations"
-        ]
+        ],
+        "tone": "sage"
       }
     },
     {
       "component": "Prose",
       "props": {
         "variant": "section",
-        "tone": "paper",
-        "heading": "Margarine and Butter -- What the Evidence Actually Shows",
+        "tone": "cream",
+        "heading": "Margarine and Butter — What the Evidence Actually Shows",
         "body": "The comparison between margarine and butter is a hot topic and with that comes misinformation. Here is the honest, evidence-based answer."
       }
     },
@@ -196,15 +181,10 @@
             "a": "present in butter naturally but at more variable levels.",
             "b": "rich in margarines due to fortification"
           }
+        ],
+        "sources": [
+          "Murray Skeaff C. Ruminant TFA intake and consumption of dairy: a modelling exercise. Annex 8 (Table A8.1), in: Saturated fatty acid and trans-fatty acid intake for adults and children: WHO guideline. Geneva: World Health Organization; 2023 (Annex 8 begins at p. 111)."
         ]
-      }
-    },
-    {
-      "component": "Prose",
-      "props": {
-        "variant": "section",
-        "tone": "sage",
-        "body": "Murray Skeaff C. Ruminant TFA intake and consumption of dairy: a modelling exercise. Annex 8 (Table A8.1), in:Saturated fatty acid and trans-fatty acid intake for adults and children: WHO guideline. Geneva: World Health Organization; 2023 (Annex 8 begins at p. 111)."
       }
     },
     {
@@ -231,7 +211,7 @@
         "eyebrow": "Did you know?",
         "body": "A 2025 cohort analysis across three large US studies reported a 15% higher total mortality risk for the highest butter intake versus the lowest. Replacing just 10g per day of butter with plant-based oils was associated with a 17% lower total mortality risk. The direction of evidence is clear.",
         "sources": [
-          "Sources: 'Margarine, NOVA and the Butter Comparison' (IMACE, 2026) | IMACE/IFMA 'Facts on Fats' | WHO Healthy Diet fact sheet | EFSA NDA Panel | UK SACN UPF review | Guasch-Ferre et al. (2025) JAMA Internal Medicine | Hooper L et al. (2020) Cochrane Review -- saturated fat and cardiovascular disease"
+          "Sources: 'Margarine, NOVA and the Butter Comparison' (IMACE, 2026) | IMACE/IFMA 'Facts on Fats' | WHO Healthy Diet fact sheet | EFSA NDA Panel | UK SACN UPF review | Guasch-Ferre et al. (2025) JAMA Internal Medicine | Hooper L et al. (2020) Cochrane Review — saturated fat and cardiovascular disease"
         ]
       }
     },
@@ -243,6 +223,21 @@
         "eyebrow": "Beyond Good Fat",
         "heading": "Plant Sterols and Stanols",
         "body": "Some margarines go beyond good fat quality to deliver an additional, clinically proven cardiovascular benefit: plant sterols and stanols. This is the only food category in Europe authorised by EFSA to carry a health claim for reducing blood cholesterol. A disease risk reduction claim that very few foods can make."
+      }
+    },
+    {
+      "component": "StatsTiles",
+      "props": {
+        "tiles": [
+          {
+            "value": "7–12%",
+            "label": "LDL cholesterol reduction at a daily intake of 1.5–3g plant sterols"
+          },
+          {
+            "value": "2–3 wks",
+            "label": "Time for the clinically proven effect to take hold"
+          }
+        ]
       }
     },
     {
@@ -263,22 +258,16 @@
           }
         ],
         "sources": [
-          "Sources: EFSA -- Commission Regulation (EC) No 983/2009 and Regulation (EU) No 686/2014 on plant sterol/stanol health claims | EFSA NDA Panel opinion on plant sterols | Demonty I et al. (2009) systematic review -- plant sterol LDL reduction, Circulation | IMACE/IFMA 'Facts on Fats' factsheet"
-        ]
-      }
-    },
-    {
-      "component": "Prose",
-      "props": {
-        "variant": "section",
-        "tone": "paper",
-        "heading": "Everyday affordable",
-        "body": "The truth is that a healthy and sustainable food system needs to work for everyone. Margarine has been the affordable, nutritious fat choice for households across Europe for over 150 years. And that is not a coincidence. It has been at the heart of margarine’s identity from the very beginning."
+          "Sources: EFSA — Commission Regulation (EC) No 983/2009 and Regulation (EU) No 686/2014 on plant sterol/stanol health claims | EFSA NDA Panel opinion on plant sterols | Demonty I et al. (2009) systematic review — plant sterol LDL reduction, Circulation | IMACE/IFMA 'Facts on Fats' factsheet"
+        ],
+        "tone": "cream"
       }
     },
     {
       "component": "BoxGrid",
       "props": {
+        "heading": "Everyday affordable",
+        "intro": "The truth is that a healthy and sustainable food system needs to work for everyone. Margarine has been the affordable, nutritious fat choice for households across Europe for over 150 years. And that is not a coincidence. It has been at the heart of margarine’s identity from the very beginning.",
         "items": [
           {
             "title": "A food born from a social mission",
@@ -288,7 +277,8 @@
             "title": "Good fats for all income levels",
             "body": "Today, margarine continues to be significantly more affordable than butter in most European markets, as well as providing better nutrition for cardiovascular health.\n\nThis is what nutritional equity looks like in practice: unsaturated fats, vitamin fortification and heart-healthy fats are not a luxury that only a few can afford."
           }
-        ]
+        ],
+        "tone": "paper"
       }
     },
     {
@@ -312,7 +302,7 @@
       "component": "Prose",
       "props": {
         "variant": "section",
-        "tone": "paper",
+        "tone": "cream",
         "heading": "Let's Talk About Taste",
         "body": "Taste matters. So let’s have an honest conversation about it.\n\nModern soft margarines made from high-quality plant oils have a mild and pleasant flavour. If you love butter's flavour and are comparing it directly to unflavoured margarine, you may notice a difference. That is simply the truth, and we are not going to pretend otherwise.\n\nThat said, there are margarine products on the market that people genuinely can’t tell the difference between it and butter. And so a cake made with soft margarine tastes like a cake. A bechamel made with margarine tastes like a bechamel. A roast vegetable finished with margarine tastes like a roast vegetable. In fact, the flavour of margarine is mild enough that it allows the other ingredients in a dish to shine."
       }

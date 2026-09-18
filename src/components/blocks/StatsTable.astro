@@ -3,6 +3,7 @@
    margarine column highlighted. Split from StatsTiles so the CMS can offer
    each variant with only its own fields; both are the same design component. */
 import Eyebrow from '../ui/Eyebrow.astro';
+import Sources from '../ui/Sources.astro';
 import { BAND_X } from '../../lib/layout';
 
 interface Props {
@@ -11,9 +12,10 @@ interface Props {
   colA: string;
   colB: string;
   rows: { label: string; a: string; b: string }[];
+  sources?: string[];
 }
 
-const { eyebrow, heading, colA, colB, rows } = Astro.props;
+const { eyebrow, heading, colA, colB, rows, sources } = Astro.props;
 const hasHead = Boolean(eyebrow || heading);
 ---
 
@@ -77,5 +79,10 @@ const hasHead = Boolean(eyebrow || heading);
         }
       </tbody>
     </table>
+
+    {/* The table's citation, as its caption — the wireframe prints it directly
+        beneath the comparison, and it belongs to the figures above, not to the
+        section that follows. */}
+    <Sources sources={sources} class="mt-3.5 max-w-245" />
   </div>
 </section>

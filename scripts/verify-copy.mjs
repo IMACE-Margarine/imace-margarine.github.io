@@ -9,6 +9,11 @@
  * is the check that keeps that true — run it after any edit to the seed, the
  * extractor, or src/content/.
  *
+ * The four deliberate departures — two missing spaces, two typographic
+ * conventions — live in scripts/copy-fixes.mjs and are applied to both sides
+ * here, so editing that file is the only way to change a word of the copy
+ * without this check failing.
+ *
  * Designer instructions are not copy and are excluded by the extractor: the
  * bracketed notes, "Scroll down to…" markers, page banners and the document
  * preamble. Photo directions are checked too, since they reach the page as the
@@ -18,6 +23,7 @@
 import { readFileSync, readdirSync, existsSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { applyCopyFixes } from './copy-fixes.mjs';
 
 const here = dirname(fileURLToPath(import.meta.url));
 const root = join(here, '..');
@@ -41,6 +47,10 @@ const flatten = (s) =>
    /* Markdown escapes the seed adds so a literal "1." is not read as a list
       marker. They are invisible once rendered. */
    .replace(/\\([.*+-])/g, '$1')
+   /* The client's own bold lead-ins, which the extractor marks and the seed
+      renders as a sub-heading or as bold — either way the words are the same,
+      and the marker itself is a boundary, so it becomes a space. */
+   .replace(/\*\*/g, ' ')
    .replace(/[\s ]+/g, ' ')
    .replace(/[“”]/g, '"').replace(/[‘’]/g, "'")
    .trim();
@@ -96,7 +106,7 @@ for (const page of wireframe.pages) {
       checked++;
       /* Bullet lists are the one transformation the seed applies. */
       const split = SPLIT_TABLE_CELLS.get(raw);
-      const needles = (split ?? [raw]).map((n) => flatten(n).replace(/• /g, '- '));
+      const needles = (split ?? [raw]).map((n) => flatten(applyCopyFixes(n)).replace(/• /g, '- '));
 
       /* The rendered page is the real test: what a reader sees. A content file
          may legitimately split a sentence across two fields — a stat tile holds

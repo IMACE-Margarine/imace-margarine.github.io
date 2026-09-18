@@ -34,15 +34,64 @@ const unescape = (s) =>
   s.replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>')
    .replace(/&quot;/g, '"').replace(/&apos;/g, "'");
 
-const paragraphs = [];
-for (const p of xml.match(/<w:p[ >][\s\S]*?<\/w:p>/g) ?? []) {
-  /* A <w:br/> is a line break inside a paragraph — without it, "1. Hydrogenation"
-     and the sentence beneath it run together into "HydrogenationThis process". */
-  const text = unescape(
-    [...p.matchAll(/(<w:br\s*\/>)|<w:t[^>]*>([\s\S]*?)<\/w:t>/g)]
+/**
+ * The text of one run, with a <w:br/> rendered as the line break it is —
+ * without it, "1. Hydrogenation" and the sentence beneath it run together.
+ */
+const runText = (r) =>
+  unescape(
+    [...r.matchAll(/(<w:br\s*\/>)|<w:t[^>]*>([\s\S]*?)<\/w:t>/g)]
       .map((m) => (m[1] ? '\n' : m[2]))
       .join('')
-  ).replace(/<[^>]+>/g, '').replace(/[ \t]+$/gm, '').trim();
+  ).replace(/<[^>]+>/g, '');
+
+/* <w:b/>, or <w:b w:val="1"/> — but not w:val="0", which switches bold off. */
+const isBold = (r) => {
+  const props = r.match(/<w:rPr>([\s\S]*?)<\/w:rPr>/);
+  return Boolean(props && /<w:b(?:\s+w:val="(?:1|true|on)")?\s*\/>/.test(props[1]));
+};
+
+/**
+ * The client writes sub-sections as a bold lead-in followed, in the same
+ * paragraph, by the prose it introduces: "**1. Hydrogenation**This process adds
+ * hydrogen…". Word carries that as two runs, and reading the runs as one string
+ * both loses the distinction and glues the two together.
+ *
+ * A leading bold run is marked with `**`, the one markdown this file emits. It
+ * is the client's own formatting, not a presentation decision — what the lead-in
+ * then becomes on the page is up to the seed.
+ *
+ * Only a run at the very start of a paragraph counts, and only when the rest of
+ * the paragraph is not bold. Bold elsewhere in the document is incidental: a
+ * bold space between two plain runs, a bold opening quotation mark, a heading
+ * whose every run is bold.
+ */
+const paragraphText = (p) => {
+  const runs = [...p.matchAll(/<w:r[ >][\s\S]*?<\/w:r>/g)]
+    .map((m) => ({ bold: isBold(m[0]), text: runText(m[0]) }))
+    .filter((r) => r.text !== '');
+
+  /* Whitespace-only runs carry no formatting worth reading. */
+  const meaningful = runs.filter((r) => r.text.trim() !== '');
+  const lead = [];
+  while (meaningful.length > lead.length && meaningful[lead.length].bold) lead.push(meaningful[lead.length]);
+
+  const leadText = lead.map((r) => r.text).join('').trim();
+  const marks =
+    lead.length > 0 &&
+    lead.length < meaningful.length &&
+    runs[0] === lead[0] &&
+    /[\p{L}\p{N}]{2}/u.test(leadText) &&
+    !meaningful.slice(lead.length).some((r) => r.bold);
+
+  if (!marks) return runs.map((r) => r.text).join('');
+  const rest = runs.slice(runs.indexOf(lead[lead.length - 1]) + 1).map((r) => r.text).join('');
+  return `**${leadText}**${rest}`;
+};
+
+const paragraphs = [];
+for (const p of xml.match(/<w:p[ >][\s\S]*?<\/w:p>/g) ?? []) {
+  const text = paragraphText(p).replace(/[ \t]+$/gm, '').trim();
   /* A paragraph that ends a note's unclosed bracket keeps a stray "]". */
   const cleaned = /^\[/.test(text) ? text : text.replace(/\]\s*$/, '');
   if (cleaned) paragraphs.push(cleaned);

@@ -13,18 +13,11 @@
       }
     },
     {
-      "component": "Prose",
-      "props": {
-        "variant": "section",
-        "tone": "paper",
-        "eyebrow": "The Journey",
-        "heading": "This is the story of how margarine travels from farm to fork.",
-        "body": "Every tub, bottle and block begins its journey in a field; sunflowers turning towards the sun across European plains, rapeseed blooming golden-yellow in spring, soy growing across Eastern Europe and the Americas. From these crops, plant oils are pressed, refined and blended with care to create the kitchen staple you know and love."
-      }
-    },
-    {
       "component": "BoxGrid",
       "props": {
+        "eyebrow": "The Journey",
+        "heading": "This is the story of how margarine travels from farm to fork.",
+        "intro": "Every tub, bottle and block begins its journey in a field; sunflowers turning towards the sun across European plains, rapeseed blooming golden-yellow in spring, soy growing across Eastern Europe and the Americas. From these crops, plant oils are pressed, refined and blended with care to create the kitchen staple you know and love.",
         "items": [
           {
             "title": "The Field",
@@ -36,7 +29,7 @@
           },
           {
             "title": "The Blend",
-            "body": "This is where the expertise of the margarine maker comes in to create the perfect mix! A variety of  oils are carefully blended to create the right nutritional profile, taste, and function."
+            "body": "This is where the expertise of the margarine maker comes in to create the perfect mix! A variety of oils are carefully blended to create the right nutritional profile, taste, and function."
           },
           {
             "title": "The Magic",
@@ -44,9 +37,10 @@
           },
           {
             "title": "The Table",
-            "body": "Margarine arrives in your kitchen, ready to spread, cook, bake and enjoy.  Always nutritious, versatile and delicious."
+            "body": "Margarine arrives in your kitchen, ready to spread, cook, bake and enjoy. Always nutritious, versatile and delicious."
           }
-        ]
+        ],
+        "tone": "sage"
       }
     },
     {
@@ -95,6 +89,7 @@
       "component": "Carousel",
       "props": {
         "eyebrow": "Explore",
+        "heading": "Where would you like to start?",
         "items": [
           {
             "title": "What’s in margarine",

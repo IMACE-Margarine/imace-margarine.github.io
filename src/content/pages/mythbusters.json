@@ -60,21 +60,14 @@
         "variant": "section",
         "tone": "sage",
         "heading": "What technology is used to make margarine?",
-        "body": "Margarine is made by taking plant oils and turning them into a solid, spreadable fat. Since oils are naturally liquid at room temperature, manufacturers rely on a few key technologies to change their texture,  historically through hydrogenation, and more commonly today through a combination of methods that avoid trans fats.\n\n1\\. HydrogenationThis process adds hydrogen to the fatty acid chains in plant oil, making it more solid.\n\nFull hydrogenation converts nearly all of the oil's chemical bonds, producing a very hard, fully saturated fat. It contains almost no trans fat, since the reaction runs to completion, but on its own it's too firm to spread.\n\nPartial hydrogenation stops the process before it's finished, producing a softer, more spreadable fat. This was historically the standard method for making margarine, but stopping the reaction partway generates trans fats, which are linked to an increased risk of heart disease. As a result, partially hydrogenated oils have been phased out in Europe.\n\n2\\. InteresterificationTo avoid partial hydrogenation, manufacturers now often blend fully hydrogenated fat with plant oil, then treat the mixture with an enzyme or catalyst that redistributes the fatty acids across the fat molecules. This rearranges the fat at a molecular level, creating a new fat with the desired texture and melting point,  without producing trans fats. It gives manufacturers a similar level of control over firmness and spreadability that partial hydrogenation once provided.\n\n3\\. FractionationThe oil is cooled slowly so that higher-melting-point components crystallize out and can be separated (usually by filtering) from the remaining liquid portion. This yields a naturally firmer fraction of oil that can be used as the solid component in margarine, without any chemical alteration or trans fat formation.\n\nModern margarine production typically combines these technologies rather than relying on any single one to achieve the right firmness, melting behavior, and spreadability while avoiding the trans fats associated with partial hydrogenation."
-      }
-    },
-    {
-      "component": "Prose",
-      "props": {
-        "variant": "section",
-        "tone": "paper",
-        "heading": "Margarine contains palm oil, but isn’t it bad for the planet?",
-        "body": "Some margarine does contain palm oil. It is used because it gives margarine its spreadable texture at room temperature.\n\nThe concern about deforestation is legitimate and is taken very seriously. The European margarine sector's position is clear: the answer to unsustainable palm oil is not less palm oil,  it is certified sustainable palm oil. That is why the sector is committed to sourcing through the Round Table on Sustainable Palm Oil (RSPO), which sets strict requirements for:\n\nNo new deforestation -- protecting High Conservation Value and High Carbon Stock areas.\n\nNo burning of land for clearance.\n\nFair treatment of workers and local communities.\n\nFull supply chain traceability.\n\nOngoing monitoring and certification renewal."
+        "body": "Margarine is made by taking plant oils and turning them into a solid, spreadable fat. Since oils are naturally liquid at room temperature, manufacturers rely on a few key technologies to change their texture, historically through hydrogenation, and more commonly today through a combination of methods that avoid trans fats.\n\n### 1. Hydrogenation\n\nThis process adds hydrogen to the fatty acid chains in plant oil, making it more solid.\n\n**Full hydrogenation** converts nearly all of the oil's chemical bonds, producing a very hard, fully saturated fat. It contains almost no trans fat, since the reaction runs to completion, but on its own it's too firm to spread.\n\n**Partial hydrogenation** stops the process before it's finished, producing a softer, more spreadable fat. This was historically the standard method for making margarine, but stopping the reaction partway generates trans fats, which are linked to an increased risk of heart disease. As a result, partially hydrogenated oils have been phased out in Europe.\n\n### 2. Interesterification\n\nTo avoid partial hydrogenation, manufacturers now often blend fully hydrogenated fat with plant oil, then treat the mixture with an enzyme or catalyst that redistributes the fatty acids across the fat molecules. This rearranges the fat at a molecular level, creating a new fat with the desired texture and melting point, without producing trans fats. It gives manufacturers a similar level of control over firmness and spreadability that partial hydrogenation once provided.\n\n### 3. Fractionation\n\nThe oil is cooled slowly so that higher-melting-point components crystallize out and can be separated (usually by filtering) from the remaining liquid portion. This yields a naturally firmer fraction of oil that can be used as the solid component in margarine, without any chemical alteration or trans fat formation.\n\nModern margarine production typically combines these technologies rather than relying on any single one to achieve the right firmness, melting behavior, and spreadability while avoiding the trans fats associated with partial hydrogenation."
       }
     },
     {
       "component": "BoxGrid",
       "props": {
+        "heading": "Margarine contains palm oil, but isn’t it bad for the planet?",
+        "intro": "Some margarine does contain palm oil. It is used because it gives margarine its spreadable texture at room temperature.\n\nThe concern about deforestation is legitimate and is taken very seriously. The European margarine sector's position is clear: the answer to unsustainable palm oil is not less palm oil, it is certified sustainable palm oil. That is why the sector is committed to sourcing through the Round Table on Sustainable Palm Oil (RSPO), which sets strict requirements for:\n\nNo new deforestation — protecting High Conservation Value and High Carbon Stock areas.\n\nNo burning of land for clearance.\n\nFair treatment of workers and local communities.\n\nFull supply chain traceability.\n\nOngoing monitoring and certification renewal.",
         "items": [
           {
             "title": "No new development on peatland",
@@ -83,14 +76,15 @@
         ],
         "sources": [
           "Sources: IMACE/Spread the Word 'Nieuwe teksten' | Round Table on Sustainable Palm Oil: www.rspo.org | Nilsson K et al. LCA 2010 (land use comparison) | IMACE/Spread the Word 'margarine is everyday green'"
-        ]
+        ],
+        "tone": "cream"
       }
     },
     {
       "component": "Prose",
       "props": {
         "variant": "section",
-        "tone": "sage",
+        "tone": "paper",
         "heading": "Are Seed Oils Bad for You?",
         "body": "Claims that seed oils, such as sunflower and rapeseed, are toxic, inflammatory and the real cause of modern chronic disease are not supported by trusted, mainstream scientific and medical evidence.\n\nIn fact, the seed oils used to make margarine are among the most studied fats in the human diet and the evidence consistently shows that they support cardiovascular and metabolic health. Furthermore, it is these exact oils that regulatory bodies and dietitians recommend as the healthy replacement for saturated animal fats."
       }
@@ -99,7 +93,7 @@
       "component": "Prose",
       "props": {
         "variant": "section",
-        "tone": "paper",
+        "tone": "sage",
         "heading": "Do seed oils cause inflammation?",
         "body": "The most common claim is that seed oils are high in omega-6 linoleic acid (LA), and that too much omega-6 competes with omega-3 in the body and causes inflammation. However, clinical evidence does not support this view.\n\nEFSA, the American Heart Association and the WHO all conclude that increasing linoleic acid intake reduces LDL cholesterol and cardiovascular risk without raising inflammatory markers at normal dietary intakes. There is no clinical evidence of increased systemic inflammation at typical European dietary linoleic acid intake levels."
       }
@@ -108,7 +102,7 @@
       "component": "Prose",
       "props": {
         "variant": "section",
-        "tone": "sage",
+        "tone": "paper",
         "heading": "Is heating margarine bad?",
         "body": "The short answer is no, not at temperatures used in domestic cooking.\n\nWhile the argument that polyunsaturated oils oxidise easily when heated at high temperatures is true, it is not applicable to domestic cooking.\n\nMargarine protects its unsaturated fatty acids through careful manufacturing: the emulsion structure limits oxygen exposure, vitamin E (a natural antioxidant) is naturally present in the oils, and production conditions are precisely controlled. Quality margarines are stable on the shelf and perform well during normal cooking."
       }
@@ -119,9 +113,9 @@
         "variant": "callout",
         "tone": "cream",
         "eyebrow": "What the science tells us",
-        "body": "Positive cardiovascular outcomes.  Multiple large prospective cohort studies show that higher intake of polyunsaturated fats from plant oils is associated with lower cardiovascular disease risk and all-cause mortality.\n\nReduced mortality.  A 2025 analysis of three large US cohort studies (Guasch-Ferre et al., JAMA Internal Medicine) found that replacing 10g per day of butter with plant-based oils, including margarine, was associated with a 17% reduction in total mortality.\n\nHealthy dietary patterns.  The Mediterranean and Nordic dietary patterns, among the most robustly evidence-based healthy eating patterns in the world, are rich in rapeseed and sunflower oil.\n\nThe benefits of unsaturated fats.  A 2020 Cochrane Review (Hooper et al.) found that reducing saturated fat and replacing it with unsaturated fat -- which includes seed oils -- reduced cardiovascular events by around 21%. This is one of the most thoroughly reviewed questions in nutrition science.",
+        "body": "### Positive cardiovascular outcomes.\n\nMultiple large prospective cohort studies show that higher intake of polyunsaturated fats from plant oils is associated with lower cardiovascular disease risk and all-cause mortality.\n\n### Reduced mortality.\n\nA 2025 analysis of three large US cohort studies (Guasch-Ferre et al., JAMA Internal Medicine) found that replacing 10g per day of butter with plant-based oils, including margarine, was associated with a 17% reduction in total mortality.\n\n### Healthy dietary patterns.\n\nThe Mediterranean and Nordic dietary patterns, among the most robustly evidence-based healthy eating patterns in the world, are rich in rapeseed and sunflower oil.\n\n### The benefits of unsaturated fats.\n\nA 2020 Cochrane Review (Hooper et al.) found that reducing saturated fat and replacing it with unsaturated fat — which includes seed oils — reduced cardiovascular events by around 21%. This is one of the most thoroughly reviewed questions in nutrition science.",
         "sources": [
-          "Sources: EFSA NDA Panel opinions on dietary fats and linoleic acid | American Heart Association: Dietary Fats and Cardiovascular Disease advisory (2017) | Hooper L et al. (2020) Cochrane Review -- saturated fat and cardiovascular disease | Guasch-Ferre M et al. (2025) JAMA Internal Medicine | WHO Healthy Diet fact sheet | 'Margarine, NOVA and the Butter Comparison' (IMACE, 2026) | IMACE/IFMA Factsheet: Facts on Fats"
+          "Sources: EFSA NDA Panel opinions on dietary fats and linoleic acid | American Heart Association: Dietary Fats and Cardiovascular Disease advisory (2017) | Hooper L et al. (2020) Cochrane Review — saturated fat and cardiovascular disease | Guasch-Ferre M et al. (2025) JAMA Internal Medicine | WHO Healthy Diet fact sheet | 'Margarine, NOVA and the Butter Comparison' (IMACE, 2026) | IMACE/IFMA Factsheet: Facts on Fats"
         ]
       }
     },
@@ -129,7 +123,7 @@
       "component": "Prose",
       "props": {
         "variant": "section",
-        "tone": "paper",
+        "tone": "sage",
         "heading": "Is margarine suitable for vegans and vegetarians?",
         "body": "Whilst there are vegan friendly margarines on the market, it is important to read the label first as many margarines contain dairy."
       }
@@ -138,7 +132,7 @@
       "component": "Prose",
       "props": {
         "variant": "section",
-        "tone": "sage",
+        "tone": "cream",
         "heading": "Is margarine the same as butter?",
         "body": "No, they are different products with different origins, composition and nutritional profiles. Butter is made from churned dairy cream and is predominantly saturated animal fat. Margarine is made from plant oils and is rich in unsaturated plant fats. Both are fats used for spreading, cooking and baking, but their nutritional and environmental impact is quite different. For cardiovascular health, dietary guidelines consistently recommend soft plant-based margarines over butter."
       }
@@ -165,7 +159,7 @@
       "component": "Prose",
       "props": {
         "variant": "section",
-        "tone": "paper",
+        "tone": "cream",
         "heading": "Is margarine good for children?",
         "body": "Yes, margarine is a suitable and nutritious fat for children as part of a balanced diet. It provides essential omega-3 and omega-6 fatty acids needed for normal growth and development, as well as vitamins A and D that support healthy vision, bones and immune function. Soft tub margarine is easy to spread and children can manage it without help. As with all fats, a moderate amount is recommended."
       }
@@ -174,7 +168,7 @@
       "component": "Prose",
       "props": {
         "variant": "section",
-        "tone": "sage",
+        "tone": "paper",
         "heading": "Does margarine contain additives? Is that a problem?",
         "body": "Some margarines contain additional ingredients beyond the five core components, these include emulsifiers, colouring (to give a butter-yellow appearance), preservatives, thickeners and flavouring. All ingredients used in European margarines must be approved under EU food additive regulation (1333/2008) and assessed for safety by the European Food Safety Authority (EFSA) before use. The full ingredient list must appear on the label so do check it if you have concerns. Consumers who prefer a simpler formulation can choose margarines with a shorter ingredient list, they exist and work well."
       }
@@ -183,7 +177,7 @@
       "component": "Prose",
       "props": {
         "variant": "section",
-        "tone": "paper",
+        "tone": "sage",
         "heading": "Is organic margarine available?",
         "body": "Yes, organic margarines are produced by several European manufacturers, using certified organic plant oils. These are subject to the same food safety standards as conventional margarines, and carry EU organic certification. Check the label or your retailer's organic range."
       }
@@ -192,9 +186,9 @@
       "component": "Prose",
       "props": {
         "variant": "section",
-        "tone": "sage",
+        "tone": "cream",
         "heading": "Does margarine really lower cholesterol?",
-        "body": "Yes, in plant sterol enriched margarines and a n EU-authorised health claim is available under a stricter evidentiary standard -- Article 14 of Regulation (EC) 1924/2006, which covers claims on disease risk reduction. This is the most demanding category of claim in EU food law, reserved for products with robust clinical evidence:\n\nAUTHORISED CLAIM  \"Plant sterols have been shown to lower/reduce blood cholesterol. High cholesterol is a risk factor in the development of coronary heart disease.\"\n\nRegulation (EC) 983/2009 and Regulation (EU) 686/2014 -- Article 14 disease risk reduction claim. Assessed and authorised by EFSA.  |  Condition: the food must provide a daily intake of 1.5-3g plant sterols/stanols. The claim must be accompanied by a statement that the beneficial effect is obtained with a daily intake of 1.5-3g plant sterols, and that the product is intended for people who want to lower their blood cholesterol.\n\nThis claim is significant not only for its clinical content but for what it represents: it is one of very few disease risk reduction claims authorised for any food product in the EU. It reflects decades of clinical research and a rigorous EFSA review process. For consumers with raised LDL cholesterol, it offers a clear, evidence-backed option within their everyday diet.\n\nFor website visitors:  Look for the EFSA-authorised claim on pack when choosing a plant sterol-enriched spread. The claim, the required daily amount (1.5-3g plant sterols) and the target group (people who want to lower their blood cholesterol) must all appear on the label. See Pillar 3 (Everyday Healthy) for full guidance on how to use these products effectively.\n\nRegulatory basis: EU Regulation (EC) 1924/2006 on nutrition and health claims (Annex: nutrition claims; Article 14: disease risk reduction claims). | Regulation (EC) 983/2009 and Regulation (EU) 686/2014: plant sterol/stanol health claim conditions. | EFSA NDA Panel opinions on plant sterols, omega-3 and unsaturated fat claims."
+        "body": "Yes, in plant sterol enriched margarines and a n EU-authorised health claim is available under a stricter evidentiary standard — Article 14 of Regulation (EC) 1924/2006, which covers claims on disease risk reduction. This is the most demanding category of claim in EU food law, reserved for products with robust clinical evidence:\n\nAUTHORISED CLAIM \"Plant sterols have been shown to lower/reduce blood cholesterol. High cholesterol is a risk factor in the development of coronary heart disease.\"\n\nRegulation (EC) 983/2009 and Regulation (EU) 686/2014 — Article 14 disease risk reduction claim. Assessed and authorised by EFSA. | Condition: the food must provide a daily intake of 1.5-3g plant sterols/stanols. The claim must be accompanied by a statement that the beneficial effect is obtained with a daily intake of 1.5-3g plant sterols, and that the product is intended for people who want to lower their blood cholesterol.\n\nThis claim is significant not only for its clinical content but for what it represents: it is one of very few disease risk reduction claims authorised for any food product in the EU. It reflects decades of clinical research and a rigorous EFSA review process. For consumers with raised LDL cholesterol, it offers a clear, evidence-backed option within their everyday diet.\n\n### For website visitors:\n\nLook for the EFSA-authorised claim on pack when choosing a plant sterol-enriched spread. The claim, the required daily amount (1.5-3g plant sterols) and the target group (people who want to lower their blood cholesterol) must all appear on the label. See Pillar 3 (Everyday Healthy) for full guidance on how to use these products effectively.\n\nRegulatory basis: EU Regulation (EC) 1924/2006 on nutrition and health claims (Annex: nutrition claims; Article 14: disease risk reduction claims). | Regulation (EC) 983/2009 and Regulation (EU) 686/2014: plant sterol/stanol health claim conditions. | EFSA NDA Panel opinions on plant sterols, omega-3 and unsaturated fat claims."
       }
     },
     {

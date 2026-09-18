@@ -1,0 +1,36 @@
+{
+  "_note": "Presentation text from the design export. These are the designer's own kickers, grid/carousel titles and stat tiles — the client's wireframe has no equivalent, so they are the one thing on the site that is not the client's copy. Kept here rather than in src/content so the distinction stays visible: deleting this file removes every eyebrow, every section title below and the tiles, and changes nothing else.",
+  "_format": "Each map is keyed \"<page>:<wireframe section index>\".",
+
+  "_labels": "Eyebrows. Where a label repeats the section's own heading, the seed promotes the first body sentence to the heading instead of printing the same words twice.",
+  "labels": {
+    "home:1": "The Journey",
+    "home:2": "A Food With a Story",
+    "home:3": "Explore",
+    "ingredients:1": "No Secrets",
+    "ingredients:3": "Five Core Oils",
+    "ingredients:4": "A Tale of Two Plant Oils",
+    "ingredients:6": "A Turning Point",
+    "ingredients:8": "A Common Misconception",
+    "benefits:2": "Fats Explained",
+    "benefits:12": "Beyond Good Fat",
+    "planet:4": "Our Commitment",
+    "planet:6": "An Honest Conversation",
+    "professionals:4": "How It's Made",
+    "professionals:6": "Want to Work With Us?"
+  },
+
+  "_headings": "Titles over a grid or carousel whose own items are the client's copy, and which has no heading of its own in the wireframe — neither from a first item that doubles as one, nor from the short section standing in front of it. The export's fourth title, \"Margarine, myth by myth\", has no home: the mythbusters questions are full sections here, not a grid of summaries.",
+  "headings": {
+    "home:3": "Where would you like to start?",
+    "ingredients:1": "Ten things in every tub"
+  },
+
+  "_tiles": "Big-number tiles. Unlike the tiles on /planet, these figures are quoted out of the middle of a sentence, and both labels are the designer's paraphrase. The sentence they come from stays where the client put it, directly below — so the page states the numbers twice, once as design and once as copy. Awaiting the designer's call.",
+  "tiles": {
+    "benefits:12": [
+      { "value": "7–12%", "label": "LDL cholesterol reduction at a daily intake of 1.5–3g plant sterols" },
+      { "value": "2–3 wks", "label": "Time for the clinically proven effect to take hold" }
+    ]
+  }
+}

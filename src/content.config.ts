@@ -28,6 +28,16 @@ const titleBody = z.object({
   body: z.string(), // markdown
 });
 
+/* A BoxGrid item, which may itself contain boxes.
+
+   Two of the fat boxes on /benefits — "The four types of fat" and "The
+   essential fats" — are macro-categories: the boxes after them in the
+   wireframe belong under them rather than beside them. Nesting says so. One
+   level only; nothing in the copy goes deeper. */
+const boxItem = titleBody.extend({
+  items: z.array(titleBody).min(1).optional(),
+});
+
 /* 2. Hero — full-bleed page header, once at the top of every page. */
 const hero = z.object({
   eyebrow: z.string().optional(),
@@ -66,12 +76,19 @@ const mediaText = z
     message: 'MediaText needs exactly one of photoLabel or timelineItems',
   });
 
-/* 5. BoxGrid — colour-blocked grid; a box spans wide when its body is long. */
+/* 5. BoxGrid — colour-blocked grid; a box spans wide when its body is long.
+
+   `tone` is the band behind the boxes, from the same scale Prose uses. The
+   export leaves every grid on `cream`, which puts a seam between a section's
+   heading band and its own list, and makes two adjacent grids read as one.
+   Carrying the tone means a grid that belongs to the section above it can share
+   that section's background, and two grids in a row never share one. */
 const boxGrid = z.object({
+  tone: z.enum(['cream', 'sage', 'paper', 'dark']).default('cream'),
   eyebrow: z.string().optional(),
   heading: z.string().optional(),
   intro: z.string().optional(), // markdown
-  items: z.array(titleBody).min(1),
+  items: z.array(boxItem).min(1),
   sources,
 });
 
@@ -79,6 +96,7 @@ const boxGrid = z.object({
 const carousel = z.object({
   eyebrow: z.string().optional(),
   heading: z.string().optional(),
+  intro: z.string().optional(), // markdown
   items: z.array(titleBody).min(1),
 });
 
@@ -110,6 +128,8 @@ const statsTable = z.object({
   colA: z.string(),
   colB: z.string(),
   rows: z.array(z.object({ label: z.string(), a: z.string(), b: z.string() })).min(1),
+  /* The table's citation, which has nowhere to live inside the table itself. */
+  sources,
 });
 
 const statsTiles = z.object({
