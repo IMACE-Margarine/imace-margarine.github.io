@@ -297,6 +297,12 @@ const SITE = {
         ]),
         object('audienceChooser', 'Audience chooser', [str('question', 'Question')]),
         object('a11y', 'Accessibility', [str('skipToContent', 'Skip link')]),
+        object('llms', '/llms.txt', [
+          str('title', 'Title'),
+          text('summary', 'Summary'),
+          str('pagesHeading', 'Pages section heading'),
+          str('glossaryHeading', 'Glossary section heading'),
+        ], { hint: 'The prose of /llms.txt. Its links and their descriptions come from the pages and the glossary.' }),
         object('footer', 'Footer', [
           str('identity', 'Name'),
           text('blurb', 'Blurb'),

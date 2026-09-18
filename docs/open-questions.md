@@ -37,6 +37,7 @@ depart from the design export, and who signed them off) and **open questions**
 | 27 | The photo placeholder's position class was written twice (`relative` and `absolute`), and Tailwind emits `.relative` last, so every full-bleed slot collapsed to zero height and the hero showed the page background instead of the export's green gradient. Fixed — not a design decision, a bug | n/a |
 | 28 | `Hero` takes a `level`. The wireframe asks for "Margarine in Professional Kitchens" to be treated "like the opening of the site but on the same page" (para 463), so it is a hero band mid-page with an h2 — a page has one h1, and it is already spent. The wordmark and scroll cue stay at the top of the page | Project owner, this build |
 | 29 | The Home page's quick-link cards are links to the pages they describe. The export renders them as plain cards, which leaves the page's own navigation inert | Project owner, this build |
+| 30 | `/llms.txt` lists every glossary term with its own `/glossary#slug` link, rather than linking the glossary page once. The definitions are the part of this site most likely to be quoted, every term already has a stable anchor, and a definition is short enough to be its own note. `/llms-full.txt`, the optional companion carrying every page's complete text, is deliberately not generated: the requirements name `llms.txt`, and the full copy is already on seven crawlable pages | Project owner, this build |
 | 15 | The Glossary page has a Hero like every other page, but with no photograph — it was added after the design was handed over and has no photo direction, and inventing one would be putting words in the designer's mouth. A flat band, 52vh rather than 88vh, since there is no photograph to show | Project owner, this build |
 
 ---
@@ -106,6 +107,9 @@ render, not because the wording is approved.
 | Footer blurb | "IMACE is the European Margarine Association." |
 | Footer legal labels | "Privacy statement", "Legal notice" — both pointing at imace.org pending real URLs |
 | Footer headings | "Pages", "Legal" |
+| `/llms.txt` title | "Margarine — an IMACE site" |
+| `/llms.txt` summary | "Plain-language information about margarine: what it is made of, how it is made, what it contributes to a healthy diet, its environmental footprint, and how it is used in professional kitchens. Published by IMACE, the European Margarine Association." |
+| `/llms.txt` headings | "Pages", "Glossary" |
 
 Reused from the export rather than invented: the glossary list heading ("Terms
 worth knowing") and the outbound CTA ("Stay in the loop" / "Visit IMACE.org"),

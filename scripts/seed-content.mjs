@@ -653,6 +653,15 @@ const site = {
   carousel: { previousLabel: 'Previous', nextLabel: 'Next' },
   audienceChooser: { question: 'Are you…?' },
   a11y: { skipToContent: 'Skip to content' },
+  llms: {
+    title: 'Margarine — an IMACE site',
+    summary:
+      'Plain-language information about margarine: what it is made of, how it is made, ' +
+      'what it contributes to a healthy diet, its environmental footprint, and how it is ' +
+      'used in professional kitchens. Published by IMACE, the European Margarine Association.',
+    pagesHeading: 'Pages',
+    glossaryHeading: 'Glossary',
+  },
   footer: {
     identity: 'IMACE', blurb: 'IMACE is the European Margarine Association.',
     pagesHeading: 'Pages', legalHeading: 'Legal',

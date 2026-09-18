@@ -566,6 +566,23 @@ collections:
               - label: Skip link
                 name: skipToContent
                 widget: string
+          - label: '/llms.txt'
+            name: llms
+            widget: object
+            fields:
+              - label: Title
+                name: title
+                widget: string
+              - label: Summary
+                name: summary
+                widget: text
+              - label: Pages section heading
+                name: pagesHeading
+                widget: string
+              - label: Glossary section heading
+                name: glossaryHeading
+                widget: string
+            hint: The prose of /llms.txt. Its links and their descriptions come from the pages and the glossary.
           - label: Footer
             name: footer
             widget: object

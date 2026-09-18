@@ -46,6 +46,15 @@ const siteSchema = z.object({
   a11y: z.object({
     skipToContent: z.string(),
   }),
+  /* The prose of /llms.txt, which is generated from the content collections.
+     Here rather than in the endpoint for the same reason as everything else in
+     this file: it is copy, and a second language would need its own. */
+  llms: z.object({
+    title: z.string(),
+    summary: z.string(),
+    pagesHeading: z.string(),
+    glossaryHeading: z.string(),
+  }),
   footer: z.object({
     identity: z.string(),
     blurb: z.string(),
