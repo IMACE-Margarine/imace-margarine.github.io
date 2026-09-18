@@ -93,23 +93,28 @@
         "items": [
           {
             "title": "What’s in margarine",
-            "body": "Every ingredient in margarine is there for a reason: for taste, nutrition and function.\n\nLearn more about what makes margarine the product we know and love."
+            "body": "Every ingredient in margarine is there for a reason: for taste, nutrition and function.\n\nLearn more about what makes margarine the product we know and love.",
+            "href": "/ingredients"
           },
           {
             "title": "Why choose margarine",
-            "body": "What makes margarine so special is that it is delicious, nutritious and affordable for all.\n\nLearn more about why margarine is so good for us."
+            "body": "What makes margarine so special is that it is delicious, nutritious and affordable for all.\n\nLearn more about why margarine is so good for us.",
+            "href": "/benefits"
           },
           {
             "title": "Margarine for the planet",
-            "body": "The food we choose every day shapes both our health but that of the planet.\n\nLearn more about why margarine is part of the answer."
+            "body": "The food we choose every day shapes both our health but that of the planet.\n\nLearn more about why margarine is part of the answer.",
+            "href": "/planet"
           },
           {
             "title": "Margarine for professionals",
-            "body": "Behind every great dish in a restaurant, hotel or factory is a chef who knows their ingredients inside out.\n\nLearn more about why margarine is trusted by professionals around the world."
+            "body": "Behind every great dish in a restaurant, hotel or factory is a chef who knows their ingredients inside out.\n\nLearn more about why margarine is trusted by professionals around the world.",
+            "href": "/professionals"
           },
           {
             "title": "Margarine mythbusters",
-            "body": "Margarine, the humble staple, has long been misunderstood.\n\nLearn everything there is to know about margarines so you can make an informed choice."
+            "body": "Margarine, the humble staple, has long been misunderstood.\n\nLearn everything there is to know about margarines so you can make an informed choice.",
+            "href": "/mythbusters"
           }
         ]
       }

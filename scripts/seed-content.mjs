@@ -308,16 +308,24 @@ function sectionToBlocks(pageId, index, raw, carried = null) {
         },
       }];
 
-    /* The home page's quick links to the other pages. */
-    case 'carousel':
+    /* The home page's quick links to the other pages. Each card describes a
+       page, so each card goes to it — in document order, which is the order the
+       client wrote them and the order of the pages themselves. */
+    case 'carousel': {
+      const cards = items([{ title: sec.heading, body: sec.body }, ...sec.items]);
+      const routes = PAGES.slice(1).map((page) => `/${page.route}`);
+      if (cards.length !== routes.length) {
+        throw new Error(`${key}: ${cards.length} quick links for ${routes.length} pages`);
+      }
       return [{
         component: 'Carousel',
         props: {
           ...eyebrow,
           ...headingOf(key),
-          items: items([{ title: sec.heading, body: sec.body }, ...sec.items]),
+          items: cards.map((card, n) => ({ ...card, href: routes[n] })),
         },
       }];
+    }
 
     case 'card': {
       const blocks = [withAnchor({

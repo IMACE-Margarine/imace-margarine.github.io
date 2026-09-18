@@ -97,12 +97,14 @@ const boxGrid = z.object({
   sources,
 });
 
-/* 6. Carousel — horizontal scroll-snap row of cards. */
+/* 6. Carousel — horizontal scroll-snap row of cards.
+   An item with an `href` is a link: the Home page's cards are the site's own
+   navigation, and a card that describes a page should go to it. */
 const carousel = z.object({
   eyebrow: z.string().optional(),
   heading: z.string().optional(),
   intro: z.string().optional(), // markdown
-  items: z.array(titleBody).min(1),
+  items: z.array(titleBody.extend({ href: z.string().optional() })).min(1),
 });
 
 /* 7. Quote — pull-quote band. `pending` is a real "not yet approved for

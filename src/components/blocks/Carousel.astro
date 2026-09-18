@@ -18,7 +18,7 @@ interface Props {
   eyebrow?: string;
   heading?: string;
   intro?: string;
-  items: { title: string; body: string }[];
+  items: { title: string; body: string; href?: string }[];
 }
 
 const { eyebrow, heading, intro, items } = Astro.props;
@@ -43,12 +43,48 @@ const hasHead = Boolean(eyebrow || heading || intro);
     class="mx-auto flex max-w-320 snap-x snap-mandatory gap-6 overflow-x-auto pb-1.5 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
   >
     {
-      items.map((item) => (
-        <li class="flex shrink-0 grow-0 basis-full snap-start flex-col gap-2.5 rounded-2xl bg-paper px-8.5 py-8 shadow-[0_1px_0_rgba(44,51,29,.14)] sm:basis-[calc(50%-12px)] lg:basis-[calc(33.333%-16px)] wide:basis-[calc(25%-18px)]">
-          <h3 class="font-serif text-card">{item.title}</h3>
-          <RichText content={item.body} class="text-note opacity-90" />
-        </li>
-      ))
+      items.map((item) => {
+        /* A linked card is one link, not a heading link plus a body link: the
+           whole card is the target, which is also the bigger tap area. */
+        const Card = item.href ? 'a' : 'div';
+        return (
+          <li class="flex shrink-0 grow-0 basis-full snap-start sm:basis-[calc(50%-12px)] lg:basis-[calc(33.333%-16px)] wide:basis-[calc(25%-18px)]">
+            <Card
+              href={item.href}
+              class:list={[
+                'flex w-full flex-col gap-2.5 rounded-2xl bg-paper px-8.5 py-8 shadow-[0_1px_0_rgba(44,51,29,.14)]',
+                item.href &&
+                  'transition-shadow hover:shadow-[0_2px_0_rgba(44,51,29,.28)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-verdigris',
+              ]}
+            >
+              <h3 class:list={['font-serif text-card', item.href && 'underline underline-offset-3 decoration-1']}>
+                {item.title}
+              </h3>
+              <RichText content={item.body} class="text-note opacity-90" />
+              {item.href && (
+                /* Drawn, not typed: U+2192 is outside the Inter subset this
+                   site ships and would fall back to a system face. */
+                <svg
+                  aria-hidden="true"
+                  class="mt-auto pt-3 text-verdigris"
+                  width="22"
+                  height="10"
+                  viewBox="0 0 22 10"
+                  fill="none"
+                >
+                  <path
+                    d="M1 5h19M15 1l5 4-5 4"
+                    stroke="currentColor"
+                    stroke-width="1.6"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                </svg>
+              )}
+            </Card>
+          </li>
+        );
+      })
     }
   </ul>
 
