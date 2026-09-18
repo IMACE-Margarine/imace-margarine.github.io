@@ -30,7 +30,7 @@ const copyright = site.footer.copyright.replace('{year}', String(new Date().getF
     </div>
 
     <nav class="flex flex-col gap-3" aria-label={site.footer.pagesHeading}>
-      <h2 class="text-micro text-ecru/50 uppercase">{site.footer.pagesHeading}</h2>
+      <h2 class="text-micro text-ecru/60 uppercase">{site.footer.pagesHeading}</h2>
       <ul class="flex flex-col gap-2">
         {
           links.map((link) => (
@@ -45,7 +45,7 @@ const copyright = site.footer.copyright.replace('{year}', String(new Date().getF
     </nav>
 
     <nav class="flex flex-col gap-3" aria-label={site.footer.legalHeading}>
-      <h2 class="text-micro text-ecru/50 uppercase">{site.footer.legalHeading}</h2>
+      <h2 class="text-micro text-ecru/60 uppercase">{site.footer.legalHeading}</h2>
       <ul class="flex flex-col gap-2">
         {
           site.footer.legal.map((link) => (
@@ -60,5 +60,5 @@ const copyright = site.footer.copyright.replace('{year}', String(new Date().getF
     </nav>
   </div>
 
-  <p class="mx-auto mt-10 max-w-320 text-micro text-ecru/50">{copyright}</p>
+  <p class="mx-auto mt-10 max-w-320 text-micro text-ecru/60">{copyright}</p>
 </footer>

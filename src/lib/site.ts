@@ -43,6 +43,11 @@ const siteSchema = z.object({
   audienceChooser: z.object({
     question: z.string(),
   }),
+  quote: z.object({
+    /* Decorative, and locale-specific: German sets „ and French « . In here
+       rather than in the template so a second language is a content job. */
+    openingMark: z.string(),
+  }),
   a11y: z.object({
     skipToContent: z.string(),
   }),

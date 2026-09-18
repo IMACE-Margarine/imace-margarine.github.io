@@ -16,6 +16,9 @@
   "audienceChooser": {
     "question": "Are you…?"
   },
+  "quote": {
+    "openingMark": "“"
+  },
   "a11y": {
     "skipToContent": "Skip to content"
   },

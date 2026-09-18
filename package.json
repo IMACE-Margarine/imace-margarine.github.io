@@ -13,9 +13,10 @@
     "seed": "node scripts/seed-content.mjs",
     "verify:copy": "node scripts/verify-copy.mjs",
     "extract:wireframe": "node scripts/extract-wireframe.mjs",
-    "check": "pnpm build && pnpm verify:copy && pnpm verify:cms",
+    "check": "pnpm build && pnpm verify:copy && pnpm verify:cms && pnpm qa",
     "cms:config": "node scripts/cms-config.mjs",
-    "verify:cms": "node scripts/verify-cms.mjs"
+    "verify:cms": "node scripts/verify-cms.mjs",
+    "qa": "node scripts/qa.mjs"
   },
   "dependencies": {
     "@astrojs/markdown-remark": "^7.3.1",

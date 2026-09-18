@@ -37,6 +37,8 @@ depart from the design export, and who signed them off) and **open questions**
 | 27 | The photo placeholder's position class was written twice (`relative` and `absolute`), and Tailwind emits `.relative` last, so every full-bleed slot collapsed to zero height and the hero showed the page background instead of the export's green gradient. Fixed — not a design decision, a bug | n/a |
 | 28 | `Hero` takes a `level`. The wireframe asks for "Margarine in Professional Kitchens" to be treated "like the opening of the site but on the same page" (para 463), so it is a hero band mid-page with an h2 — a page has one h1, and it is already spent. The wordmark and scroll cue stay at the top of the page | Project owner, this build |
 | 29 | The Home page's quick-link cards are links to the pages they describe. The export renders them as plain cards, which leaves the page's own navigation inert | Project owner, this build |
+| 32 | The carousel arrows are `hidden` until the script removes the attribute. The track scroll-snaps natively, so without JavaScript the carousel still works — it has no arrows rather than two dead ones | Proposed by the build, flagged |
+| 31 | The pull quote's large decorative quotation mark moved from the template into `site.json`. It is `aria-hidden`, but quotation marks are locale-specific — German sets „ and French « — so it falls under the no-hardcoded-strings rule like any other string | Proposed by the build, flagged |
 | 30 | `/llms.txt` lists every glossary term with its own `/glossary#slug` link, rather than linking the glossary page once. The definitions are the part of this site most likely to be quoted, every term already has a stable anchor, and a definition is short enough to be its own note. `/llms-full.txt`, the optional companion carrying every page's complete text, is deliberately not generated: the requirements name `llms.txt`, and the full copy is already on seven crawlable pages | Project owner, this build |
 | 15 | The Glossary page has a Hero like every other page, but with no photograph — it was added after the design was handed over and has no photo direction, and inventing one would be putting words in the designer's mouth. A flat band, 52vh rather than 88vh, since there is no photograph to show | Project owner, this build |
 
@@ -163,7 +165,36 @@ Not changed, though they look like candidates: `2.6 % to 6.8 %` keeps its space
 before the percent sign, in the table and in the copy. It is consistent
 throughout the document and may well be deliberate.
 
-### 8. Glossary anchors are fixed from now on
+### 8. Three colour pairings fail WCAG AA — designer's call
+
+`pnpm qa` computes every pairing the site renders, opacity included. Three
+fail, and all three are palette decisions rather than implementation ones, so
+they are listed as known in `scripts/qa.mjs` and left alone — changing them
+would be redrawing the design rather than building it. Everything else passes.
+
+| Where | Pairing | Ratio | Needs |
+|---|---|---|---|
+| Every fourth box, site-wide | `ecru` on `shadow` | 2.98:1 | 4.5:1 |
+| `/planet` and `/benefits` tiles | `gold-deep` on `sage-tint` | 1.78:1 | 3:1 |
+| Home timeline years | `gold-deep` on `paper` | 2.01:1 | 3:1 |
+
+**`shadow` takes no accessible text at all.** Its best case is `paper` at
+3.73:1, still short of the 4.5:1 that 14.5px box copy needs; `verdigris-ink`
+reaches 3.47:1. Either `shadow` darkens, or it leaves the box cycle, or boxes
+using it carry no body copy.
+
+**`gold-deep` is a dark-ground colour.** It is 6.44:1 on `verdigris-ink` and
+1.70–2.01:1 on every light ground the site has. Both failures above are it
+being used as text on a pale band. The tile figure at 1.78:1 is the worst
+thing on the site for legibility — a 44px numeral that is the entire point of
+the tile. `verdigris` in its place reads 5.71:1 and stays coloured;
+`verdigris-ink` reads 11.46:1.
+
+**Recommendation:** swap the tile figure and the timeline year to `verdigris`,
+and either darken `shadow` or drop it from the box cycle. All three are one-line
+changes once the call is made.
+
+### 9. Glossary anchors are fixed from now on
 
 The ten `/glossary#<slug>` anchors were assigned once in
 `scripts/seed-content.mjs` and stored explicitly in each entry's frontmatter.

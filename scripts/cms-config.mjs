@@ -296,6 +296,9 @@ const SITE = {
           str('nextLabel', 'Next button label'),
         ]),
         object('audienceChooser', 'Audience chooser', [str('question', 'Question')]),
+        object('quote', 'Pull quote', [
+          str('openingMark', 'Opening mark', { hint: 'The large decorative quotation mark. Locale-specific — German sets „ and French «.' }),
+        ]),
         object('a11y', 'Accessibility', [str('skipToContent', 'Skip link')]),
         object('llms', '/llms.txt', [
           str('title', 'Title'),

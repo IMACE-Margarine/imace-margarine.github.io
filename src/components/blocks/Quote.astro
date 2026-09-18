@@ -4,6 +4,7 @@
    `pending` is a real editorial state, not decoration: it marks a testimonial
    that has not been approved for publication and renders it faded and italic so
    it cannot be mistaken for signed-off copy. Used once, on /benefits. */
+import { site } from '../../lib/site';
 import { BAND_X } from '../../lib/layout';
 
 interface Props {
@@ -17,7 +18,9 @@ const { quote, attribution, pending = false } = Astro.props;
 
 <section class:list={[BAND_X, 'flex w-full justify-center bg-verdigris-ink py-14 md:py-20']}>
   <figure class="flex max-w-205 flex-col items-start gap-5.5">
-    <span aria-hidden="true" class="font-serif text-[72px]/none font-black text-dandelion">&ldquo;</span>
+    <span aria-hidden="true" class="font-serif text-[72px]/none font-black text-dandelion">
+      {site.quote.openingMark}
+    </span>
 
     <blockquote
       class:list={[

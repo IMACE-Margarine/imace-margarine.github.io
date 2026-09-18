@@ -559,6 +559,14 @@ collections:
               - label: Question
                 name: question
                 widget: string
+          - label: Pull quote
+            name: quote
+            widget: object
+            fields:
+              - label: Opening mark
+                name: openingMark
+                widget: string
+                hint: 'The large decorative quotation mark. Locale-specific — German sets „ and French «.'
           - label: Accessibility
             name: a11y
             widget: object

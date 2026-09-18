@@ -652,6 +652,7 @@ const site = {
   hero: { wordmark: 'Margarine', scrollCue: 'Scroll', photoPrefix: 'Photo —' },
   carousel: { previousLabel: 'Previous', nextLabel: 'Next' },
   audienceChooser: { question: 'Are you…?' },
+  quote: { openingMark: '“' },
   a11y: { skipToContent: 'Skip to content' },
   llms: {
     title: 'Margarine — an IMACE site',
