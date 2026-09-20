@@ -1,0 +1,28 @@
+<!doctype html>
+<!--
+  The Decap CMS admin.
+
+  A plain file in public/ rather than an Astro page, deliberately: it is not
+  part of the site. It shares no layout, no fonts and no tokens with the seven
+  pages, it carries none of the site's copy, and it must not be swept up by the
+  content pipeline or the QA audit that walks the built pages.
+
+  decap-cms.js is copied out of node_modules by `pnpm cms:bundle` and is
+  gitignored; run that once if this page loads to a blank screen. Decap reads
+  ./config.yml on its own — that path is its default, so nothing here points at
+  it. Generate the config with `pnpm cms:config`.
+-->
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <!-- Nothing links here, but the route is served like any other and would
+         otherwise be crawlable. -->
+    <meta name="robots" content="noindex" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <title>Margarine — content</title>
+  </head>
+  <body>
+    <script defer src="/admin/decap-cms.js"></script>
+  </body>
+</html>
