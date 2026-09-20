@@ -87,7 +87,17 @@ collections:
                     name: photoLabel
                     widget: string
                     required: false
-                    hint: Describes the photograph this slot stands in for. Leave empty for a flat colour band.
+                    hint: 'Describes the photograph this slot stands in for, until there is one. Leave empty for a flat colour band.'
+                  - label: Photograph
+                    name: photoSrc
+                    widget: image
+                    required: false
+                    hint: Replaces the placeholder. Uploads are converted and resized on the way in.
+                  - label: Alt text
+                    name: photoAlt
+                    widget: string
+                    required: false
+                    hint: 'What the photograph shows, for someone who cannot see it. Required once a photograph is set: leaving it empty fails the build.'
           - label: Prose
             name: Prose
             widget: object
@@ -138,10 +148,11 @@ collections:
                       widget: string
                     required: false
                     hint: Printed small and muted under the block. One line per citation.
-          # Fill in exactly one of Photo direction or Timeline — the block is either
-          # text beside a photograph or text beside a timeline. Decap cannot hide one
-          # when the other is filled, so filling both, or neither, fails the build
-          # rather than showing an error here. See docs/open-questions.md.
+          # Fill in a photograph or a Timeline, never both — the block is either text
+          # beside a photograph or text beside a timeline. A photo direction counts as
+          # a photograph. Decap cannot hide one when the other is filled, so filling
+          # both, or neither, fails the build rather than showing an error here.
+          # See docs/open-questions.md.
           - label: MediaText
             name: MediaText
             widget: object
@@ -171,6 +182,17 @@ collections:
                     name: photoLabel
                     widget: string
                     required: false
+                    hint: 'Describes the photograph this slot stands in for, until there is one. Leave empty for a flat colour band.'
+                  - label: Photograph
+                    name: photoSrc
+                    widget: image
+                    required: false
+                    hint: Replaces the placeholder. Uploads are converted and resized on the way in.
+                  - label: Alt text
+                    name: photoAlt
+                    widget: string
+                    required: false
+                    hint: 'What the photograph shows, for someone who cannot see it. Required once a photograph is set: leaving it empty fails the build.'
                   - label: Timeline
                     name: timelineItems
                     widget: list

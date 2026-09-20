@@ -13,12 +13,15 @@ interface Props {
   heading: string;
   body: string;
   photoLabel?: string;
+  photoSrc?: string;
+  photoAlt?: string;
   timelineItems?: { year: string; text: string }[];
   reverse?: boolean;
   sources?: string[];
 }
 
-const { eyebrow, heading, body, photoLabel, timelineItems, reverse = false, sources } = Astro.props;
+const { eyebrow, heading, body, photoLabel, photoSrc, photoAlt, timelineItems, reverse = false, sources } =
+  Astro.props;
 ---
 
 <section class:list={[BAND_X, 'w-full bg-paper py-14 md:py-22']}>
@@ -57,7 +60,9 @@ const { eyebrow, heading, body, photoLabel, timelineItems, reverse = false, sour
             ))}
           </ol>
         ) : (
-          photoLabel && <PhotoSlot label={photoLabel} />
+          (photoLabel || photoSrc) && (
+            <PhotoSlot label={photoLabel} src={photoSrc} alt={photoAlt} />
+          )
         )
       }
     </div>

@@ -23,25 +23,32 @@ interface Props {
   headline: string;
   body: string;
   photoLabel?: string;
+  photoSrc?: string;
+  photoAlt?: string;
 }
 
-const { level = 1, eyebrow, headline, body, photoLabel } = Astro.props;
+const { level = 1, eyebrow, headline, body, photoLabel, photoSrc, photoAlt } = Astro.props;
 const Heading = level === 1 ? 'h1' : 'h2';
 const opening = level === 1;
 
+/* A direction or a picture: either makes this a photographic band. Keyed off
+   both, so a hero that gains a photograph without keeping its direction does
+   not collapse to the flat-colour case meant for the Glossary. */
+const hasPhoto = Boolean(photoLabel || photoSrc);
+
 /* A photograph wants the screen; a flat colour does not — 88vh of plain
    verdigris above a glossary is a lot of nothing to scroll past. */
-const height = !photoLabel ? 'min-h-[52vh]' : opening ? 'min-h-[88vh]' : 'min-h-[62vh]';
+const height = !hasPhoto ? 'min-h-[52vh]' : opening ? 'min-h-[88vh]' : 'min-h-[62vh]';
 ---
 
 <header
   class:list={[
     'relative flex w-full flex-col justify-end overflow-hidden',
     height,
-    !photoLabel && 'bg-verdigris-ink',
+    !hasPhoto && 'bg-verdigris-ink',
   ]}
 >
-  {photoLabel && <PhotoSlot variant="bleed" label={photoLabel} />}
+  {hasPhoto && <PhotoSlot variant="bleed" label={photoLabel} src={photoSrc} alt={photoAlt} />}
 
   {/* The wordmark, standing in for a logo until one exists. */}
   {

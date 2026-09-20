@@ -38,18 +38,43 @@ const boxItem = titleBody.extend({
   items: z.array(titleBody).min(1).optional(),
 });
 
+/* A photograph, in the three parts the CMS writes. `photoLabel` is the shot
+   the placeholder stands in for and `photoSrc` the picture once one exists —
+   PhotoSlot swaps one for the other. Both are optional: a block can have a
+   direction and no photograph yet, a photograph and no direction, or neither.
+
+   `photoAlt` is optional here and required by `altRequired` below, because
+   what it depends on is another field's value. */
+const photo = {
+  photoLabel: z.string().optional(),
+  photoSrc: z.string().optional(),
+  photoAlt: z.string().optional(),
+};
+
+/* qa.mjs fails any <img> that has no alt, so a photograph set without alt text
+   would break the build at the QA gate with a message about markup. Catching
+   it here instead names the field the editor left empty.
+
+   It cannot be caught in Decap: a field's requiredness cannot depend on another
+   field's value there — the same limitation that shaped MediaText below. */
+const altRequired = (v: { photoSrc?: string; photoAlt?: string }) =>
+  !v.photoSrc || Boolean(v.photoAlt);
+const ALT_REQUIRED = { message: 'A photograph needs alt text: set photoAlt' };
+
 /* 2. Hero — full-bleed page header, at the top of every page and once
    mid-page. `level` is the heading it renders: a page has one h1, so the
    Professional Kitchens band the wireframe asks for (para 463) takes an h2.
    `photoLabel` is optional — without one the band is a flat colour, which is
    what the Glossary uses. */
-const hero = z.object({
-  level: z.union([z.literal(1), z.literal(2)]).default(1),
-  eyebrow: z.string().optional(),
-  headline: z.string(),
-  body: z.string(), // markdown
-  photoLabel: z.string().optional(),
-});
+const hero = z
+  .object({
+    level: z.union([z.literal(1), z.literal(2)]).default(1),
+    eyebrow: z.string().optional(),
+    headline: z.string(),
+    body: z.string(), // markdown
+    ...photo,
+  })
+  .refine(altRequired, ALT_REQUIRED);
 
 /* 3. Prose — long-form reading block.
    `dark` is part of the tone scale in components.md but unused in the export. */
@@ -72,14 +97,17 @@ const mediaText = z
     eyebrow: z.string().optional(),
     heading: z.string(),
     body: z.string(), // markdown
-    photoLabel: z.string().optional(),
+    ...photo,
     timelineItems: z.array(timelineItem).min(1).optional(),
     reverse: z.boolean().default(false),
     sources,
   })
-  .refine((v) => Boolean(v.photoLabel) !== Boolean(v.timelineItems), {
-    message: 'MediaText needs exactly one of photoLabel or timelineItems',
-  });
+  /* Either column, never both. A photograph counts whether it is still a
+     direction or already a picture. */
+  .refine((v) => Boolean(v.photoLabel || v.photoSrc) !== Boolean(v.timelineItems), {
+    message: 'MediaText needs exactly one of a photograph or timelineItems',
+  })
+  .refine(altRequired, ALT_REQUIRED);
 
 /* 5. BoxGrid — colour-blocked grid; a box spans wide when its body is long.
 

@@ -13,18 +13,48 @@ import { site } from '../../lib/site';
 
 interface Props {
   /** Describes the photograph this placeholder stands in for. */
-  label: string;
+  label?: string;
   /** `framed` is the rounded 4:3 block; `bleed` is a full-bleed background. */
   variant?: 'framed' | 'bleed';
   /** When set, a real image replaces the placeholder entirely. */
   src?: string;
-  /** Required alongside `src`. Falls back to the placeholder label. */
+  /** Required alongside `src`; the content schema enforces it. */
   alt?: string;
   class?: string;
 }
 
 const { label, variant = 'framed', src, alt, class: className } = Astro.props;
 const framed = variant === 'framed';
+
+/* Responsive variants, through the Netlify Image CDN.
+
+   Decap commits one file per photograph, so the alternative was shipping a
+   single 2400px image to a 375px phone. `/.netlify/images` resizes and
+   re-encodes on request — it negotiates AVIF or WebP from the browser's Accept
+   header on its own, which is why no format parameter appears below — and
+   caches the result at the edge. Relative source paths need no configuration.
+
+   No `fit`: with only a width, the default keeps the aspect ratio and scales,
+   which is what a srcset wants. The cropping is the `object-cover` below.
+
+   NETLIFY is set during a Netlify build and nowhere else, so `astro dev`,
+   `astro preview` and any other host fall through to the plain `src` — the
+   picture is unoptimised there, not missing. This is the one place the site
+   knows where it is hosted; see docs/open-questions.md.
+
+   astro:assets was the other way to do this and is written up in the same
+   place: it would have meant rebuilding the block schemas around the `image()`
+   helper, for nine photographs. */
+const WIDTHS = framed ? [420, 640, 840, 1280] : [640, 960, 1280, 1920, 2560];
+const SIZES = framed ? '(min-width: 768px) 50vw, 100vw' : '100vw';
+
+const transform = (width: number) =>
+  `/.netlify/images?url=${encodeURIComponent(src ?? '')}&w=${width}`;
+
+/* process.env, not import.meta.env: Astro only exposes PUBLIC_-prefixed
+   variables through the latter, and this one is read at build time in Node. */
+const srcset =
+  src && process.env.NETLIFY ? WIDTHS.map((w) => `${transform(w)} ${w}w`).join(', ') : undefined;
 ---
 
 <div
@@ -40,7 +70,14 @@ const framed = variant === 'framed';
 >
   {
     src ? (
-      <img src={src} alt={alt ?? label} class="h-full w-full object-cover" />
+      <img
+        src={src}
+        srcset={srcset}
+        sizes={srcset ? SIZES : undefined}
+        alt={alt ?? label ?? ''}
+        loading={framed ? 'lazy' : undefined}
+        class="h-full w-full object-cover"
+      />
     ) : (
       <>
         {/* Placeholder ground. */}
@@ -62,14 +99,18 @@ const framed = variant === 'framed';
               : 'bg-[repeating-linear-gradient(115deg,rgba(255,255,255,.05)_0_2px,transparent_2px_26px)] opacity-50',
           ]}
         />
-        <span
-          class:list={[
-            'absolute z-3 rounded-full border border-paper/25 bg-[rgba(20,24,12,.35)] px-[11px] py-[7px] text-micro text-paper/85 uppercase',
-            framed ? 'bottom-4 left-4' : 'bottom-[26px] left-8',
-          ]}
-        >
-          {site.hero.photoPrefix} {label}
-        </span>
+        {/* Only when a direction was written — a slot can be a plain
+            placeholder with nothing to say about it. */}
+        {label && (
+          <span
+            class:list={[
+              'absolute z-3 rounded-full border border-paper/25 bg-[rgba(20,24,12,.35)] px-[11px] py-[7px] text-micro text-paper/85 uppercase',
+              framed ? 'bottom-4 left-4' : 'bottom-[26px] left-8',
+            ]}
+          >
+            {site.hero.photoPrefix} {label}
+          </span>
+        )}
       </>
     )
   }

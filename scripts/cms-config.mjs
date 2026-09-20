@@ -35,6 +35,7 @@ const str = (name, label, extra = {}) => ({ label, name, widget: 'string', ...ex
 const text = (name, label, extra = {}) => ({ label, name, widget: 'text', ...extra });
 const md = (name, label, extra = {}) => ({ label, name, widget: 'markdown', ...extra });
 const bool = (name, label, extra = {}) => ({ label, name, widget: 'boolean', ...extra });
+const image = (name, label, extra = {}) => ({ label, name, widget: 'image', ...extra });
 const select = (name, label, options, extra = {}) => ({
   label, name, widget: 'select', options, ...extra,
 });
@@ -67,6 +68,28 @@ const TONE = select('tone', 'Background', ['cream', 'sage', 'paper', 'dark']);
 
 const TITLE_BODY = [str('title', 'Title'), md('body', 'Body')];
 
+/* A photograph. Both blocks that take one take all three fields, so the widget
+   choices are made once.
+
+   Alt text is `required: false` here and required by the content schema the
+   moment a photograph is set — Decap cannot make one field's requiredness
+   depend on another's value, the same limitation noted on MediaText below. The
+   hint is what an editor sees instead of an inline error. */
+const PHOTO = [
+  str('photoLabel', 'Photo direction', {
+    ...optional,
+    hint: 'Describes the photograph this slot stands in for, until there is one. Leave empty for a flat colour band.',
+  }),
+  image('photoSrc', 'Photograph', {
+    ...optional,
+    hint: 'Replaces the placeholder. Uploads are converted and resized on the way in.',
+  }),
+  str('photoAlt', 'Alt text', {
+    ...optional,
+    hint: 'What the photograph shows, for someone who cannot see it. Required once a photograph is set: leaving it empty fails the build.',
+  }),
+];
+
 /* ------------------------------------------------------------- block types */
 
 /* Each entry becomes one option in the "add block" menu. `name` is written to
@@ -95,10 +118,7 @@ const BLOCK_TYPES = [
     EYEBROW,
     str('headline', 'Headline'),
     md('body', 'Body'),
-    str('photoLabel', 'Photo direction', {
-      ...optional,
-      hint: 'Describes the photograph this slot stands in for. Leave empty for a flat colour band.',
-    }),
+    ...PHOTO,
   ]),
 
   blockType('Prose', '{{fields.props.heading}}', [
@@ -117,16 +137,17 @@ const BLOCK_TYPES = [
       EYEBROW,
       str('heading', 'Heading'),
       md('body', 'Body'),
-      str('photoLabel', 'Photo direction', optional),
+      ...PHOTO,
       list('timelineItems', 'Timeline', [str('year', 'Year'), text('text', 'Text')], optional),
       bool('reverse', 'Photo on the left', optional),
       SOURCES,
     ],
     [
-      'Fill in exactly one of Photo direction or Timeline — the block is either',
-      'text beside a photograph or text beside a timeline. Decap cannot hide one',
-      'when the other is filled, so filling both, or neither, fails the build',
-      'rather than showing an error here. See docs/open-questions.md.',
+      'Fill in a photograph or a Timeline, never both — the block is either text',
+      'beside a photograph or text beside a timeline. A photo direction counts as',
+      'a photograph. Decap cannot hide one when the other is filled, so filling',
+      'both, or neither, fails the build rather than showing an error here.',
+      'See docs/open-questions.md.',
     ]
   ),
 
