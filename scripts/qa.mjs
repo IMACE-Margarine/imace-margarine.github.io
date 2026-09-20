@@ -151,9 +151,13 @@ if (!existsSync(dist)) {
   process.exit(1);
 }
 
+/* /admin is Decap's page, not one of ours. It has no h1, none of the site's
+   copy and none of its tokens, and every check below would report on markup
+   we do not write and cannot change. Excluded once here rather than exempted
+   check by check — the same treatment /specimen gets further down. */
 const pages = readdirSync(dist, { recursive: true })
   .map(String)
-  .filter((f) => f.endsWith('.html'));
+  .filter((f) => f.endsWith('.html') && !f.startsWith('admin/'));
 
 const strip = (html) => html.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
 const attr = (tag, name) => tag.match(new RegExp(`${name}="([^"]*)"`))?.[1];
