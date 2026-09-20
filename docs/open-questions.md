@@ -42,6 +42,8 @@ depart from the design export, and who signed them off) and **open questions**
 | 31 | The pull quote's large decorative quotation mark moved from the template into `site.json`. It is `aria-hidden`, but quotation marks are locale-specific — German sets „ and French « — so it falls under the no-hardcoded-strings rule like any other string | Proposed by the build, flagged |
 | 30 | `/llms.txt` lists every glossary term with its own `/glossary#slug` link, rather than linking the glossary page once. The definitions are the part of this site most likely to be quoted, every term already has a stable anchor, and a definition is short enough to be its own note. `/llms-full.txt`, the optional companion carrying every page's complete text, is deliberately not generated: the requirements name `llms.txt`, and the full copy is already on seven crawlable pages | Project owner, this build |
 | 15 | The Glossary page has a Hero like every other page, but with no photograph — it was added after the design was handed over and has no photo direction, and inventing one would be putting words in the designer's mouth. A flat band, 52vh rather than 88vh, since there is no photograph to show | Project owner, this build |
+| 34 | **The CMS backend is `github`, not `git-gateway`.** The requirements chose Netlify specifically for Git Gateway, which would have let editors sign in with an email address and never touch GitHub. Netlify has since deprecated it — "new Git Gateway configurations are not recommended… we will no longer fix bugs" — and this site would have been a new one. Decap's `github` backend, authenticated through Netlify's OAuth provider service, is supported. **The client has to agree to the consequence: an editor now needs a GitHub account with push access to the repository.** | Project owner, this build — **client sign-off outstanding** |
+| 35 | Photographs are served through the Netlify Image CDN rather than `astro:assets`, which couples `PhotoSlot` to the host in exchange for not rebuilding the eleven block schemas around the `image()` helper. Off Netlify the photograph is unoptimised, not missing. See open question 2 | Project owner, this build |
 
 ---
 
@@ -74,13 +76,44 @@ and loaded **400/700/900**. Flagging because it contradicts the stated spec.
 'https://margarine.imace.org'`. It feeds canonical URLs and the absolute links
 in `/llms.txt`, so it needs confirming before launch.
 
-### 2. Image/media handling
+### 2. Image/media handling — settled
 
-Flagged in the requirements as needing confirmation before the photo-slot
-component shape is finalised. `PhotoSlot` will take `{ label, src?, alt? }` —
-placeholder while `src` is absent, `<img>` as soon as it isn't. Whether `src`
-resolves as a local asset through `astro:assets` (recommended — gives
-responsive/AVIF for free) or as a remote URL changes only that component.
+`PhotoSlot` takes `{ label?, src?, alt? }`: the placeholder while `src` is
+absent, an `<img>` as soon as it isn't. Blocks carry `photoLabel`, `photoSrc`
+and `photoAlt`, and a band counts as photographic if it has either a direction
+or a picture.
+
+**Photographs go in `public/images/` and are served through the Netlify Image
+CDN.** Decap commits one file per photograph, so without this a 2400px image
+would be sent to a 375px phone. `PhotoSlot` emits a `srcset` of
+`/.netlify/images?url=…&w=…` URLs; Netlify picks AVIF or WebP from the
+browser's `Accept` header and caches the result at the edge. Relative source
+paths need no configuration. Decap's own `media_processing` converts and caps
+each upload in the browser first, so a camera original never enters git.
+
+**The cost is that optimisation is host-coupled.** `PhotoSlot` reads
+`process.env.NETLIFY` and emits the plain `src` everywhere else — in `astro
+dev`, in `astro preview`, and on any other host the photograph is unoptimised
+rather than missing. It is the only place in the site that knows where it is
+hosted. Transformations are metered on Netlify plans; nine photographs will not
+approach a quota, but a photo-heavy redesign should check.
+
+**`astro:assets` was the alternative and was not taken.** It gives the same
+formats at build time, hermetically and without the host coupling — the honest
+advantage. But `image()` is only available inside `schema: ({ image }) => …`,
+so the eleven block schemas in `src/content.config.ts`, which are module-level
+consts composed into a discriminated union, would all have had to become
+functions taking `image`; and Decap would have had to be configured to write
+content-relative media paths, the least well-trodden corner of its config.
+That is a structural change to the project's most load-bearing file to serve
+nine photographs. If the site ever leaves Netlify, this is the thing to build.
+
+**Alt text is enforced in the Zod schema, not in Decap.** `pnpm qa` fails any
+`<img>` without an `alt`, so a photograph saved without alt text has to be
+caught somewhere that can name the field. Decap cannot make one field's
+requiredness depend on another's value — the same limitation as `MediaText`
+below — so the refinement lives in `src/content.config.ts` and the CMS carries
+a hint instead.
 
 ### 3. Footer legal links
 
@@ -311,7 +344,8 @@ generator plus half a table is harder to follow than one table.
 ### Open: a block type with no fields
 
 `GlossaryList` takes no settings, so its Decap type has an empty `fields` list.
-Whether Decap renders that cleanly is unverified — the admin UI is a later
-phase and cannot be exercised yet. If it objects, give the block a real
-optional field rather than a hidden one, which would write a key the schema
-then strips.
+Whether Decap renders that cleanly is still unverified, but it is now testable:
+`local_backend: true` is set, so `npx decap-server` alongside `astro dev` opens
+the real admin against the working copy, with no GitHub account and no deploy.
+If Decap objects, give the block a real optional field rather than a hidden
+one, which would write a key the schema then strips.

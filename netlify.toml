@@ -12,5 +12,10 @@
   NODE_VERSION = "24"
 
 # Static site: every route is prerendered, so no adapter or redirect rules are
-# needed yet. Decap's admin route and Identity/git-gateway wiring are a later
-# phase and deliberately absent.
+# needed. /admin is a plain file in public/, and the Decap bundle beside it is
+# copied out of node_modules by the build.
+#
+# Authentication is configured off the repo: a GitHub OAuth app, with its
+# credentials installed under Project configuration > Security > OAuth. The
+# photographs are served through the Netlify Image CDN, which needs no config
+# here because their source paths are relative.
