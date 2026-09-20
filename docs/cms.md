@@ -28,9 +28,15 @@ pnpm cms:bundle && astro dev --background   # once; see CLAUDE.md
 npx decap-server
 ```
 
-Then open `http://localhost:4321/admin/`. Changes land in `src/content/` as
-ordinary file edits — inspect them with `git diff`, and run `pnpm check`
-against them before trusting the model.
+Then open **`http://localhost:4321/admin/index.html`** — note the filename.
+`astro dev` does not resolve a directory to its `index.html` for files in
+`public/`, so `/admin/` alone gives a 404 there. Nothing else does this:
+`astro preview` and Netlify both serve `/admin/` correctly, which is the URL
+the client will use. A reload part-way through a Decap session can 404 for the
+same reason; load the page again from the path above.
+
+Changes land in `src/content/` as ordinary file edits — inspect them with
+`git diff`, and run `pnpm check` against them before trusting the model.
 
 This is the only way to exercise the admin without touching the live site, and
 it is how any change to `scripts/cms-config.mjs` should be checked.

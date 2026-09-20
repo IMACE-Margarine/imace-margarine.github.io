@@ -11,6 +11,10 @@
   gitignored; run that once if this page loads to a blank screen. Decap reads
   ./config.yml on its own — that path is its default, so nothing here points at
   it. Generate the config with `pnpm cms:config`.
+
+  Under `astro dev` this file is only reachable as /admin/index.html: the dev
+  server does not resolve a directory to its index for public/ files. Netlify
+  and `astro preview` both serve /admin/ as expected.
 -->
 <html lang="en">
   <head>
