@@ -1,5 +1,7 @@
 # build output
 dist/
+# the Decap bundle, copied out of node_modules by `pnpm cms:bundle`
+public/admin/decap-cms.js
 # generated types
 .astro/
 

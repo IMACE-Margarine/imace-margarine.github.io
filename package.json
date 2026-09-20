@@ -8,13 +8,14 @@
   },
   "scripts": {
     "dev": "astro dev",
-    "build": "astro build",
+    "build": "pnpm cms:bundle && astro build",
     "preview": "astro preview",
     "astro": "astro",
     "seed": "node scripts/seed-content.mjs",
     "verify:copy": "node scripts/verify-copy.mjs",
     "extract:wireframe": "node scripts/extract-wireframe.mjs",
     "check": "pnpm build && pnpm verify:copy && pnpm verify:cms && pnpm qa",
+    "cms:bundle": "node scripts/cms-bundle.mjs",
     "cms:config": "node scripts/cms-config.mjs",
     "verify:cms": "node scripts/verify-cms.mjs",
     "qa": "node scripts/qa.mjs"
@@ -30,6 +31,7 @@
   },
   "devDependencies": {
     "@tailwindcss/vite": "^4.3.3",
+    "decap-cms": "3.16.2",
     "tailwindcss": "^4.3.3"
   }
 }
