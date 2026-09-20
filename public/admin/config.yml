@@ -14,7 +14,6 @@ media_processing:
     default: webp
   quality: 80
   strip_metadata: true
-  width: 2400
 collections:
   # The seven pages are fixed: the nav, the meta description and the
   # "next page" chain are all derived from this collection, so adding or

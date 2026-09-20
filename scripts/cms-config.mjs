@@ -380,15 +380,17 @@ export const config = {
      the first thing an editor does is put a 6 MB camera original in git, where
      it stays for good.
 
-     The width cap is deliberately generous: PhotoSlot serves these through the
-     Netlify Image CDN, which resizes per viewport at request time, so the
-     committed file wants to stay big enough to cut the widest variant from. */
+     No `width`. It reads as a cap but is not one: Decap's getTargetDimensions
+     applies it unconditionally, so a 900px photograph would be drawn onto a
+     2400px canvas — larger in git and blurrier on the page than the original.
+     Format and quality do the useful work, and PhotoSlot serves whatever is
+     committed through the Netlify Image CDN, which resizes per viewport at
+     request time. */
   media_processing: {
     enabled: true,
     format: { enabled: true, default: 'webp' },
     quality: 80,
     strip_metadata: true,
-    width: 2400,
   },
 
   collections: [PAGES, GLOSSARY, SITE],

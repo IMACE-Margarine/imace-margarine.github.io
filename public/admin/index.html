@@ -7,8 +7,10 @@
   pages, it carries none of the site's copy, and it must not be swept up by the
   content pipeline or the QA audit that walks the built pages.
 
-  decap-cms.js is copied out of node_modules by `pnpm cms:bundle` and is
-  gitignored; run that once if this page loads to a blank screen. Decap reads
+  The decap/ folder beside this file is copied out of node_modules by
+  `pnpm cms:bundle` and is gitignored; run that once if this page loads to a
+  blank screen. It is a whole directory because the bundle is code-split —
+  see scripts/cms-bundle.mjs. Decap reads
   ./config.yml on its own — that path is its default, so nothing here points at
   it. Generate the config with `pnpm cms:config`.
 
@@ -27,6 +29,6 @@
     <title>Margarine — content</title>
   </head>
   <body>
-    <script defer src="/admin/decap-cms.js"></script>
+    <script defer src="/admin/decap/decap-cms.js"></script>
   </body>
 </html>
