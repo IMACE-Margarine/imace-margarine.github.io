@@ -38,8 +38,9 @@ const fieldNames = (fields) => new Set((fields ?? []).map((f) => f.name));
 const blocks = collection('pages').fields.find((f) => f.name === 'blocks');
 const declared = new Map(
   blocks.types.map((type) => {
+    /* A block type with no settings has no props object — see cms-config.mjs. */
     const props = type.fields.find((f) => f.name === 'props');
-    return [type.name, { block: fieldNames(type.fields), props: fieldNames(props.fields) }];
+    return [type.name, { block: fieldNames(type.fields), props: fieldNames(props?.fields) }];
   })
 );
 
@@ -81,7 +82,13 @@ for (const file of readdirSync(join(root, 'src/content/pages'))) {
     const props = blocks.types
       .find((t) => t.name === block.component)
       .fields.find((f) => f.name === 'props');
-    checkValue(`${where} props`, block.props, props.fields);
+    if (props) {
+      checkValue(`${where} props`, block.props, props.fields);
+    } else if (block.props && Object.keys(block.props).length) {
+      /* The type declares no settings, so anything stored under props is
+         invisible to the editor and dropped on the next save. */
+      problems.push(`${where}: has props, but the CMS block type declares none`);
+    }
   }
 }
 
@@ -99,7 +106,33 @@ for (const file of readdirSync(join(root, 'src/content/glossary'))) {
   if (!names.has('body')) problems.push('glossary: no CMS field for the definition body');
 }
 
-/* ------------------------------------------------- 2. the generated file */
+/* --------------------------------------- 2. what Decap will refuse to load */
+
+/* Decap validates config.yml against a JSON schema in the browser and refuses
+   to start if it fails — the editor gets "Error loading the CMS configuration"
+   and nothing else. Every `fields` and `types` array in that schema carries
+   `minItems: 1`, so one empty list anywhere takes the whole admin down.
+
+   That is exactly the kind of failure this file exists to catch before a
+   deploy: it cannot be seen from the generated YAML by reading it, and nothing
+   else in the build looks at the config's shape. Checked here rather than
+   guessed at — the constraint is in decap-cms-core's constants/configSchema.js. */
+const emptyLists = (node, path = 'config') => {
+  if (Array.isArray(node)) {
+    return node.flatMap((child, i) => emptyLists(child, `${path}[${i}]`));
+  }
+  if (node === null || typeof node !== 'object') return [];
+  return Object.entries(node).flatMap(([key, child]) => {
+    const where = `${path}.${key}`;
+    if ((key === 'fields' || key === 'types') && Array.isArray(child) && child.length === 0) {
+      return [`${where} is empty — Decap refuses to load a config with an empty field list`];
+    }
+    return emptyLists(child, where);
+  });
+};
+problems.push(...emptyLists(config));
+
+/* ------------------------------------------------- 3. the generated file */
 
 if (!existsSync(OUT)) {
   problems.push('public/admin/config.yml is missing — run `pnpm cms:config`');

@@ -12,7 +12,7 @@ media_processing:
   format:
     enabled: true
     default: webp
-    quality: 80
+  quality: 80
   strip_metadata: true
   width: 2400
 collections:
@@ -500,9 +500,10 @@ collections:
                     name: href
                     widget: string
           # Takes no settings: the entries come from the Glossary collection, and
-          # the page heading belongs to the Hero above it. Check this renders when
-          # the admin UI is wired up — if Decap objects to a type with no fields,
-          # give it a real optional field rather than a hidden one.
+          # the page heading belongs to the Hero above it. It therefore has no props
+          # object — Decap refuses to load a config with an empty object widget, and
+          # inventing a field to satisfy it would put a setting on a block that has
+          # none. See docs/open-questions.md.
           - label: GlossaryList
             name: GlossaryList
             widget: object
@@ -513,10 +514,6 @@ collections:
                 widget: string
                 required: false
                 hint: 'Makes this block the target of an in-page link, as /page#anchor. Set once — changing it breaks any link already pointing at it.'
-              - label: GlossaryList
-                name: props
-                widget: object
-                fields: []
   - name: glossary
     label: Glossary
     folder: src/content/glossary

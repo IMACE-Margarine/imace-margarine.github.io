@@ -207,8 +207,9 @@ const ctaNext = z.object({
    composes a Hero and a CTANext from data.
 
    It has no props at all: the entries come from the `glossary` collection
-   below, and the page's heading and intro belong to its Hero. */
-const glossaryList = z.object({});
+   below, and the page's heading and intro belong to its Hero. The CMS declares
+   no props object for it either, so one may be absent from the file. */
+const glossaryList = z.object({}).default({});
 
 /* Nav is deliberately absent. In the export it is blocks[0] on every page with
    identical props; here it is site chrome, driven by src/content/site.json.

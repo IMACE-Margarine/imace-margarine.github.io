@@ -106,7 +106,9 @@ const blockType = (name, summary, fields, note) => ({
   name,
   widget: 'object',
   summary,
-  fields: [ANCHOR, object('props', name, fields)],
+  /* A block with no settings declares no props object at all. Decap rejects an
+     object widget whose field list is empty, so there is nothing to wrap. */
+  fields: fields.length ? [ANCHOR, object('props', name, fields)] : [ANCHOR],
 });
 
 const BLOCK_TYPES = [
@@ -229,9 +231,10 @@ const BLOCK_TYPES = [
     [],
     [
       'Takes no settings: the entries come from the Glossary collection, and',
-      'the page heading belongs to the Hero above it. Check this renders when',
-      'the admin UI is wired up — if Decap objects to a type with no fields,',
-      'give it a real optional field rather than a hidden one.',
+      'the page heading belongs to the Hero above it. It therefore has no props',
+      'object — Decap refuses to load a config with an empty object widget, and',
+      'inventing a field to satisfy it would put a setting on a block that has',
+      'none. See docs/open-questions.md.',
     ]
   ),
 ];
@@ -382,7 +385,8 @@ export const config = {
      committed file wants to stay big enough to cut the widest variant from. */
   media_processing: {
     enabled: true,
-    format: { enabled: true, default: 'webp', quality: 80 },
+    format: { enabled: true, default: 'webp' },
+    quality: 80,
     strip_metadata: true,
     width: 2400,
   },

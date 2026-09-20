@@ -343,9 +343,21 @@ generator plus half a table is harder to follow than one table.
 
 ### Open: a block type with no fields
 
-`GlossaryList` takes no settings, so its Decap type has an empty `fields` list.
-Whether Decap renders that cleanly is still unverified, but it is now testable:
-`local_backend: true` is set, so `npx decap-server` alongside `astro dev` opens
-the real admin against the working copy, with no GitHub account and no deploy.
-If Decap objects, give the block a real optional field rather than a hidden
-one, which would write a key the schema then strips.
+**Answered, by the admin refusing to load.** Decap validates `config.yml`
+against a JSON schema in the browser, and every `fields` and `types` array in
+it carries `minItems: 1`. An object widget with no fields is not rendered
+badly — it takes the whole CMS down with "Error loading the CMS configuration".
+
+`GlossaryList` genuinely has no settings: the entries come from the glossary
+collection, the heading and intro belong to the Hero above it, and its band is
+fixed rather than tunable (`FIXED_BAND` in the seed; see deviation 23). So it
+declares **no `props` object at all** rather than an empty one — the block type
+carries only its `anchor`. Inventing a field to satisfy the validator would
+have put a setting on a block that has none.
+
+The page file therefore has no `props` key on that block, and the schema gives
+`glossaryList` a `.default({})` so a block saved by Decap without one still
+parses.
+
+`pnpm verify:cms` now fails on any empty `fields` or `types` list anywhere in
+the config, so this class of breakage cannot reach a deploy again.

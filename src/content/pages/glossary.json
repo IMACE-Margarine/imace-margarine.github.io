@@ -12,8 +12,7 @@
       }
     },
     {
-      "component": "GlossaryList",
-      "props": {}
+      "component": "GlossaryList"
     },
     {
       "component": "CTANext",

@@ -463,7 +463,7 @@ const bandOf = (b) =>
       ? b.props.tone
       : /* A photograph is its own kind of ground: it never seams against a flat
            band, however dark the scrim over it is. */
-        b.component === 'Hero' && b.props.photoLabel
+        b.component === 'Hero' && (b.props.photoLabel || b.props.photoSrc)
         ? 'photo'
         : FIXED_BAND[b.component];
 
@@ -639,7 +639,7 @@ pages.push({
       /* A title band, with no photograph: the Glossary was added after the
          design was handed over and has no photo direction of its own. */
       { component: 'Hero', props: { headline: glossarySection.heading, body: md(glossarySection.body) } },
-      { component: 'GlossaryList', props: {} },
+      { component: 'GlossaryList' },
       { component: 'CTANext', props: { sub: 'Stay in the loop', label: 'Visit IMACE.org', href: 'https://www.imace.org' } },
     ],
   },
