@@ -76,7 +76,7 @@ const hero = z
 /* 3. Prose — long-form reading block.
    `dark` is part of the tone scale in components.md but unused in the export. */
 const prose = z.object({
-  variant: z.enum(['section', 'card', 'callout']),
+  variant: z.enum(['section', 'callout']),
   tone,
   eyebrow: z.string().optional(),
   heading: z.string().optional(),

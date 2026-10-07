@@ -116,8 +116,8 @@ collections:
                     widget: select
                     options:
                       - section
-                      - card
                       - callout
+                    hint: 'Section is reading copy. Callout sets a fact apart from it ("Did you know?", a chef''s note): a strong background, larger type, a rule down the side.'
                   - label: Background
                     name: tone
                     widget: select

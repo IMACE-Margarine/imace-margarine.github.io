@@ -130,7 +130,9 @@ const BLOCK_TYPES = [
   ]),
 
   blockType('Prose', '{{fields.props.heading}}', [
-    select('variant', 'Variant', ['section', 'card', 'callout']),
+    select('variant', 'Variant', ['section', 'callout'], {
+      hint: 'Section is reading copy. Callout sets a fact apart from it ("Did you know?", a chef\'s note): a strong background, larger type, a rule down the side.',
+    }),
     TONE,
     EYEBROW,
     HEADING,

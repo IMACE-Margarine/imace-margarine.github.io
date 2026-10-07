@@ -93,7 +93,7 @@
     {
       "component": "Prose",
       "props": {
-        "variant": "card",
+        "variant": "section",
         "tone": "paper",
         "eyebrow": "How It's Made",
         "heading": "The technology behind the performance",
@@ -132,7 +132,7 @@
     {
       "component": "Prose",
       "props": {
-        "variant": "card",
+        "variant": "section",
         "tone": "sage",
         "eyebrow": "Want to Work With Us?",
         "body": "IMACE member companies include Europe's leading suppliers of industrial fats and margarines. Their technical and application teams work directly with food manufacturers on reformulation projects — from initial fat selection through to production trials and finished product optimisation. [Link to IMACE member companies via www.imace.org\n\nFor product-specific information, contact your supplier or visit the IMACE member company websites for detailed product specifications, technical data sheets and application guidance. [Link to IMACE member pages"
@@ -179,8 +179,9 @@
     {
       "component": "Prose",
       "props": {
-        "variant": "card",
+        "variant": "callout",
         "tone": "paper",
+        "eyebrow": "Chef’s note",
         "body": "The most important difference between butter and professional margarine in the kitchen is consistency. Butter varies — in fat content, in water content, in flavour — depending on source, season and handling. Professional margarine is engineered to be the same every time. In a high-volume kitchen, that reliability has real operational value."
       }
     },
