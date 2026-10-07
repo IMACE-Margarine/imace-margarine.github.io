@@ -9,7 +9,8 @@
  * verifier failing. Anything not listed below reaches the page verbatim.
  */
 
-/** Typing corrected on the client's behalf. Each one is a missing space. */
+/** Typing corrected on the client's behalf. Each one is a missing space, bar
+    the last, which is a designer's note left inside a button label. */
 export const CORRECTIONS = [
   {
     from: 'in:Saturated fatty acid',
@@ -29,6 +30,14 @@ export const CORRECTIONS = [
      feature, both tiles render as true fractions in Noto Serif. */
   { from: '⅓', to: '1/3', where: 'the carbon-footprint tile, /planet' },
   { from: '½', to: '1/2', where: 'the land-use tile, /planet' },
+  /* An instruction to the document's own reader, typed into the label of the
+     second audience button — "i will highlight it later on in this document".
+     It is not copy, and printed on a button it reads as a mistake. */
+  {
+    from: ' (section later in this page - i will highlight it later on in this document)',
+    to: '',
+    where: 'the second audience button, /professionals',
+  },
 ];
 
 /**
