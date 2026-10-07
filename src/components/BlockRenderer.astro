@@ -26,6 +26,7 @@ import StatsTiles from './blocks/StatsTiles.astro';
 import AudienceChooser from './blocks/AudienceChooser.astro';
 import CTANext from './blocks/CTANext.astro';
 import GlossaryList from './blocks/GlossaryList.astro';
+import Photo from './blocks/Photo.astro';
 
 interface Props {
   blocks: CollectionEntry<'pages'>['data']['blocks'];
@@ -59,6 +60,7 @@ const joined = (index: number) => {
       {block.component === 'AudienceChooser' && <AudienceChooser {...block.props} />}
       {block.component === 'CTANext' && <CTANext {...block.props} />}
       {block.component === 'GlossaryList' && <GlossaryList {...block.props} />}
+      {block.component === 'Photo' && <Photo {...block.props} />}
     </>
   ))
 }

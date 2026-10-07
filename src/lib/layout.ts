@@ -15,3 +15,8 @@ export const BAND_Y = 'py-14 md:py-22';
     one continuous ground, not as two sections that happen to match. */
 export const bandY = (joined = false) =>
   joined ? 'pt-0 pb-14 md:pb-22' : 'py-14 md:py-22';
+
+/** The shape of a full-bleed photo box. One ratio for every box on the site, so
+    a photograph can be dropped into any of them without re-cropping the page
+    around it; `object-cover` does the cropping. */
+export const PHOTO_BOX_RATIO = 'aspect-video';

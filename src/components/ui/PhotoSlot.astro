@@ -20,10 +20,29 @@ interface Props {
   src?: string;
   /** Required alongside `src`; the content schema enforces it. */
   alt?: string;
+  /** The legibility gradient under a hero's headline. Only a bleed hero wants
+      it; a photo box and a card image would be darkened for nothing. */
+  scrim?: boolean;
+  /** The "Photo — …" tag on a placeholder. Off where it would sit under text. */
+  caption?: boolean;
+  /** Overrides the `sizes` hint when the slot is not a half or full viewport. */
+  sizes?: string;
+  /** Defers loading. Anything below the fold; a hero is the page's LCP. */
+  lazy?: boolean;
   class?: string;
 }
 
-const { label, variant = 'framed', src, alt, class: className } = Astro.props;
+const {
+  label,
+  variant = 'framed',
+  src,
+  alt,
+  scrim = variant === 'bleed',
+  caption = true,
+  sizes,
+  lazy = variant === 'framed',
+  class: className,
+} = Astro.props;
 const framed = variant === 'framed';
 
 /* Responsive variants, through the Netlify Image CDN.
@@ -46,7 +65,7 @@ const framed = variant === 'framed';
    place: it would have meant rebuilding the block schemas around the `image()`
    helper, for nine photographs. */
 const WIDTHS = framed ? [420, 640, 840, 1280] : [640, 960, 1280, 1920, 2560];
-const SIZES = framed ? '(min-width: 768px) 50vw, 100vw' : '100vw';
+const SIZES = sizes ?? (framed ? '(min-width: 768px) 50vw, 100vw' : '100vw');
 
 const transform = (width: number) =>
   `/.netlify/images?url=${encodeURIComponent(src ?? '')}&w=${width}`;
@@ -75,7 +94,7 @@ const srcset =
         srcset={srcset}
         sizes={srcset ? SIZES : undefined}
         alt={alt ?? label ?? ''}
-        loading={framed ? 'lazy' : undefined}
+        loading={lazy ? 'lazy' : undefined}
         class="h-full w-full object-cover"
       />
     ) : (
@@ -101,7 +120,7 @@ const srcset =
         />
         {/* Only when a direction was written — a slot can be a plain
             placeholder with nothing to say about it. */}
-        {label && (
+        {label && caption && (
           <span
             class:list={[
               'absolute z-3 rounded-full border border-paper/25 bg-[rgba(20,24,12,.35)] px-[11px] py-[7px] text-micro text-paper/85 uppercase',
@@ -117,7 +136,7 @@ const srcset =
   {
     /* Legibility scrim under the hero's headline block. Stays when a real photo
        replaces the placeholder — the type needs it either way. */
-    !framed && (
+    scrim && (
       <div class="pointer-events-none absolute inset-x-0 bottom-0 h-[65%] bg-[linear-gradient(to_top,rgba(20,24,12,.82),rgba(20,24,12,0))]" />
     )
   }

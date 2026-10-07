@@ -518,6 +518,38 @@ collections:
                   - label: Second button jumps to
                     name: anchorB
                     widget: string
+          # A full-bleed photograph between sections: edge to edge, one fixed ratio,
+          # no caption. Whatever is uploaded is cropped to the ratio, so any photograph
+          # fits any box. Fill in a photo direction or a photograph.
+          - label: Photo
+            name: Photo
+            widget: object
+            summary: '{{fields.props.photoAlt}}{{fields.props.photoLabel}}'
+            fields:
+              - label: Anchor
+                name: anchor
+                widget: string
+                required: false
+                hint: 'Makes this block the target of an in-page link, as /page#anchor. Set once — changing it breaks any link already pointing at it.'
+              - label: Photo
+                name: props
+                widget: object
+                fields:
+                  - label: Photo direction
+                    name: photoLabel
+                    widget: string
+                    required: false
+                    hint: 'Describes the photograph this slot stands in for, until there is one. Leave empty for a flat colour band.'
+                  - label: Photograph
+                    name: photoSrc
+                    widget: image
+                    required: false
+                    hint: Replaces the placeholder. Uploads are converted and resized on the way in.
+                  - label: Alt text
+                    name: photoAlt
+                    widget: string
+                    required: false
+                    hint: 'What the photograph shows, for someone who cannot see it. Required once a photograph is set: leaving it empty fails the build.'
           - label: CTANext
             name: CTANext
             widget: object

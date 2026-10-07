@@ -228,6 +228,12 @@ const BLOCK_TYPES = [
     str('anchorB', 'Second button jumps to'),
   ]),
 
+  blockType('Photo', '{{fields.props.photoAlt}}{{fields.props.photoLabel}}', [...PHOTO], [
+    'A full-bleed photograph between sections: edge to edge, one fixed ratio,',
+    'no caption. Whatever is uploaded is cropped to the ratio, so any photograph',
+    'fits any box. Fill in a photo direction or a photograph.',
+  ]),
+
   blockType('CTANext', '{{fields.props.label}}', [
     str('sub', 'Small label above'),
     str('label', 'Link text'),

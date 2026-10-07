@@ -221,6 +221,16 @@ const ctaNext = z.object({
    no props object for it either, so one may be absent from the file. */
 const glossaryList = z.object({}).default({});
 
+/* 11. Photo — a full-bleed photograph between sections. It exists to be a
+   photograph, so a direction or a picture is required; alt text follows the
+   picture, as everywhere else. */
+const photoBox = z
+  .object({ ...photo })
+  .refine((v) => Boolean(v.photoLabel || v.photoSrc), {
+    message: 'A Photo block needs a photograph, or a photo direction to stand in for one',
+  })
+  .refine(altRequired, ALT_REQUIRED);
+
 /* Nav is deliberately absent. In the export it is blocks[0] on every page with
    identical props; here it is site chrome, driven by src/content/site.json.
    See deviation 7. */
@@ -242,6 +252,7 @@ const block = z.discriminatedUnion('component', [
   z.object({ anchor: z.string().optional(), component: z.literal('AudienceChooser'), props: audienceChooser }),
   z.object({ anchor: z.string().optional(), component: z.literal('CTANext'), props: ctaNext }),
   z.object({ anchor: z.string().optional(), component: z.literal('GlossaryList'), props: glossaryList }),
+  z.object({ anchor: z.string().optional(), component: z.literal('Photo'), props: photoBox }),
 ]);
 
 const pages = defineCollection({
