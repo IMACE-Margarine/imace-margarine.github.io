@@ -6,10 +6,18 @@
    card boundary, needs no knowledge of how many cards are visible, and cannot
    overshoot the last one.
 
+   A card may carry a photograph, in one of two ways chosen for the whole
+   carousel: `bottom` puts it at the foot of a light card, `background` makes it
+   the card's ground with the text over it. Both exist so the designer can see
+   them side by side and choose. Text over a photograph cannot be checked by
+   `pnpm qa`, so a background card carries a heavy scrim and wants an eye on
+   each real photograph.
+
    The CSS does the real work: scroll-snap already gives correct swipe and
    trackpad behaviour with no script at all. The arrows are an enhancement, and
    the track is focusable so it can be scrolled from the keyboard. */
 import Eyebrow from '../ui/Eyebrow.astro';
+import PhotoSlot from '../ui/PhotoSlot.astro';
 import RichText from '../ui/RichText.astro';
 import { site } from '../../lib/site';
 import { BAND_X, bandY } from '../../lib/layout';
@@ -21,10 +29,21 @@ interface Props {
   intro?: string;
   tone?: Tone;
   joined?: boolean;
-  items: { title: string; body: string; href?: string }[];
+  imageStyle?: 'bottom' | 'background';
+  items: {
+    title: string;
+    body: string;
+    href?: string;
+    photoLabel?: string;
+    photoSrc?: string;
+    photoAlt?: string;
+  }[];
 }
 
-const { eyebrow, heading, intro, tone = 'sage', joined = false, items } = Astro.props;
+const { eyebrow, heading, intro, tone = 'sage', joined = false, imageStyle = 'bottom', items } = Astro.props;
+
+/* How wide a card is at each breakpoint, mirroring the basis classes below. */
+const CARD_SIZES = '(min-width: 1440px) 25vw, (min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw';
 const hasHead = Boolean(eyebrow || heading || intro);
 ---
 
@@ -50,40 +69,77 @@ const hasHead = Boolean(eyebrow || heading || intro);
         /* A linked card is one link, not a heading link plus a body link: the
            whole card is the target, which is also the bigger tap area. */
         const Card = item.href ? 'a' : 'div';
+        const pictured = Boolean(item.photoSrc || item.photoLabel);
+        const onPhoto = pictured && imageStyle === 'background';
+        const atBottom = pictured && imageStyle === 'bottom';
         return (
           <li class="flex shrink-0 grow-0 basis-full snap-start sm:basis-[calc(50%-12px)] lg:basis-[calc(33.333%-16px)] wide:basis-[calc(25%-18px)]">
             <Card
               href={item.href}
               class:list={[
-                'flex w-full flex-col gap-2.5 rounded-2xl px-8.5 py-8 text-verdigris-ink shadow-[0_1px_0_rgba(44,51,29,.14)]',
-                CARD_SURFACE[tone],
+                'relative flex w-full flex-col overflow-hidden rounded-2xl shadow-[0_1px_0_rgba(44,51,29,.14)]',
+                onPhoto ? 'min-h-88 justify-end text-ecru' : ['text-verdigris-ink', CARD_SURFACE[tone]],
                 item.href &&
                   'transition-shadow hover:shadow-[0_2px_0_rgba(44,51,29,.28)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-verdigris motion-reduce:transition-none',
               ]}
             >
-              <h3 class:list={['font-serif text-card', item.href && 'underline underline-offset-3 decoration-1']}>
-                {item.title}
-              </h3>
-              <RichText content={item.body} class="text-note opacity-90" />
-              {item.href && (
-                /* Drawn, not typed: U+2192 is outside the Inter subset this
-                   site ships and would fall back to a system face. */
-                <svg
-                  aria-hidden="true"
-                  class="mt-auto pt-3 text-verdigris"
-                  width="22"
-                  height="10"
-                  viewBox="0 0 22 10"
-                  fill="none"
-                >
-                  <path
-                    d="M1 5h19M15 1l5 4-5 4"
-                    stroke="currentColor"
-                    stroke-width="1.6"
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
+              {onPhoto && (
+                <>
+                  <PhotoSlot
+                    variant="bleed"
+                    label={item.photoLabel}
+                    src={item.photoSrc}
+                    alt={item.photoAlt}
+                    scrim={false}
+                    caption={false}
+                    sizes={CARD_SIZES}
+                    lazy
                   />
-                </svg>
+                  <div
+                    aria-hidden="true"
+                    class="absolute inset-0 bg-linear-to-t from-verdigris-ink/92 via-verdigris-ink/60 to-verdigris-ink/15"
+                  />
+                </>
+              )}
+              <div class:list={['relative flex grow flex-col gap-2.5 px-8.5', onPhoto ? 'justify-end pt-32 pb-8' : 'py-8']}>
+                <h3 class:list={['font-serif text-card', item.href && 'underline underline-offset-3 decoration-1']}>
+                  {item.title}
+                </h3>
+                <RichText content={item.body} class:list={['text-note', onPhoto ? 'opacity-95' : 'opacity-90']} />
+                {item.href && (
+                  /* Drawn, not typed: U+2192 is outside the Inter subset this
+                     site ships and would fall back to a system face. */
+                  <svg
+                    aria-hidden="true"
+                    class:list={['mt-auto pt-3', onPhoto ? 'text-dandelion' : 'text-verdigris']}
+                    width="22"
+                    height="10"
+                    viewBox="0 0 22 10"
+                    fill="none"
+                  >
+                    <path
+                      d="M1 5h19M15 1l5 4-5 4"
+                      stroke="currentColor"
+                      stroke-width="1.6"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    />
+                  </svg>
+                )}
+              </div>
+              {atBottom && (
+                <div class="relative aspect-4/3 w-full">
+                  <PhotoSlot
+                    variant="bleed"
+                    label={item.photoLabel}
+                    src={item.photoSrc}
+                    alt={item.photoAlt}
+                    scrim={false}
+                    caption={false}
+                    sizes={CARD_SIZES}
+                    lazy
+                  />
+                </div>
               )}
             </Card>
           </li>

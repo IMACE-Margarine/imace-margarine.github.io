@@ -341,6 +341,17 @@ collections:
                     name: intro
                     widget: markdown
                     required: false
+                  - label: Card photographs
+                    name: imageStyle
+                    widget: select
+                    options:
+                      - label: At the bottom of the card
+                        value: bottom
+                      - label: As the card background
+                        value: background
+                    required: false
+                    default: bottom
+                    hint: 'Applies to every card in this carousel that has a photograph. Background cards put the text over the picture, so check each one is readable.'
                   - label: Cards
                     name: items
                     widget: list
@@ -355,6 +366,21 @@ collections:
                         name: href
                         widget: string
                         required: false
+                      - label: Photo direction
+                        name: photoLabel
+                        widget: string
+                        required: false
+                        hint: 'Describes the photograph this slot stands in for, until there is one. Leave empty for a flat colour band.'
+                      - label: Photograph
+                        name: photoSrc
+                        widget: image
+                        required: false
+                        hint: Replaces the placeholder. Uploads are converted and resized on the way in.
+                      - label: Alt text
+                        name: photoAlt
+                        widget: string
+                        required: false
+                        hint: 'What the photograph shows, for someone who cannot see it. Required once a photograph is set: leaving it empty fails the build.'
                     summary: '{{fields.title}}'
           - label: Quote
             name: Quote

@@ -141,7 +141,17 @@ const carousel = z.object({
   eyebrow: z.string().optional(),
   heading: z.string().optional(),
   intro: z.string().optional(), // markdown
-  items: z.array(titleBody.extend({ href: z.string().optional() })).min(1),
+  /* Where a card's photograph goes: at the foot of a light card, or as the
+     card's whole background with the text over it. Chosen per carousel, so the
+     designer can compare the two on the live site. */
+  imageStyle: z.enum(['bottom', 'background']).default('bottom'),
+  items: z
+    .array(
+      titleBody
+        .extend({ href: z.string().optional(), ...photo })
+        .refine(altRequired, ALT_REQUIRED)
+    )
+    .min(1),
 });
 
 /* 7. Quote — pull-quote band. `pending` is a real "not yet approved for

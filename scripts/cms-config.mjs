@@ -185,7 +185,20 @@ const BLOCK_TYPES = [
     EYEBROW,
     HEADING,
     md('intro', 'Intro', optional),
-    list('items', 'Cards', [...TITLE_BODY, str('href', 'Links to', optional)], {
+    select(
+      'imageStyle',
+      'Card photographs',
+      [
+        { label: 'At the bottom of the card', value: 'bottom' },
+        { label: 'As the card background', value: 'background' },
+      ],
+      {
+        ...optional,
+        default: 'bottom',
+        hint: 'Applies to every card in this carousel that has a photograph. Background cards put the text over the picture, so check each one is readable.',
+      }
+    ),
+    list('items', 'Cards', [...TITLE_BODY, str('href', 'Links to', optional), ...PHOTO], {
       summary: '{{fields.title}}',
     }),
   ]),
