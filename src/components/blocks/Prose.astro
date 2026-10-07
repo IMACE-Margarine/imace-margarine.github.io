@@ -1,6 +1,7 @@
 ---
 /* 3. Prose — the long-form reading block, and the most-used component on the
-   site (35 of 51 blocks). Two variants, each taking any tone. */
+   site. Two variants: `section` for reading copy, `callout` for a fact set
+   apart from it. Either takes any tone. */
 import Eyebrow from '../ui/Eyebrow.astro';
 import RichText from '../ui/RichText.astro';
 import Sources from '../ui/Sources.astro';
@@ -36,18 +37,18 @@ const toned = TONE[tone];
 
 {
   variant === 'callout' && (
-    <div class:list={[BAND_X, 'flex w-full justify-start bg-ecru py-10']}>
-      <div
-        class:list={[
-          'flex w-full max-w-140 flex-col gap-2 rounded-2xl border-l-6 border-l-dandelion px-7 py-6.5',
-          toned,
-        ]}
-      >
-        {eyebrow && <Eyebrow text={eyebrow} />}
+    <section class:list={[BAND_X, 'w-full', bandY(joined), toned]}>
+      {/* A set-apart fact — "Did you know?", a chef's note — so it is the one
+          prose block that is not reading copy: a strong ground, a rule down the
+          side, and type a step larger than the body around it. The title is
+          set as a serif label rather than an Eyebrow, because the eyebrow's
+          dandelion mark would vanish on a dandelion band. */}
+      <div class="flex max-w-190 flex-col gap-3.5 border-l-6 border-current pl-6 md:pl-8">
+        {eyebrow && <p class="font-serif text-[22px]/none font-black">{eyebrow}</p>}
         {heading && <h2 class="font-serif text-h2">{heading}</h2>}
-        <RichText content={body} class="text-body opacity-92" />
+        <RichText content={body} class="font-serif text-[20px]/[1.6] md:text-[22px]/[1.55]" />
         <Sources sources={sources} {tone} class="mt-2" />
       </div>
-    </div>
+    </section>
   )
 }
