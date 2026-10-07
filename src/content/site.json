@@ -14,7 +14,8 @@
     "nextLabel": "Next"
   },
   "audienceChooser": {
-    "question": "Are you…?"
+    "question": "Are you…?",
+    "closeLabel": "Close"
   },
   "quote": {
     "openingMark": "“"

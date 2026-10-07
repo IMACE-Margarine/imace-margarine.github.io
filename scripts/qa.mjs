@@ -97,6 +97,7 @@ const PAIRS = [
   ['body copy', 'ecru', 'verdigris-ink', 0.92],
   ['body copy', 'verdigris-ink', 'dandelion', 0.92],
   ['eyebrow', 'ecru', 'verdigris', 1],
+  ['audience button', 'verdigris-ink', 'dandelion', 1],
   ['card copy', 'verdigris-ink', 'paper', 0.9],
   ['card copy', 'verdigris-ink', 'sage-tint', 0.9],
   ['source footnote', 'ecru', 'verdigris', 0.9],

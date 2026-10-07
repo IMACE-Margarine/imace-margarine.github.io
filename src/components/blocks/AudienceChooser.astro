@@ -1,22 +1,24 @@
 ---
-/* 9. AudienceChooser — a signpost to two audience sections.
-   Used once, at the top of /professionals.
+/* 9. AudienceChooser — a modal that asks which kind of professional you are
+   and sends you to your section. Used once, on /professionals.
 
-   The wireframe (MARGARINE - WIREFRAMES.docx, paras 395-398) specifies a
-   question and two buttons that take you to "the section relevant to you", the
-   second being "a section later in this page". The design export instead folded
-   both sections' copy into panels inside this block — which is why both
-   audiences read alike and neither button led anywhere. The sections are now
-   ordinary blocks at their wireframe positions, and this is purely the
-   signpost that points at them.
+   It opens when the page loads, once per browser session: dismissing it, or
+   picking a section, means it stays out of the way until the tab is closed.
+   The wireframe (MARGARINE - WIREFRAMES.docx, paras 395-398) asks for a
+   question and two buttons that jump to "the section relevant to you"; the
+   designer's round of corrections asked for it as a pop-up at the top of the
+   page, and the project owner for a modal rather than an inline box.
 
-   No state, no JavaScript: two links. */
+   A native <dialog>: showModal() gives the focus trap, the Escape key, the
+   inert page behind it and the backdrop for free. Without JavaScript the dialog
+   never opens, so the same two links are printed inline inside <noscript> —
+   a visitor without scripts still gets the signpost. */
 import RichText from '../ui/RichText.astro';
 import { site } from '../../lib/site';
 import { BAND_X } from '../../lib/layout';
 
 interface Props {
-  intro: string;
+  intro?: string;
   labelA: string;
   anchorA: string;
   labelB: string;
@@ -29,30 +31,107 @@ const audiences = [
   { label: labelA, anchor: anchorA },
   { label: labelB, anchor: anchorB },
 ];
+
+const BUTTON =
+  'flex cursor-pointer rounded-full bg-dandelion px-6 py-4 text-[15px]/[1.35] font-semibold text-verdigris-ink no-underline transition-colors hover:bg-gold-deep focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-dandelion motion-reduce:transition-none';
 ---
 
-<section class:list={[BAND_X, 'w-full bg-sage-tint py-12 md:py-18']}>
-  <nav
-    class="mx-auto flex max-w-240 flex-col items-center gap-7 text-center"
-    aria-label={site.audienceChooser.question}
-  >
-    <RichText content={intro} class="max-w-170 text-lead opacity-90" />
+<dialog
+  data-audience-dialog
+  aria-labelledby="audience-question"
+  class="m-auto hidden max-h-[calc(100svh-2rem)] w-[min(34rem,calc(100%-2rem))] overflow-y-auto rounded-[22px] bg-verdigris p-0 text-ecru shadow-[0_30px_80px_rgba(0,0,0,.35)] backdrop:bg-[rgba(20,24,12,.6)] open:block"
+>
+  <div class="relative flex flex-col gap-6 px-7 pt-14 pb-8 md:px-10 md:pb-10">
+    <button
+      type="button"
+      data-audience-close
+      aria-label={site.audienceChooser.closeLabel}
+      class="absolute top-3.5 right-3.5 flex h-10 w-10 cursor-pointer items-center justify-center text-ecru"
+    >
+      <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+        <path d="M2 2L18 18M18 2L2 18" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"></path>
+      </svg>
+    </button>
 
-    <p class="font-serif text-[22px]/none font-black">{site.audienceChooser.question}</p>
+    {intro && <RichText content={intro} class="text-lead opacity-92" />}
 
-    <ul class="flex flex-wrap justify-center gap-4">
+    <p id="audience-question" class="font-serif text-[28px]/[1.15] font-black">
+      {site.audienceChooser.question}
+    </p>
+
+    <ul class="flex flex-col gap-3">
       {
         audiences.map((audience) => (
           <li>
-            <a
-              href={`#${audience.anchor}`}
-              class="inline-flex cursor-pointer rounded-full border-2 border-verdigris-ink px-7.5 py-4 text-[15px]/none font-semibold text-verdigris-ink no-underline transition-colors hover:bg-verdigris-ink hover:text-ecru focus-visible:outline-2 focus-visible:outline-offset-2 motion-reduce:transition-none"
-            >
+            <a href={`#${audience.anchor}`} data-audience-link class:list={[BUTTON]}>
               {audience.label}
             </a>
           </li>
         ))
       }
     </ul>
-  </nav>
-</section>
+  </div>
+</dialog>
+
+<noscript>
+  <section class:list={[BAND_X, 'w-full bg-verdigris py-12 text-ecru md:py-16']}>
+    <div class="flex max-w-170 flex-col gap-6">
+      {intro && <RichText content={intro} class="text-lead opacity-92" />}
+      <p class="font-serif text-[28px]/[1.15] font-black">{site.audienceChooser.question}</p>
+      <ul class="flex flex-col gap-3">
+        {
+          audiences.map((audience) => (
+            <li>
+              <a href={`#${audience.anchor}`} class:list={[BUTTON]}>
+                {audience.label}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+</noscript>
+
+<script>
+  const dialog = document.querySelector<HTMLDialogElement>('[data-audience-dialog]');
+  /* One key for the session: sessionStorage forgets when the tab closes, so a
+     returning visitor is asked again, but not on every reload or every click
+     of the browser's back button. Wrapped because storage can be blocked. */
+  const KEY = 'audience-chooser-seen';
+  const seen = () => {
+    try {
+      return sessionStorage.getItem(KEY) === '1';
+    } catch {
+      return false;
+    }
+  };
+
+  if (dialog) {
+    dialog.addEventListener('close', () => {
+      document.documentElement.classList.remove('overflow-hidden');
+      try {
+        sessionStorage.setItem(KEY, '1');
+      } catch {
+        /* Storage is blocked: the dialog will simply open again next load. */
+      }
+    });
+
+    /* A click that lands on the dialog element itself is a click on the
+       backdrop, because the panel inside covers the rest of it. */
+    dialog.addEventListener('click', (event) => {
+      if (event.target === dialog) dialog.close();
+    });
+    dialog.querySelector('[data-audience-close]')?.addEventListener('click', () => dialog.close());
+    /* Closing first lets the link's own hash navigation scroll the page, which
+       it could not do from behind a modal. */
+    dialog.querySelectorAll('[data-audience-link]').forEach((link) =>
+      link.addEventListener('click', () => dialog.close())
+    );
+
+    if (!seen()) {
+      document.documentElement.classList.add('overflow-hidden');
+      dialog.showModal();
+    }
+  }
+</script>

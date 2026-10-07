@@ -42,6 +42,7 @@ const siteSchema = z.object({
   }),
   audienceChooser: z.object({
     question: z.string(),
+    closeLabel: z.string(),
   }),
   quote: z.object({
     /* Decorative, and locale-specific: German sets „ and French « . In here

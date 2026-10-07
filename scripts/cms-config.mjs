@@ -238,7 +238,7 @@ const BLOCK_TYPES = [
     SOURCES,
   ]),
 
-  blockType('AudienceChooser', 'Audience signpost', [
+  blockType('AudienceChooser', 'Audience pop-up', [
     md('intro', 'Intro', optional),
     str('labelA', 'First button'),
     str('anchorA', 'First button jumps to'),
@@ -350,7 +350,10 @@ const SITE = {
           str('previousLabel', 'Previous button label'),
           str('nextLabel', 'Next button label'),
         ]),
-        object('audienceChooser', 'Audience chooser', [str('question', 'Question')]),
+        object('audienceChooser', 'Audience chooser', [
+          str('question', 'Question'),
+          str('closeLabel', 'Close button label'),
+        ]),
         object('quote', 'Pull quote', [
           str('openingMark', 'Opening mark', { hint: 'The large decorative quotation mark. Locale-specific — German sets „ and French «.' }),
         ]),

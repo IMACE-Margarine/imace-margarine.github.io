@@ -575,7 +575,7 @@ collections:
           - label: AudienceChooser
             name: AudienceChooser
             widget: object
-            summary: Audience signpost
+            summary: Audience pop-up
             fields:
               - label: Anchor
                 name: anchor
@@ -742,6 +742,9 @@ collections:
             fields:
               - label: Question
                 name: question
+                widget: string
+              - label: Close button label
+                name: closeLabel
                 widget: string
           - label: Pull quote
             name: quote
