@@ -20,16 +20,20 @@ interface Props {
 
 const { variant, tone, joined = false, eyebrow, heading, body, sources } = Astro.props;
 const toned = TONE[tone];
+
+/* A section with no title of its own carries on from the block above — a plain
+   paragraph between two callouts — so it does not get a section's worth of air. */
+const continuation = variant === 'section' && !heading && !eyebrow;
 ---
 
 {
   variant === 'section' && (
-    <section class:list={[BAND_X, 'w-full', bandY(joined), toned]}>
+    <section class:list={[BAND_X, 'w-full', continuation ? 'py-10 md:py-14' : bandY(joined), toned]}>
       <div class="flex max-w-190 flex-col gap-4.5">
         {eyebrow && <Eyebrow text={eyebrow} />}
         {heading && <h2 class="font-serif text-h2">{heading}</h2>}
         <RichText content={body} class="text-body opacity-92" />
-        <Sources sources={sources} {tone} class="mt-2" />
+        <Sources sources={sources} {tone} size="note" class="mt-2 border-t border-current/25 pt-3.5" />
       </div>
     </section>
   )
@@ -37,7 +41,7 @@ const toned = TONE[tone];
 
 {
   variant === 'callout' && (
-    <section class:list={[BAND_X, 'w-full', bandY(joined), toned]}>
+    <section class:list={[BAND_X, 'w-full py-10 md:py-14', toned]}>
       {/* A set-apart fact — "Did you know?", a chef's note — so it is the one
           prose block that is not reading copy: a strong ground, a rule down the
           side, and type a step larger than the body around it. The title is

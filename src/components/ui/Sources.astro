@@ -13,6 +13,9 @@ import type { Tone } from '../../lib/tokens';
 interface Props {
   sources?: string[];
   tone?: Tone;
+  /** `micro` is the quiet footnote; `note` is for small print that carries
+      conditions a reader needs, set at the size of supporting copy. */
+  size?: 'micro' | 'note';
   class?: string;
 }
 
@@ -25,12 +28,19 @@ const MUTED = {
   dandelion: 'opacity-80',
 } satisfies Record<Tone, string>;
 
-const { sources, tone = 'cream', class: className } = Astro.props;
+const { sources, tone = 'cream', size = 'micro', class: className } = Astro.props;
 ---
 
 {
   sources?.length ? (
-    <div class:list={['flex flex-col gap-1 text-micro leading-[1.5] normal-case', MUTED[tone], className]}>
+    <div
+      class:list={[
+        'flex flex-col normal-case',
+        size === 'note' ? 'gap-2 text-note' : 'gap-1 text-micro leading-[1.5]',
+        MUTED[tone],
+        className,
+      ]}
+    >
       {sources.map((line) => (
         <p>{line}</p>
       ))}
