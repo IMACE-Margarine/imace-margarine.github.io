@@ -1,6 +1,6 @@
 import { defineCollection, z } from 'astro:content';
 import { glob } from 'astro/loaders';
-import { TONES } from './lib/tokens';
+import { MAX_BOXES, TONES } from './lib/tokens';
 
 /* ---------------------------------------------------------------------------
    Content schemas.
@@ -27,16 +27,6 @@ const timelineItem = z.object({
 const titleBody = z.object({
   title: z.string(),
   body: z.string(), // markdown
-});
-
-/* A BoxGrid item, which may itself contain boxes.
-
-   Two of the fat boxes on /benefits — "The four types of fat" and "The
-   essential fats" — are macro-categories: the boxes after them in the
-   wireframe belong under them rather than beside them. Nesting says so. One
-   level only; nothing in the copy goes deeper. */
-const boxItem = titleBody.extend({
-  items: z.array(titleBody).min(1).optional(),
 });
 
 /* A photograph, in the three parts the CMS writes. `photoLabel` is the shot
@@ -123,13 +113,31 @@ const mediaText = z
    export leaves every grid on `cream`, which puts a seam between a section's
    heading band and its own list, and makes two adjacent grids read as one.
    Carrying the tone means a grid that belongs to the section above it can share
-   that section's background, and two grids in a row never share one. */
+   that section's background.
+
+   At most three boxes, stacked and full width, and no boxes inside boxes: the
+   client disliked a grid of boxes of different sizes, and a box in a box. A
+   longer list is a Carousel when its items are short and parallel, and a
+   BulletList when each runs to a paragraph. */
 const boxGrid = z.object({
   tone: tone.default('cream'),
   eyebrow: z.string().optional(),
   heading: z.string().optional(),
   intro: z.string().optional(), // markdown
-  items: z.array(boxItem).min(1),
+  items: z.array(titleBody).min(1).max(MAX_BOXES, {
+    message: `A BoxGrid holds at most ${MAX_BOXES} boxes — use a Carousel (short items) or a BulletList (long ones)`,
+  }),
+  sources,
+});
+
+/* 12. BulletList — explanatory points as plain text on the band. The same
+   fields as a BoxGrid, without its limit: a list of any length reads as a list. */
+const bulletList = z.object({
+  tone: tone.default('cream'),
+  eyebrow: z.string().optional(),
+  heading: z.string().optional(),
+  intro: z.string().optional(), // markdown
+  items: z.array(titleBody).min(1),
   sources,
 });
 
@@ -152,17 +160,6 @@ const carousel = z.object({
         .refine(altRequired, ALT_REQUIRED)
     )
     .min(1),
-  sources,
-});
-
-/* 12. BulletList — explanatory points as plain text on the band, for items too
-   long to sit in a carousel card. The same fields as a BoxGrid. */
-const bulletList = z.object({
-  tone: tone.default('cream'),
-  eyebrow: z.string().optional(),
-  heading: z.string().optional(),
-  intro: z.string().optional(), // markdown
-  items: z.array(titleBody).min(1),
   sources,
 });
 

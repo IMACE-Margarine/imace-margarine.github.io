@@ -280,19 +280,9 @@ collections:
                       - label: Body
                         name: body
                         widget: markdown
-                      - label: Boxes inside this one
-                        name: items
-                        widget: list
-                        fields:
-                          - label: Title
-                            name: title
-                            widget: string
-                          - label: Body
-                            name: body
-                            widget: markdown
-                        required: false
-                        hint: 'For a box that heads a group, such as "The four types of fat".'
                     summary: '{{fields.title}}'
+                    max: 3
+                    hint: 'Three at most. For a longer list use a Carousel (short items) or a Bullet list (long ones).'
                   - label: Sources
                     name: sources
                     widget: list

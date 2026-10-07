@@ -80,15 +80,10 @@ const PAIRS = [
   ['body copy', 'verdigris-ink', 'sage-tint', 0.92],
   ['body copy', 'verdigris-ink', 'ecru', 0.92],
   ['supporting copy', 'verdigris-ink', 'ecru', 0.9],
-  ['box copy', 'verdigris-ink', 'dandelion', 0.94],
-  ['box copy', 'ecru', 'verdigris', 0.94],
-  ['box copy', 'verdigris-ink', 'gold-deep', 0.94],
-  ['box copy', 'ecru', 'shadow', 0.94],
   ['glossary definition', 'verdigris-ink', 'paper', 0.9],
   ['source footnote', 'verdigris-ink', 'paper', 0.7],
   ['source footnote', 'verdigris-ink', 'sage-tint', 0.7],
   ['source footnote', 'verdigris-ink', 'ecru', 0.7],
-  ['tile label', 'verdigris-ink', 'sage-tint', 0.88],
   ['timeline text', 'verdigris-ink', 'paper', 0.88],
   // Dark bands.
   ['footer blurb', 'ecru', 'verdigris-ink', 0.7],
@@ -107,15 +102,18 @@ const PAIRS = [
   ['source footnote', 'ecru', 'verdigris', 0.9],
   ['source footnote', 'ecru', 'verdigris-ink', 0.7],
   ['source footnote', 'verdigris-ink', 'dandelion', 0.8],
-  ['tile label', 'verdigris-ink', 'paper', 0.88],
+  ['box copy', 'verdigris-ink', 'paper', 0.9],
+  ['box copy', 'verdigris-ink', 'sage-tint', 0.9],
+  ['tile label', 'ecru', 'verdigris', 0.92],
+  ['tile label', 'verdigris-ink', 'dandelion', 0.92],
   ['carousel arrow', 'ecru', 'verdigris', 0.7, 'ui'],
   ['carousel arrow', 'ecru', 'verdigris-ink', 0.7, 'ui'],
   ['heading', 'ecru', 'verdigris', 1, 'large'],
   ['heading', 'ecru', 'verdigris-ink', 1, 'large'],
   ['heading', 'verdigris-ink', 'dandelion', 1, 'large'],
-  ['tile figure', 'verdigris', 'paper', 1, 'large'],
+  ['tile figure', 'dandelion', 'verdigris', 1, 'large'],
+  ['tile figure', 'verdigris-ink', 'dandelion', 1, 'large'],
   // Large text: headings and figures.
-  ['tile figure', 'verdigris', 'sage-tint', 1, 'large'],
   ['timeline year', 'verdigris', 'paper', 1, 'large'],
   ['heading', 'verdigris-ink', 'paper', 1, 'large'],
   ['heading', 'verdigris-ink', 'sage-tint', 1, 'large'],
@@ -133,7 +131,8 @@ const PAIRS = [
  * the options.
  */
 const ACCEPTED = new Map([
-  ['box copy: ecru/94 on shadow', 'shadow takes no accessible text; see open question 8'],
+  // Empty since the box colour cycle went: shadow, the one pairing that failed,
+  // is no longer used for text anywhere.
 ]);
 
 const accepted = new Set();

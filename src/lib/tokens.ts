@@ -35,30 +35,19 @@ export const CARD_SURFACE = {
   dandelion: 'bg-paper',
 } satisfies Record<Tone, string>;
 
-/** BoxGrid's four-colour cycle, applied by index % 4.
-    Order and foreground pairings taken from the export's rendered output. */
-export const BOX_COLOURS = [
-  'bg-dandelion text-verdigris-ink',
-  'bg-verdigris text-ecru',
-  'bg-gold-deep text-verdigris-ink',
-  'bg-shadow text-ecru',
-] as const;
+/** A key-figure tile: the one place a strong colour block is still used, so
+    the figures that matter stand out. Light-on-verdigris on any pale band and on
+    the dark one; flipped to dark-on-dandelion on a verdigris band so it does
+    not vanish into its own ground. */
+export const TILE = {
+  cream: { surface: 'bg-verdigris text-ecru', figure: 'text-dandelion' },
+  sage: { surface: 'bg-verdigris text-ecru', figure: 'text-dandelion' },
+  paper: { surface: 'bg-verdigris text-ecru', figure: 'text-dandelion' },
+  dark: { surface: 'bg-verdigris text-ecru', figure: 'text-dandelion' },
+  verdigris: { surface: 'bg-dandelion text-verdigris-ink', figure: 'text-verdigris-ink' },
+  dandelion: { surface: 'bg-verdigris text-ecru', figure: 'text-dandelion' },
+} satisfies Record<Tone, { surface: string; figure: string }>;
 
-/** The surface a BoxGrid group sits on, by the tone of the band beneath it.
-
-    The palette has three neutral grounds — paper, ecru and sage-tint — and the
-    bands cycle through all three, so a group takes whichever one its own band
-    is not using. That is enough: a group only ever has to differ from the band
-    it sits on and from the four saturated colours its member boxes take. */
-export const GROUP_SURFACE = {
-  cream: 'bg-paper',
-  sage: 'bg-paper',
-  paper: 'bg-ecru',
-  dark: 'bg-paper text-verdigris-ink',
-  verdigris: 'bg-paper text-verdigris-ink',
-  dandelion: 'bg-paper text-verdigris-ink',
-} as const;
-
-/** A BoxGrid item spans roughly double width when its body runs long.
-    The 150-character threshold is from components.md. */
-export const WIDE_BOX_THRESHOLD = 150;
+/** The most boxes a BoxGrid holds. Boxes are for short lists; anything longer
+    is a Carousel (short, parallel items) or a BulletList (explanatory ones). */
+export const MAX_BOXES = 3;

@@ -25,7 +25,7 @@ import { writeFileSync, mkdirSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { stringify } from './cms-yaml.mjs';
-import { TONES } from '../src/lib/tokens.ts';
+import { MAX_BOXES, TONES } from '../src/lib/tokens.ts';
 
 const here = dirname(fileURLToPath(import.meta.url));
 const root = join(here, '..');
@@ -165,18 +165,11 @@ const BLOCK_TYPES = [
     EYEBROW,
     HEADING,
     md('intro', 'Intro', optional),
-    list(
-      'items',
-      'Boxes',
-      [
-        ...TITLE_BODY,
-        list('items', 'Boxes inside this one', TITLE_BODY, {
-          ...optional,
-          hint: 'For a box that heads a group, such as "The four types of fat".',
-        }),
-      ],
-      { summary: '{{fields.title}}' }
-    ),
+    list('items', 'Boxes', TITLE_BODY, {
+      summary: '{{fields.title}}',
+      max: MAX_BOXES,
+      hint: 'Three at most. For a longer list use a Carousel (short items) or a Bullet list (long ones).',
+    }),
     SOURCES,
   ]),
 

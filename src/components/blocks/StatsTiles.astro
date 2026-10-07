@@ -3,7 +3,7 @@
 import Eyebrow from '../ui/Eyebrow.astro';
 import Sources from '../ui/Sources.astro';
 import { BAND_X, bandY } from '../../lib/layout';
-import { CARD_SURFACE, TONE, type Tone } from '../../lib/tokens';
+import { TILE, TONE, type Tone } from '../../lib/tokens';
 
 interface Props {
   eyebrow?: string;
@@ -38,8 +38,8 @@ const isFraction = (value: string) => /\d\/\d/.test(value);
       tiles.map((tile) => (
         <li
           class:list={[
-            'flex shrink grow basis-55 flex-col gap-1.5 rounded-[18px] px-6.5 py-7.5 text-verdigris-ink',
-            CARD_SURFACE[tone],
+            'flex shrink grow basis-55 flex-col gap-1.5 rounded-[18px] px-6.5 py-7.5',
+            TILE[tone].surface,
           ]}
         >
           {/* Fractions are written as digits ("1/3") and composed by Noto
@@ -47,18 +47,19 @@ const isFraction = (value: string) => /\d\/\d/.test(value);
               subsets and would fall back to Georgia beside a Noto Serif ½.
               Where the feature is unavailable the value reads "1/3", still in
               the right typeface. See the copy-fixes list in open question 7. */}
-          {/* verdigris, not the export's gold-deep: gold-deep is a dark-ground
-              colour, 1.78:1 against this band. The figure is the whole point of
-              the tile and has to be legible. `pnpm qa` holds the line. */}
+          {/* The figure is the whole point of the tile and has to be legible
+              against it: dandelion on verdigris, or the reverse on a verdigris
+              band. `pnpm qa` holds the line. */}
           <span
             class:list={[
-              'font-serif text-[44px]/none font-black text-verdigris',
+              'font-serif text-[44px]/none font-black',
+              TILE[tone].figure,
               isFraction(tile.value) && 'diagonal-fractions',
             ]}
           >
             {tile.value}
           </span>
-          <span class="text-[14.5px]/[1.5] opacity-88">{tile.label}</span>
+          <span class="text-[14.5px]/[1.5] opacity-92">{tile.label}</span>
         </li>
       ))
     }
