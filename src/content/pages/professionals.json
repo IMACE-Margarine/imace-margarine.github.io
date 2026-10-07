@@ -57,7 +57,7 @@
     {
       "component": "Carousel",
       "props": {
-        "tone": "verdigris",
+        "tone": "paper",
         "heading": "What Makes Industrial Margarine Work",
         "intro": "Understanding why margarine performs so well as an industrial ingredient requires a look at its physical properties. These are not accidental. They are the result of precise formulation, controlled crystallisation and decades of food science expertise.",
         "items": [
@@ -103,7 +103,7 @@
       "component": "Prose",
       "props": {
         "variant": "section",
-        "tone": "verdigris",
+        "tone": "paper",
         "eyebrow": "How It's Made",
         "heading": "The technology behind the performance",
         "body": "Modern industrial margarine achieves its functional properties through two key processing technologies, both of which produce fats with excellent technical performance and no industrial trans fats:\n\n### Interesterification (fat rearrangement)\n\nA controlled process that reorganises the arrangement of fatty acids within the fat molecule without changing the fatty acids themselves. This modifies the melting behaviour and crystal structure of the fat, producing solid or semi-solid fats from liquid plant oils without the trans fats associated with partial hydrogenation.\n\n### Fractionation\n\nA process that separates a fat into solid and liquid fractions by controlled cooling and filtration. Palm oil fractionation, for example, yields a solid stearin fraction with the high melting point needed for lamination, and a liquid olein fraction used in cooking oils. Combined with interesterification, fractionation gives formulators precise control over the fat system.",
@@ -115,7 +115,7 @@
     {
       "component": "BulletList",
       "props": {
-        "tone": "paper",
+        "tone": "verdigris",
         "heading": "Improving Your Products for Today's Market",
         "intro": "For food manufacturers across Europe, there is increasing pressure from regulation, retailers, consumers and their own sustainability commitments to reduce the environmental impact and improve the nutritional profile of their products, eliminate industrial trans fats, and develop credible plant-based offerings. Industrial margarine suppliers are a key partner in all three.",
         "items": [
@@ -141,8 +141,8 @@
     {
       "component": "Prose",
       "props": {
-        "variant": "section",
-        "tone": "paper",
+        "variant": "callout",
+        "tone": "dandelion",
         "eyebrow": "Want to Work With Us?",
         "body": "IMACE member companies include Europe's leading suppliers of industrial fats and margarines. Their technical and application teams work directly with food manufacturers on reformulation projects — from initial fat selection through to production trials and finished product optimisation. [Link to IMACE member companies via www.imace.org\n\nFor product-specific information, contact your supplier or visit the IMACE member company websites for detailed product specifications, technical data sheets and application guidance. [Link to IMACE member pages"
       }
