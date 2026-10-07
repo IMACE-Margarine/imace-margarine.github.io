@@ -9,7 +9,9 @@
       "props": {
         "headline": "What’s in Margarine",
         "body": "When it comes to margarine, there is nothing to hide. Every ingredient in margarine is there for a reason: for taste, nutrition and function. Each ingredient is approved under EU food safety regulation and assessed for safety by EFSA before use.\n\nHere is everything you’ll find in your margarine.",
-        "photoLabel": "nature, field of sunflower or rapeseed"
+        "photoLabel": "nature, field of sunflower or rapeseed",
+        "photoSrc": "/images/hero-ingredients.webp",
+        "photoAlt": "Yellow rapeseed flowers against dark green leaves"
       }
     },
     {
@@ -72,25 +74,36 @@
         "items": [
           {
             "title": "Rapeseed oil (canola)",
-            "body": "Also known as canola, it is grown widely across Belgium, France, Germany, Denmark and Eastern Europe. Rapeseed oil has one of the best fatty acid profiles of any plant oil: a source of omega-3 alpha-linolenic acid (ALA), low in saturated fat, and high in monounsaturated oleic acid. It is consistently recommended by dietary guidelines as a heart-healthy fat choice."
+            "body": "Also known as canola, it is grown widely across Belgium, France, Germany, Denmark and Eastern Europe. Rapeseed oil has one of the best fatty acid profiles of any plant oil: a source of omega-3 alpha-linolenic acid (ALA), low in saturated fat, and high in monounsaturated oleic acid. It is consistently recommended by dietary guidelines as a heart-healthy fat choice.",
+            "photoSrc": "/images/oil-rapeseed.webp",
+            "photoAlt": "Small round rapeseeds, seen close up"
           },
           {
             "title": "Sunflower oil",
-            "body": "Grown primarily in Ukraine, Eastern Europe and Southern Europe, sunflower oil is a good source of omega-6 linoleic acid. It gives margarine a mild, neutral taste and adds to its silky smooth texture."
+            "body": "Grown primarily in Ukraine, Eastern Europe and Southern Europe, sunflower oil is a good source of omega-6 linoleic acid. It gives margarine a mild, neutral taste and adds to its silky smooth texture.",
+            "photoSrc": "/images/oil-sunflower.webp",
+            "photoAlt": "A heap of sunflower seeds"
           },
           {
             "title": "Soybean oil",
-            "body": "Grown in Eastern Europe and across the Americas, soybean oil provides a good balance of omega-3 and omega-6 fatty acids, and is known for its versatility in margarine production."
+            "body": "Grown in Eastern Europe and across the Americas, soybean oil provides a good balance of omega-3 and omega-6 fatty acids, and is known for its versatility in margarine production.",
+            "photoSrc": "/images/oil-soybean.webp",
+            "photoAlt": "A heap of pale soybeans"
           },
           {
             "title": "Palm oil",
-            "body": "Grown mainly in Malaysia and Indonesia, palm oil plays an important technical role in margarine. Its unique crystallisation behaviour and workability give margarine its characteristic spreadable texture. The European margarine sector only sources certified palm oil through the RSPO, ahead of EU regulation coming into effect next year, ensuring all palm oil imported into the EU is deforestation free."
+            "body": "Grown mainly in Malaysia and Indonesia, palm oil plays an important technical role in margarine. Its unique crystallisation behaviour and workability give margarine its characteristic spreadable texture. The European margarine sector only sources certified palm oil through the RSPO, ahead of EU regulation coming into effect next year, ensuring all palm oil imported into the EU is deforestation free.",
+            "photoSrc": "/images/oil-palm.webp",
+            "photoAlt": "Red oil palm fruit"
           },
           {
             "title": "Olive oil",
-            "body": "Used to create Mediterranean margarines and spreads, olive oil adds its signature flavour and high oleic acid (monounsaturated fat)."
+            "body": "Used to create Mediterranean margarines and spreads, olive oil adds its signature flavour and high oleic acid (monounsaturated fat).",
+            "photoSrc": "/images/oil-olive.webp",
+            "photoAlt": "A heap of green and purple olives"
           }
-        ]
+        ],
+        "imageStyle": "background"
       }
     },
     {
@@ -99,7 +112,9 @@
         "tone": "paper",
         "heading": "A tale of two plant oils",
         "body": "Rapeseed and sunflower seed are the heroes of this story. Not only do they provide essential nutritional benefits to margarine, these mighty European crops are also crucial to supporting sustainable farming in Europe.",
-        "photoLabel": "close up of sunflower or rapeseed"
+        "photoLabel": "close up of sunflower or rapeseed",
+        "photoSrc": "/images/two-oils-field.webp",
+        "photoAlt": "A rapeseed field at sunset under a golden sky"
       }
     },
     {
@@ -120,6 +135,13 @@
           }
         ],
         "tone": "paper"
+      }
+    },
+    {
+      "component": "Photo",
+      "props": {
+        "photoSrc": "/images/box-sunflowers-sunset.webp",
+        "photoAlt": "A field of sunflowers with the sun setting behind it"
       }
     },
     {
@@ -211,6 +233,13 @@
             "body": "The act of processing in many foods doesn’t reduce the nutritional quality, in fact in some cases it even enhances it. For example, margarine high in unsaturated fat and omega-3 and omega-6 content is classified as ultra-processed by the NOVA classification, while this fits into a healthy diet. Moreover, a plant sterol-enriched margarine is also classified as ultra-processed, yet it is backed by an EU authorised health claim linked to reducing LDL cholesterol. Butter, whether it’s unprocessed or minimally processed as many of its products on the market are, has no comparable cardiovascular benefit. Therefore, the more processed product is in fact better for you."
           }
         ]
+      }
+    },
+    {
+      "component": "Photo",
+      "props": {
+        "photoSrc": "/images/box-picnic.webp",
+        "photoAlt": "A couple sitting on a rug eating breakfast from a tray"
       }
     },
     {

@@ -9,7 +9,9 @@
       "props": {
         "headline": "Margarine",
         "body": "The simple, delicious and nutritious staple in your fridge.\n\nMany of us have grown up with margarine on our toast. But have you ever wondered what margarine actually is? How is it made? And why is it good for us and the planet?\n\nWell, we’re here to help you understand everything there is to know about margarine.",
-        "photoLabel": "nature, field of sunflower or rapeseed"
+        "photoLabel": "nature, field of sunflower or rapeseed",
+        "photoSrc": "/images/hero-home.webp",
+        "photoAlt": "Hands spreading margarine on a slice of bread beside a cup of coffee"
       }
     },
     {
@@ -22,25 +24,36 @@
         "items": [
           {
             "title": "The Field",
-            "body": "Seeds are sown and crops are grown. The European margarine sector is committed to sourcing ingredients in a way that protects ecosystems and supports fair treatment of farming communities."
+            "body": "Seeds are sown and crops are grown. The European margarine sector is committed to sourcing ingredients in a way that protects ecosystems and supports fair treatment of farming communities.",
+            "photoSrc": "/images/journey-field.webp",
+            "photoAlt": "Rapeseed plants in flower in a field under a pale sky"
           },
           {
             "title": "The Press",
-            "body": "Plant oils are extracted from the seeds then refined. The result? Pure, high-quality plant oils, ready for blending."
+            "body": "Plant oils are extracted from the seeds then refined. The result? Pure, high-quality plant oils, ready for blending.",
+            "photoSrc": "/images/journey-press.webp",
+            "photoAlt": "A glass bottle of golden oil on a wooden board among seeds on a rustic table"
           },
           {
             "title": "The Blend",
-            "body": "This is where the expertise of the margarine maker comes in to create the perfect mix! A variety of oils are carefully blended to create the right nutritional profile, taste, and function."
+            "body": "This is where the expertise of the margarine maker comes in to create the perfect mix! A variety of oils are carefully blended to create the right nutritional profile, taste, and function.",
+            "photoSrc": "/images/journey-blend.webp",
+            "photoAlt": "Golden oil pouring from spoon to spoon against a green background"
           },
           {
             "title": "The Magic",
-            "body": "The oil blend is mixed with water, emulsifiers and fortified with vitamins A and D, then cooled and shaped into your preferred margarine, whether that be a creamy tub, a liquid bottle, or a specialist lamination block for the professional baker."
+            "body": "The oil blend is mixed with water, emulsifiers and fortified with vitamins A and D, then cooled and shaped into your preferred margarine, whether that be a creamy tub, a liquid bottle, or a specialist lamination block for the professional baker.",
+            "photoSrc": "/images/journey-magic.webp",
+            "photoAlt": "A whisk lifting soft, creamy margarine from a metal bowl"
           },
           {
             "title": "The Table",
-            "body": "Margarine arrives in your kitchen, ready to spread, cook, bake and enjoy. Always nutritious, versatile and delicious."
+            "body": "Margarine arrives in your kitchen, ready to spread, cook, bake and enjoy. Always nutritious, versatile and delicious.",
+            "photoSrc": "/images/journey-table.webp",
+            "photoAlt": "A knife holding a curl of margarine beside a loaf of bread"
           }
-        ]
+        ],
+        "imageStyle": "background"
       }
     },
     {
@@ -83,7 +96,16 @@
             "year": "Today",
             "text": "Modern margarine is a nutritious, plant-rich food with a documented role in healthy and sustainable diets. Rich in unsaturated fats, fortified with vitamins, free from trans fats derived from partial hydrogenation, available with clinically proven plant sterol benefits, and continuously improving."
           }
-        ]
+        ],
+        "photoSrc": "/images/history-toast.webp",
+        "photoAlt": "A slice of toasted bread spread with margarine on a ceramic plate"
+      }
+    },
+    {
+      "component": "Photo",
+      "props": {
+        "photoSrc": "/images/box-friends-table.webp",
+        "photoAlt": "Friends sharing a meal around a table, passing food between them"
       }
     },
     {
@@ -96,29 +118,40 @@
           {
             "title": "What’s in margarine",
             "body": "Every ingredient in margarine is there for a reason: for taste, nutrition and function.\n\nLearn more about what makes margarine the product we know and love.",
-            "href": "/ingredients"
+            "href": "/ingredients",
+            "photoSrc": "/images/start-ingredients.webp",
+            "photoAlt": "A sunflower in bloom in a field at dusk"
           },
           {
             "title": "Why choose margarine",
             "body": "What makes margarine so special is that it is delicious, nutritious and affordable for all.\n\nLearn more about why margarine is so good for us.",
-            "href": "/benefits"
+            "href": "/benefits",
+            "photoSrc": "/images/start-benefits.webp",
+            "photoAlt": "Two women sharing breakfast at a table"
           },
           {
             "title": "Margarine for the planet",
             "body": "The food we choose every day shapes both our health but that of the planet.\n\nLearn more about why margarine is part of the answer.",
-            "href": "/planet"
+            "href": "/planet",
+            "photoSrc": "/images/start-planet.webp",
+            "photoAlt": "A field of rapeseed in yellow bloom under a blue sky"
           },
           {
             "title": "Margarine for professionals",
             "body": "Behind every great dish in a restaurant, hotel or factory is a chef who knows their ingredients inside out.\n\nLearn more about why margarine is trusted by professionals around the world.",
-            "href": "/professionals"
+            "href": "/professionals",
+            "photoSrc": "/images/start-professionals.webp",
+            "photoAlt": "A chef pouring sauce from a small pan onto a plated dish"
           },
           {
             "title": "Margarine mythbusters",
             "body": "Margarine, the humble staple, has long been misunderstood.\n\nLearn everything there is to know about margarines so you can make an informed choice.",
-            "href": "/mythbusters"
+            "href": "/mythbusters",
+            "photoSrc": "/images/start-mythbusters.webp",
+            "photoAlt": "A quiet table with a cup, a jug and a plate of toast spread with margarine"
           }
-        ]
+        ],
+        "imageStyle": "bottom"
       }
     },
     {

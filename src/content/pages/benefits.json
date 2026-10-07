@@ -9,7 +9,9 @@
       "props": {
         "headline": "Why Choose Margarine",
         "body": "Margarine has been a much-loved kitchen staple for over 150 years.\n\nAnd that’s because the margarine we know and love is everyday healthy, everyday affordable and everyday delicious.",
-        "photoLabel": "healthy, happy people eating, or exercising"
+        "photoLabel": "healthy, happy people eating, or exercising",
+        "photoSrc": "/images/hero-benefits.webp",
+        "photoAlt": "A breakfast table set with toast, fruit, honey and spreads"
       }
     },
     {
@@ -19,6 +21,13 @@
         "tone": "verdigris",
         "heading": "Everyday Healthy",
         "body": "Margarine can play an important role in a healthy diet. The science is clear, and most European dietary guidelines recommend soft margarines for their fat profile.\n\nMargarine contains the unsaturated fats and the omega-3 and omega-6 fatty acids your body needs but cannot make on its own. It is often fortified with vitamins A, D and E, and some margarines go further still, with plant sterols that actively reduce LDL cholesterol.\n\nWhen compared to butter, soft tub margarine consistently comes out on top of every cardiovascular health metric and is recommended in numerous national dietary guidelines and by the World Health Organization (WHO)."
+      }
+    },
+    {
+      "component": "Photo",
+      "props": {
+        "photoSrc": "/images/box-jogger.webp",
+        "photoAlt": "A person jogging along a country lane in morning light"
       }
     },
     {
@@ -88,6 +97,13 @@
         "tone": "dandelion",
         "eyebrow": "Did you know?",
         "body": "The harder a fat is at room temperature, the more saturated fat it contains. The softer, the better. Soft tub margarine is better than hard block margarine. The Dutch Nutrition Centre (Voedingscentrum) states it plainly: 'the softer, the better.'"
+      }
+    },
+    {
+      "component": "Photo",
+      "props": {
+        "photoSrc": "/images/box-friends-table.webp",
+        "photoAlt": "Friends sharing a meal around a table, passing food between them"
       }
     },
     {
@@ -223,6 +239,13 @@
       }
     },
     {
+      "component": "Photo",
+      "props": {
+        "photoSrc": "/images/box-cyclists.webp",
+        "photoAlt": "Two older people cycling along a field path at sunset"
+      }
+    },
+    {
       "component": "Prose",
       "props": {
         "variant": "section",
@@ -287,6 +310,13 @@
           }
         ],
         "tone": "verdigris"
+      }
+    },
+    {
+      "component": "Photo",
+      "props": {
+        "photoSrc": "/images/box-cake.webp",
+        "photoAlt": "Hands decorating a cake with blueberries and lemon slices"
       }
     },
     {

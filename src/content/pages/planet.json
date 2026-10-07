@@ -9,7 +9,9 @@
       "props": {
         "headline": "Everyday Green",
         "body": "The food we eat shapes not only our own health but the health of the planet. Feeding a growing world sustainably is one of the defining challenges of our time.\n\nAnd margarine is part of the answer.\n\nAs a predominantly plant-based food, margarine has a significantly lower environmental footprint than animal-based fats across almost every dimension: lower greenhouse gas emissions, far reduced land use, less water consumption, and fewer animal welfare concerns. Its ingredients are grown in fields, not raised in barns. And because margarine is accessible and affordable for households across all income levels, it makes sustainable nutrition available to everyone, not just those who can afford premium alternatives.\n\nChoosing margarine is a small, everyday act with a genuinely positive impact on your plate, your budget, and the planet we share.",
-        "photoLabel": "thriving nature"
+        "photoLabel": "thriving nature",
+        "photoSrc": "/images/hero-planet.webp",
+        "photoAlt": "Wild flowers lit by warm evening sun"
       }
     },
     {
@@ -80,6 +82,13 @@
       }
     },
     {
+      "component": "Photo",
+      "props": {
+        "photoSrc": "/images/box-wind-turbines.webp",
+        "photoAlt": "Wind turbines rising above a field of yellow rapeseed"
+      }
+    },
+    {
       "component": "BulletList",
       "props": {
         "tone": "verdigris",
@@ -119,7 +128,9 @@
         "photoLabel": "palm oil forest (no burning or cutting down of palm)",
         "sources": [
           "Sources: IMACE/Spread the Word 'Nieuwe teksten' | Round Table on Sustainable Palm Oil: www.rspo.org | Nilsson K et al. LCA 2010 (land use comparison) | IMACE/Spread the Word 'margarine is everyday green'"
-        ]
+        ],
+        "photoSrc": "/images/palm-oil-trees.webp",
+        "photoAlt": "Palm trees against a blue sky, one carrying bunches of red fruit"
       }
     },
     {

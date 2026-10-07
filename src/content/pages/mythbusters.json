@@ -9,7 +9,9 @@
       "props": {
         "headline": "Margarine Myth Busters",
         "body": "You may still have some questions about margarine. After all, margarine has been the subject of misconceptions for decades. Some are based on outdated science, and don’t reflect the changes the margarine sector made to improve its product. Others reflect valid complexity that deserves honest answers. Some are purely myths, invented on social media.\n\nHere is the truth to these questions and concerns, all backed up with science and clear sources.",
-        "photoLabel": "Margarine on toast, or margarine in use"
+        "photoLabel": "Margarine on toast, or margarine in use",
+        "photoSrc": "/images/hero-mythbusters.webp",
+        "photoAlt": "Margarine being spread on bread at a bright kitchen counter, with a loaf and breakfast things beside it"
       }
     },
     {
