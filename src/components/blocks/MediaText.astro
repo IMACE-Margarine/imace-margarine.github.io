@@ -72,11 +72,12 @@ const dot = tone === 'dandelion' ? 'bg-verdigris-ink' : 'bg-dandelion';
                 {/* verdigris, not the export's gold-deep, which reads 2.01:1
                     on a pale band; dandelion where the band is dark. */}
                 <div class:list={['relative font-serif text-[18px]/none font-bold', year]}>
-                  {/* Sits on the rail: half the 9px dot, plus the 26px inset
-                      and the 2px border. */}
+                  {/* Centred on the rail: the rail is the list's 2px left
+                      border, so its middle is 1px in; the year starts 26px past
+                      the border. -(26 + 2 - 1 + 4.5) puts the dot's middle there. */}
                   <span
                     aria-hidden="true"
-                    class:list={['absolute top-[4px] -left-[32.5px] h-[9px] w-[9px] rounded-full', dot]}
+                    class:list={['absolute top-[4.5px] -left-[31.5px] h-[9px] w-[9px] rounded-full', dot]}
                   />
                   {item.year}
                 </div>
