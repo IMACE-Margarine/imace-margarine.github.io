@@ -83,11 +83,49 @@ shipping:
 Two rules the CMS cannot express, and so enforces at build time with a message
 naming the field:
 
-- A `MediaText` block takes a photograph **or** a timeline, never both.
+- A `MediaText` block needs a photograph, a timeline, or both.
+- A `Photo` block needs a photograph (or a photo direction to stand in for one).
+- A `BoxGrid` holds at most three boxes. Longer lists are a `Carousel` (short
+  items) or a `BulletList` (long ones).
 - A photograph needs alt text.
 
-Decap has no conditional field visibility, so both fields are shown in both
-cases and the hint explains the rule. See `open-questions.md`.
+Decap has no conditional field visibility, so every field is shown and the hint
+explains the rule. See `open-questions.md`.
+
+## Backgrounds and grouping
+
+Every band block has a **Background**: pale (`cream`, `sage`, `paper`), bold
+(`verdigris`, `dark`) or `dandelion`, which is for callouts. Two neighbouring
+blocks with the **same** background read as one section, with no seam between
+them, so that is how a case study is built: give its blocks one background.
+Give them different ones and they are separate sections.
+
+## Photographs
+
+The site has three kinds of photo slot: a **hero**'s background, a photograph
+**beside the text** in a `MediaText`, and a full-bleed **`Photo`** block between
+sections. Carousel cards can carry one too; the carousel's *Card photographs*
+setting puts them at the foot of the card or behind its text.
+
+**Add a photograph with `pnpm photo`**, not by uploading it in the CMS:
+
+```sh
+pnpm photo ~/Downloads/field.jpg hero-home --hero
+```
+
+That writes `public/images/hero-home.webp`, with the long edge capped at 2560px,
+WebP at quality 80 (85 with `--hero`) and the metadata stripped. Then set the
+block's *Photograph* to `/images/hero-home.webp` and write its *Alt text*. The
+CMS upload also converts to WebP, but it cannot cap the size, so a camera
+original uploaded there lands in git at full resolution, permanently.
+
+To replace a placeholder with the real photograph, run the script with the same
+name; nothing else changes.
+
+Photographs should be **landscape** wherever they are a hero or a `Photo` box.
+Both are cropped to fill (a hero to the screen, a box to 16:9), and a portrait
+file shows only a strip of itself. The designer’s placeholders include some
+portrait ones, which crop hard.
 
 ## Things that are deliberately not editable
 

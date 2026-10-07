@@ -29,9 +29,9 @@ depart from the design export, and who signed them off) and **open questions**
 | 16 | Horizontal band padding steps down to 24px below `md`, then returns to the export's 64px. A flat 64px leaves only 247px of content on a 375px phone | Proposed by the build, flagged |
 | 20 | Presentation text from the design export — section kickers, the titles over the "ten things in every tub" grid and the five-core-oils carousel, and the `/benefits` stat tiles — is kept in `scripts/design-extras.json`, not in `src/content`. It is the only text on the site the client did not write, and deleting the file removes all of it and changes nothing else | Project owner, this build |
 | 21 | The five core oils render as a Carousel, as in the export. The wireframe lists them as five items and says nothing about arrangement, so grid vs. carousel is a layout decision; `AS_CAROUSEL` in `scripts/seed-content.mjs` records it | Project owner, this build |
-| 22 | A section and its own list are one band. The export puts a section's heading on one stripe and the boxes belonging to it on the next, which reads as two unrelated sections — most visibly "Margarine packaging formats" above the formats. The seed folds the heading and intro into the grid; where the wireframe's "Scroll down to…" marker split a heading from its list, the heading is carried down into it | Project owner, this build |
-| 23 | Band backgrounds are assigned when the page is assembled (`paintBands`), not when each block is built, so no two touching bands share a colour. `BoxGrid` gained a `tone` for this; the seed throws if two same-coloured bands still end up adjacent | Project owner, this build |
-| 24 | A BoxGrid item may contain items. "The four types of fat" and "The essential fats" head the boxes that follow them in the copy, and are drawn as titled regions containing them rather than as boxes beside them | Project owner, this build |
+| 22 | ~~A section and its own list are one band. The export puts a section's heading on one stripe and the boxes belonging to it on the next, which reads as two unrelated sections — most visibly "Margarine packaging formats" above the formats. The seed folds the heading and intro into the grid; where the wireframe's "Scroll down to…" marker split a heading from its list, the heading is carried down into it~~ **Superseded: deviation 38 — sections are now grouped by sharing a tone, on any block.** | Project owner, this build |
+| 23 | ~~Band backgrounds are assigned when the page is assembled (`paintBands`), not when each block is built, so no two touching bands share a colour. `BoxGrid` gained a `tone` for this; the seed throws if two same-coloured bands still end up adjacent~~ **Superseded: deviation 38 — bands take their tone from the content, and neighbours that match are joined.** | Project owner, this build |
+| 24 | ~~A BoxGrid item may contain items. "The four types of fat" and "The essential fats" head the boxes that follow them in the copy, and are drawn as titled regions containing them rather than as boxes beside them~~ **Superseded: deviation 37 — boxes no longer nest; a box holds nothing.** | Project owner, this build |
 | 25 | The client's bold lead-ins survive. Word carries "**1. Hydrogenation**This process adds…" as two runs; the extractor marks the bold one, and the seed renders it as a sub-heading where the sentence after it starts afresh, or as inline bold where the lead-in is the sentence's own subject ("**Full hydrogenation** converts…") | Project owner, this build |
 | 26 | Citations, bare URLs and "For more information visit…" pointers that the client typed into the body of a box are moved: citations and bare URLs to the section's source footnote, pointers into the box above them. The words are unchanged and still on the same section | Project owner, this build |
 | 27 | The photo placeholder's position class was written twice (`relative` and `absolute`), and Tailwind emits `.relative` last, so every full-bleed slot collapsed to zero height and the hero showed the page background instead of the export's green gradient. Fixed — not a design decision, a bug | n/a |
@@ -44,6 +44,15 @@ depart from the design export, and who signed them off) and **open questions**
 | 15 | The Glossary page has a Hero like every other page, but with no photograph — it was added after the design was handed over and has no photo direction, and inventing one would be putting words in the designer's mouth. A flat band, 52vh rather than 88vh, since there is no photograph to show | Project owner, this build |
 | 34 | **The CMS backend is `github`, not `git-gateway`.** The requirements chose Netlify specifically for Git Gateway, which would have let editors sign in with an email address and never touch GitHub. Netlify has since deprecated it — "new Git Gateway configurations are not recommended… we will no longer fix bugs" — and this site would have been a new one. Decap's `github` backend, authenticated through Netlify's OAuth provider service, is supported. **The client has to agree to the consequence: an editor now needs a GitHub account with push access to the repository.** | Project owner, this build — **client sign-off outstanding** |
 | 35 | Photographs are served through the Netlify Image CDN rather than `astro:assets`, which couples `PhotoSlot` to the host in exchange for not rebuilding the eleven block schemas around the `image()` helper. Off Netlify the photograph is unoptimised, not missing. See open question 2 | Project owner, this build |
+| 36 | **The design round.** The designer’s corrections and the client’s verbal ones (solid bold backgrounds with light type; fewer and calmer boxes; more side-scroll; one left margin; heroes at least a screen tall; a modal for the professionals question; stronger "Did you know?") are implemented as deviations 37–44. The seed (`scripts/seed-content.mjs`) is **not** updated for them and `pnpm seed --force` would undo them: `src/content/` has been the source of truth since the CMS shipped, and the seed is now only the record of where it started | Project owner, this build |
+| 37 | **Boxes are stacked and limited to three.** A `BoxGrid` is up to three light, full-width boxes, one above the next; the schema rejects a fourth. No grid of mixed widths, no boxes inside boxes, no four-colour cycle. Longer lists are a `Carousel` when every item is short (about 330 characters or fewer — the cutoff that keeps a card from being half a screen tall; the 150 characters first proposed would have made nearly every list bullets) and a new `BulletList` block when any item runs longer. Strong colour is kept for stat tiles only | Project owner, this build |
+| 38 | **Bands are bold, and neighbours that match are one section.** Band tones gain `verdigris` and `dandelion` beside the pale neutrals and `dark`; `Carousel`, `MediaText` and `StatsTiles` gain a tone. A band whose tone matches the band above renders joined, with no seam, so a "case study" (the oils, palm oil, margarine versus butter…) is grouped by giving its blocks one tone. Shadow is not a band tone: light type on it is 3:1, short of the 4.5:1 body copy needs | Project owner, this build |
+| 39 | **Every block starts at one left edge.** The centred max-width wrappers on box grids, carousels, tiles, tables and the footer are gone; text keeps its reading measure but starts at the 64px band edge, as prose always did. The glossary list is untouched — the glossary is approved as it stands | Project owner, this build |
+| 40 | **A full-bleed `Photo` block**, and images on carousel cards. Photo is edge to edge at one fixed 16:9 ratio, no caption. A carousel’s `imageStyle` puts card photographs at the foot of the card or behind its text, chosen per carousel so the designer can compare; background cards carry a heavy scrim that `pnpm qa` cannot check, so each real photograph needs looking at | Project owner, this build |
+| 41 | **Photographic heroes are at least a screen tall** (`min-h-svh`), including the mid-page professionals hero, and grow past it where the copy needs room. The flat-colour glossary hero is unchanged. The wordmark links to the home page | Project owner, this build |
+| 42 | **The `card` Prose variant is gone**; its three uses are a plain section and a callout. **Callouts** ("Did you know?", the chef’s note) are a full band on a strong ground with a rule down the side and larger type; their title is a serif label, not an Eyebrow, because the eyebrow’s dandelion mark vanishes on a dandelion band | Project owner, this build |
+| 43 | **`AudienceChooser` is a modal.** A native `<dialog>` opens when `/professionals` loads, once per browser session, and closes on the X, Escape, a click outside, or choosing a section. Without JavaScript the two links print inline in `<noscript>`. Its second button carried a designer’s note ("section later in this page — i will highlight it…"); that is in `copy-fixes.mjs` and removed | Project owner, this build |
+| 44 | **A `MediaText` may carry a photograph and a timeline together** (the Home history), the photograph under the text stretching to the timeline’s height. The timeline’s type steps down to make the room. Photo directions are held to the content files by `verify:copy`, not to the rendered page, since they leave the page when a photograph arrives | Project owner, this build |
 
 ---
 
@@ -95,8 +104,10 @@ each upload in the browser first, so a camera original never enters git.
 `process.env.NETLIFY` and emits the plain `src` everywhere else — in `astro
 dev`, in `astro preview`, and on any other host the photograph is unoptimised
 rather than missing. It is the only place in the site that knows where it is
-hosted. Transformations are metered on Netlify plans; nine photographs will not
-approach a quota, but a photo-heavy redesign should check.
+hosted. Transformations are metered on Netlify plans. The site now has 35
+photograph slots at four to five widths each — about 150–175 unique
+transformations — which should be well inside a quota, but check the plan before
+launch.
 
 **`astro:assets` was the alternative and was not taken.** It gives the same
 formats at build time, hermetically and without the host coupling — the honest
@@ -199,20 +210,15 @@ Not changed, though they look like candidates: `2.6 % to 6.8 %` keeps its space
 before the percent sign, in the table and in the copy. It is consistent
 throughout the document and may well be deliberate.
 
-### 8. `shadow` takes no accessible text — designer's call
+### 8. `shadow` takes no accessible text — resolved by dropping it from text
 
-`pnpm qa` computes every pairing the site renders, opacity included. One is
-left failing, and it is a palette decision rather than an implementation one,
-so it is listed as known in `scripts/qa.mjs` rather than repainted here.
-
-| Where | Pairing | Ratio | Needs |
-|---|---|---|---|
-| Every fourth box, site-wide | `ecru` on `shadow` | 2.98:1 | 4.5:1 |
-
-There is no foreground that fixes it: `paper` reaches 3.73:1 and
-`verdigris-ink` 3.47:1, both short of the 4.5:1 that 14.5px box copy needs.
-Either `shadow` darkens, or it leaves the four-colour box cycle, or boxes
-drawn in it carry no body copy.
+`pnpm qa` computes every pairing the site renders, opacity included. One used to
+fail: `ecru` on `shadow` at 2.98:1, on every fourth box of the old four-colour
+cycle, against the 4.5:1 that 14.5px copy needs. No foreground fixes it (`paper`
+reaches 3.73:1, `verdigris-ink` 3.47:1). The design round (deviation 37) removed
+the cycle, so no text sits on `shadow` any more and the exception in
+`scripts/qa.mjs` is gone. If `shadow` comes back, it is for large type or
+decoration only.
 
 **Settled, for the record.** Two further failures were `gold-deep` used as text
 on a pale ground — the `/planet` and `/benefits` tile figures at 1.78:1, and
