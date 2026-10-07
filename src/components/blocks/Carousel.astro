@@ -44,8 +44,34 @@ interface Props {
 
 const { eyebrow, heading, intro, tone = 'sage', joined = false, imageStyle = 'bottom', items, sources } = Astro.props;
 
-/* How wide a card is at each breakpoint, mirroring the basis classes below. */
-const CARD_SIZES = '(min-width: 1440px) 25vw, (min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw';
+/* Cards per row at each breakpoint: 2, 3 and 4 as the screen widens, but never
+   more than there are cards — three cards on a 1440px screen fill the row
+   instead of leaving a fourth column empty. Written out as whole class names
+   because Tailwind only emits what it can read; 24px is the track's gap. */
+const BASIS = {
+  sm: { 1: 'sm:basis-full', 2: 'sm:basis-[calc(50%-12px)]' },
+  lg: { 1: 'lg:basis-full', 2: 'lg:basis-[calc(50%-12px)]', 3: 'lg:basis-[calc(33.333%-16px)]' },
+  wide: {
+    1: 'wide:basis-full',
+    2: 'wide:basis-[calc(50%-12px)]',
+    3: 'wide:basis-[calc(33.333%-16px)]',
+    4: 'wide:basis-[calc(25%-18px)]',
+  },
+} as const;
+const n = items.length;
+const widths = [
+  BASIS.sm[Math.min(n, 2) as 1 | 2],
+  BASIS.lg[Math.min(n, 3) as 1 | 2 | 3],
+  BASIS.wide[Math.min(n, 4) as 1 | 2 | 3 | 4],
+];
+
+/* How wide a card is at each breakpoint, for the image's `sizes` hint. */
+const CARD_SIZES = [
+  `(min-width: 1440px) ${Math.round(100 / Math.min(n, 4))}vw`,
+  `(min-width: 1024px) ${Math.round(100 / Math.min(n, 3))}vw`,
+  `(min-width: 640px) ${Math.round(100 / Math.min(n, 2))}vw`,
+  '100vw',
+].join(', ');
 const hasHead = Boolean(eyebrow || heading || intro);
 ---
 
@@ -75,7 +101,7 @@ const hasHead = Boolean(eyebrow || heading || intro);
         const onPhoto = pictured && imageStyle === 'background';
         const atBottom = pictured && imageStyle === 'bottom';
         return (
-          <li class="flex shrink-0 grow-0 basis-full snap-start sm:basis-[calc(50%-12px)] lg:basis-[calc(33.333%-16px)] wide:basis-[calc(25%-18px)]">
+          <li class:list={['flex shrink-0 grow-0 basis-full snap-start', widths]}>
             <Card
               href={item.href}
               class:list={[
@@ -186,8 +212,6 @@ const hasHead = Boolean(eyebrow || heading || intro);
     const next = root.querySelector<HTMLButtonElement>('[data-carousel-next]');
     if (!track || !prev || !next) return;
 
-    root.querySelector<HTMLElement>('[data-carousel-controls]')?.removeAttribute('hidden');
-
     const cards = Array.from(track.children) as HTMLElement[];
     /* offsetLeft is relative to the nearest positioned ancestor, which is not
        necessarily the track — subtract the track's own offset. */
@@ -206,8 +230,12 @@ const hasHead = Boolean(eyebrow || heading || intro);
       if (target) track.scrollTo({ left: posOf(target), behavior });
     };
 
+    const controls = root.querySelector<HTMLElement>('[data-carousel-controls]');
+
     const sync = () => {
       const max = track.scrollWidth - track.clientWidth;
+      /* Nothing to scroll to — every card is already in view — so no arrows. */
+      if (controls) controls.hidden = max <= 1;
       prev.disabled = track.scrollLeft <= 1;
       next.disabled = track.scrollLeft >= max - 1;
     };
