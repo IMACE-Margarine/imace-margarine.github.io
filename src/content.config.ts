@@ -152,6 +152,18 @@ const carousel = z.object({
         .refine(altRequired, ALT_REQUIRED)
     )
     .min(1),
+  sources,
+});
+
+/* 12. BulletList — explanatory points as plain text on the band, for items too
+   long to sit in a carousel card. The same fields as a BoxGrid. */
+const bulletList = z.object({
+  tone: tone.default('cream'),
+  eyebrow: z.string().optional(),
+  heading: z.string().optional(),
+  intro: z.string().optional(), // markdown
+  items: z.array(titleBody).min(1),
+  sources,
 });
 
 /* 7. Quote — pull-quote band. `pending` is a real "not yet approved for
@@ -263,6 +275,7 @@ const block = z.discriminatedUnion('component', [
   z.object({ anchor: z.string().optional(), component: z.literal('CTANext'), props: ctaNext }),
   z.object({ anchor: z.string().optional(), component: z.literal('GlossaryList'), props: glossaryList }),
   z.object({ anchor: z.string().optional(), component: z.literal('Photo'), props: photoBox }),
+  z.object({ anchor: z.string().optional(), component: z.literal('BulletList'), props: bulletList }),
 ]);
 
 const pages = defineCollection({
