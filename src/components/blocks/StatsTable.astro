@@ -13,14 +13,15 @@ interface Props {
   colB: string;
   rows: { label: string; a: string; b: string }[];
   joined?: boolean;
+  joinedNext?: boolean;
   sources?: string[];
 }
 
-const { eyebrow, heading, colA, colB, rows, joined = false, sources } = Astro.props;
+const { eyebrow, heading, colA, colB, rows, joined = false, joinedNext = false, sources } = Astro.props;
 const hasHead = Boolean(eyebrow || heading);
 ---
 
-<section class:list={[BAND_X, 'w-full bg-paper', bandY(joined)]}>
+<section class:list={[BAND_X, 'w-full bg-paper', bandY(joined, joinedNext)]}>
   {
     hasHead && (
       <div class="mb-8.5 flex max-w-205 flex-col gap-3">

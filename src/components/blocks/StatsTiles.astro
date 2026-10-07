@@ -10,11 +10,12 @@ interface Props {
   heading?: string;
   tone?: Tone;
   joined?: boolean;
+  joinedNext?: boolean;
   tiles: { value: string; label: string }[];
   sources?: string[];
 }
 
-const { eyebrow, heading, tone = 'paper', joined = false, tiles, sources } = Astro.props;
+const { eyebrow, heading, tone = 'paper', joined = false, joinedNext = false, tiles, sources } = Astro.props;
 const hasHead = Boolean(eyebrow || heading);
 
 /* Only a real fraction gets the fraction feature. Noto Serif's `frac` fires on
@@ -23,7 +24,7 @@ const hasHead = Boolean(eyebrow || heading);
 const isFraction = (value: string) => /\d\/\d/.test(value);
 ---
 
-<section class:list={[BAND_X, 'w-full', bandY(joined), TONE[tone]]}>
+<section class:list={[BAND_X, 'w-full', bandY(joined, joinedNext), TONE[tone]]}>
   {
     hasHead && (
       <div class="mb-8.5 flex max-w-205 flex-col gap-3">

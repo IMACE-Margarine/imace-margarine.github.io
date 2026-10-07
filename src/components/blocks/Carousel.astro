@@ -30,6 +30,7 @@ interface Props {
   intro?: string;
   tone?: Tone;
   joined?: boolean;
+  joinedNext?: boolean;
   imageStyle?: 'bottom' | 'background';
   sources?: string[];
   items: {
@@ -42,7 +43,7 @@ interface Props {
   }[];
 }
 
-const { eyebrow, heading, intro, tone = 'sage', joined = false, imageStyle = 'bottom', items, sources } = Astro.props;
+const { eyebrow, heading, intro, tone = 'sage', joined = false, joinedNext = false, imageStyle = 'bottom', items, sources } = Astro.props;
 
 /* Cards per row at each breakpoint: 2, 3 and 4 as the screen widens, but never
    more than there are cards — three cards on a 1440px screen fill the row
@@ -75,7 +76,7 @@ const CARD_SIZES = [
 const hasHead = Boolean(eyebrow || heading || intro);
 ---
 
-<section class:list={[BAND_X, 'w-full', bandY(joined), TONE[tone]]} data-carousel>
+<section class:list={[BAND_X, 'w-full', bandY(joined, joinedNext), TONE[tone]]} data-carousel>
   {
     hasHead && (
       <div class="mb-7 flex flex-col gap-3.5">

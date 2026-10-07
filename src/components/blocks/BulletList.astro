@@ -15,6 +15,7 @@ import { BAND_X, bandY } from '../../lib/layout';
 interface Props {
   tone?: Tone;
   joined?: boolean;
+  joinedNext?: boolean;
   eyebrow?: string;
   heading?: string;
   intro?: string;
@@ -22,11 +23,11 @@ interface Props {
   sources?: string[];
 }
 
-const { tone = 'cream', joined = false, eyebrow, heading, intro, items, sources } = Astro.props;
+const { tone = 'cream', joined = false, joinedNext = false, eyebrow, heading, intro, items, sources } = Astro.props;
 const hasHead = Boolean(eyebrow || heading || intro);
 ---
 
-<section class:list={[BAND_X, 'w-full', bandY(joined), TONE[tone]]}>
+<section class:list={[BAND_X, 'w-full', bandY(joined, joinedNext), TONE[tone]]}>
   {
     hasHead && (
       <div class="mb-9 flex max-w-190 flex-col gap-3.5">

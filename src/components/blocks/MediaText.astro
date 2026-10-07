@@ -23,10 +23,11 @@ interface Props {
   reverse?: boolean;
   tone?: Tone;
   joined?: boolean;
+  joinedNext?: boolean;
   sources?: string[];
 }
 
-const { eyebrow, heading, body, photoLabel, photoSrc, photoAlt, timelineItems, reverse = false, tone = 'paper', joined = false, sources } =
+const { eyebrow, heading, body, photoLabel, photoSrc, photoAlt, timelineItems, reverse = false, tone = 'paper', joined = false, joinedNext = false, sources } =
   Astro.props;
 
 const hasPhoto = Boolean(photoLabel || photoSrc);
@@ -38,7 +39,7 @@ const year = onBold ? 'text-dandelion' : 'text-verdigris';
 const dot = tone === 'dandelion' ? 'bg-verdigris-ink' : 'bg-dandelion';
 ---
 
-<section class:list={[BAND_X, 'w-full', bandY(joined), TONE[tone]]}>
+<section class:list={[BAND_X, 'w-full', bandY(joined, joinedNext), TONE[tone]]}>
   <div class:list={['flex flex-wrap gap-8 md:gap-14', reverse && 'flex-row-reverse']}>
     <div class:list={['flex shrink grow basis-105 flex-col gap-4', both ? 'justify-start' : 'justify-center']}>
       {eyebrow && <Eyebrow text={eyebrow} />}

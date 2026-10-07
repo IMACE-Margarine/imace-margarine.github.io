@@ -12,13 +12,14 @@ interface Props {
   variant: 'section' | 'callout';
   tone: Tone;
   joined?: boolean;
+  joinedNext?: boolean;
   eyebrow?: string;
   heading?: string;
   body: string;
   sources?: string[];
 }
 
-const { variant, tone, joined = false, eyebrow, heading, body, sources } = Astro.props;
+const { variant, tone, joined = false, joinedNext = false, eyebrow, heading, body, sources } = Astro.props;
 const toned = TONE[tone];
 
 /* A section with no title of its own carries on from the block above — a plain
@@ -28,7 +29,7 @@ const continuation = variant === 'section' && !heading && !eyebrow;
 
 {
   variant === 'section' && (
-    <section class:list={[BAND_X, 'w-full', continuation ? 'py-10 md:py-14' : bandY(joined), toned]}>
+    <section class:list={[BAND_X, 'w-full', continuation ? 'py-10 md:py-14' : bandY(joined, joinedNext), toned]}>
       <div class="flex max-w-190 flex-col gap-4.5">
         {eyebrow && <Eyebrow text={eyebrow} />}
         {heading && <h2 class="font-serif text-h2">{heading}</h2>}
