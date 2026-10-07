@@ -15,7 +15,7 @@
     {
       "component": "Carousel",
       "props": {
-        "tone": "sage",
+        "tone": "verdigris",
         "eyebrow": "The Journey",
         "heading": "This is the story of how margarine travels from farm to fork.",
         "intro": "Every tub, bottle and block begins its journey in a field; sunflowers turning towards the sun across European plains, rapeseed blooming golden-yellow in spring, soy growing across Eastern Europe and the Americas. From these crops, plant oils are pressed, refined and blended with care to create the kitchen staple you know and love.",
@@ -46,6 +46,7 @@
     {
       "component": "MediaText",
       "props": {
+        "tone": "paper",
         "eyebrow": "A food with a story",
         "heading": "Margarine was invented in 1869 in response to a challenge. Napoleon III of France organised a competition seeking an affordable, nutritious spread for the French army and the working classes. The winner was Hippolyte Mège-Mouriès, a French chemist, whose recipe blended animal fat, skimmed milk and water. He named it 'margarine', from the Greek word margarites, meaning pearl, inspired by its pearly, lustrous appearance.",
         "body": "Over the 150 years that followed, margarine has evolved continuously, always guided by nutritional science and consumer needs.",
@@ -88,6 +89,7 @@
     {
       "component": "Carousel",
       "props": {
+        "tone": "verdigris",
         "eyebrow": "Explore",
         "heading": "Where would you like to start?",
         "items": [

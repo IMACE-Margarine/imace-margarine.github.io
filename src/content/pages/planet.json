@@ -26,7 +26,7 @@
         "sources": [
           "Sources: Liao et al., 2020"
         ],
-        "tone": "paper"
+        "tone": "verdigris"
       }
     },
     {
@@ -48,6 +48,7 @@
     {
       "component": "StatsTiles",
       "props": {
+        "tone": "sage",
         "tiles": [
           {
             "value": "Less than 1/3",
@@ -75,13 +76,13 @@
         "sources": [
           "Sources: Mekonnen MM and Hoekstra AY. A global assessment of the water footprint of farm animal products. Ecosystems. 2012;15(3):401-415. And Nilsson et al 2010, Corrado et al., 2019; De Laurentiis et al., 2019."
         ],
-        "tone": "cream"
+        "tone": "sage"
       }
     },
     {
       "component": "BulletList",
       "props": {
-        "tone": "sage",
+        "tone": "verdigris",
         "eyebrow": "Our Commitment",
         "heading": "Sustainable Sourcing: Our Commitment to the Planet",
         "intro": "The oils used in margarine are grown and traded across the globe and that reach comes with responsibility. The European margarine sector has and always will be committed to sourcing its raw ingredients in a way that protects the planet's ecosystems, supports fair treatment of workers and farming communities, and ensures the security of supply.",
@@ -111,6 +112,7 @@
     {
       "component": "MediaText",
       "props": {
+        "tone": "verdigris",
         "eyebrow": "An Honest Conversation",
         "heading": "Let’s talk about palm oil",
         "body": "Margarine does contain palm oil. It is used because it gives margarine its spreadable texture at room temperature without the need for partial hydrogenation.\n\nThe concern about deforestation is legitimate and is taken very seriously. The European margarine sector's position is clear: the answer to unsustainable palm oil is not less palm oil, it is certified sustainable palm oil. That is why the sector is committed to sourcing through the Round Table on Sustainable Palm Oil (RSPO), which sets strict requirements for:\n\nNo new deforestation — protecting High Conservation Value and High Carbon Stock areas.\n\nNo burning of land for clearance.\n\nFair treatment of workers and local communities.\n\nFull supply chain traceability.\n\nOngoing monitoring and certification renewal.",
@@ -132,14 +134,14 @@
         "sources": [
           "Sources: IMACE/Spread the Word 'Nieuwe teksten' | Round Table on Sustainable Palm Oil: www.rspo.org | Nilsson K et al. LCA 2010 (land use comparison) | IMACE/Spread the Word 'margarine is everyday green'"
         ],
-        "tone": "cream"
+        "tone": "verdigris"
       }
     },
     {
       "component": "Prose",
       "props": {
         "variant": "section",
-        "tone": "paper",
+        "tone": "cream",
         "heading": "Reducing Waste at Every Step",
         "body": "A product's environmental story does not end when it leaves the factory. Packaging, distribution and end-of-life waste are all part of the full picture, and the European margarine sector is committed to continuous improvement."
       }
@@ -163,7 +165,7 @@
             "body": "Foil or paper-wrapped blocks use minimal packaging material. Paper-based wrappers are renewable and compostable, and are increasingly replacing the foil wrappers of old."
           }
         ],
-        "tone": "sage"
+        "tone": "cream"
       }
     },
     {

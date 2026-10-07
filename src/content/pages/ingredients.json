@@ -15,7 +15,7 @@
     {
       "component": "Carousel",
       "props": {
-        "tone": "paper",
+        "tone": "verdigris",
         "eyebrow": "No Secrets",
         "heading": "Ten things in every tub",
         "items": [
@@ -65,6 +65,7 @@
     {
       "component": "Carousel",
       "props": {
+        "tone": "verdigris",
         "eyebrow": "Five Core Oils",
         "heading": "The Oils That Make Margarine",
         "intro": "As we know, margarine is made from a carefully selected blend of plant oils. By blending these oils with precision, margarine makers create the perfect combination of taste, texture, functionality and nutritional quality.",
@@ -95,6 +96,7 @@
     {
       "component": "MediaText",
       "props": {
+        "tone": "paper",
         "heading": "A tale of two plant oils",
         "body": "Rapeseed and sunflower seed are the heroes of this story. Not only do they provide essential nutritional benefits to margarine, these mighty European crops are also crucial to supporting sustainable farming in Europe.",
         "photoLabel": "close up of sunflower or rapeseed"
@@ -117,7 +119,7 @@
             "body": "With rapeseed widely grown across Europe, margarines containing rapeseed oil can be produced with a short and traceable supply chain. This matters for food security and supply chain resilience. The disruption caused to global sunflower oil supply by the conflict in Ukraine from 2022 highlighted the strategic importance of European sunflower production. Expanding cultivation across southern and eastern EU member states contributes to reducing dependence on imports and strengthening the EU's edible oil supply chain resilience."
           }
         ],
-        "tone": "sage"
+        "tone": "paper"
       }
     },
     {
@@ -147,13 +149,13 @@
             "body": "A decade later, EU Regulation 2019/649 set a legal maximum on trans fats. The margarine sector already met the regulatory standard before it even existed. In short, EU regulation locked in what voluntary action had already achieved."
           }
         ],
-        "tone": "cream"
+        "tone": "verdigris"
       }
     },
     {
       "component": "Carousel",
       "props": {
-        "tone": "paper",
+        "tone": "verdigris",
         "heading": "Processing for Good",
         "intro": "The story of modern margarine is, above all, a story of responsible innovation.\n\nToday, European margarine is produced in clean facilities, from European plant oils, using processes that are transparent, regulated at every step, and continuously being improved upon. The result is a safe and nutritious product with a fatty acid profile that is rich in unsaturated plant fats, low in saturated fat, virtually free from industrial trans fats, and fortified with vitamins.",
         "items": [
@@ -183,7 +185,7 @@
     {
       "component": "BulletList",
       "props": {
-        "tone": "sage",
+        "tone": "cream",
         "eyebrow": "A Common Misconception",
         "heading": "Is Natural Always Better?",
         "intro": "It’s understandable to think that natural automatically equals good, and that processed equals bad. However, it is important to remember that this is not always the case, as supported by scientific evidence. In fact, the comparison between margarine and butter is a good example of this!",
