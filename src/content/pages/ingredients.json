@@ -17,7 +17,7 @@
     {
       "component": "Carousel",
       "props": {
-        "tone": "verdigris",
+        "tone": "paper",
         "eyebrow": "No Secrets",
         "heading": "Ten things in every tub",
         "items": [
