@@ -177,7 +177,7 @@
     {
       "component": "Carousel",
       "props": {
-        "tone": "verdigris",
+        "tone": "paper",
         "heading": "Processing for Good",
         "intro": "The story of modern margarine is, above all, a story of responsible innovation.\n\nToday, European margarine is produced in clean facilities, from European plant oils, using processes that are transparent, regulated at every step, and continuously being improved upon. The result is a safe and nutritious product with a fatty acid profile that is rich in unsaturated plant fats, low in saturated fat, virtually free from industrial trans fats, and fortified with vitamins.",
         "items": [
@@ -207,7 +207,7 @@
     {
       "component": "BulletList",
       "props": {
-        "tone": "cream",
+        "tone": "verdigris",
         "eyebrow": "A Common Misconception",
         "heading": "Is Natural Always Better?",
         "intro": "It’s understandable to think that natural automatically equals good, and that processed equals bad. However, it is important to remember that this is not always the case, as supported by scientific evidence. In fact, the comparison between margarine and butter is a good example of this!",
