@@ -50,8 +50,10 @@ nothing in the repo points at it.
 Setting it up is a one-off, off the repo:
 
 1. Register a GitHub OAuth app (Settings → Developer Settings → OAuth Apps).
-   The **Authorization callback URL** must be `https://api.netlify.com/auth/done`;
-   the other fields can say anything.
+   The **Authorization callback URL** (GitHub's form may label it **Redirect
+   URIs**) must be exactly `https://api.netlify.com/auth/done`, with no trailing
+   slash. Leave wildcard matching and device flow off; neither is needed. The
+   other fields can say anything.
 2. In Netlify, under **Project configuration → Security → OAuth**, install the
    provider with that app's client ID and secret.
 3. Give each editor push access to `twlyp/imace-margarine`.
