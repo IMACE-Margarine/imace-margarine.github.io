@@ -134,6 +134,10 @@ const BLOCK_TYPES = [
       hint: 'Section is reading copy. Callout sets a fact apart from it ("Did you know?", a chef\'s note): a strong background, larger type, a rule down the side.',
     }),
     TONE,
+    select('accent', 'Panel colour', TONES, {
+      ...optional,
+      hint: 'Callout only. Shows it as a panel of this colour inside its Background, instead of a band of its own. Give it the same Background as the blocks around it and it becomes part of their section.',
+    }),
     EYEBROW,
     HEADING,
     md('body', 'Body'),

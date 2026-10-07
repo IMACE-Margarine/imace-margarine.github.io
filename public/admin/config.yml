@@ -129,6 +129,18 @@ collections:
                       - verdigris
                       - dandelion
                     hint: 'Neighbouring blocks with the same background read as one section, with no seam between them. Give two blocks the same one to group them.'
+                  - label: Panel colour
+                    name: accent
+                    widget: select
+                    options:
+                      - cream
+                      - sage
+                      - paper
+                      - dark
+                      - verdigris
+                      - dandelion
+                    required: false
+                    hint: 'Callout only. Shows it as a panel of this colour inside its Background, instead of a band of its own. Give it the same Background as the blocks around it and it becomes part of their section.'
                   - label: Eyebrow
                     name: eyebrow
                     widget: string

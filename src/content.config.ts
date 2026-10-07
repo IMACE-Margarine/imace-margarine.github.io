@@ -78,6 +78,7 @@ const hero = z
 const prose = z.object({
   variant: z.enum(['section', 'callout']),
   tone,
+  accent: tone.optional(),
   eyebrow: z.string().optional(),
   heading: z.string().optional(),
   body: z.string(), // markdown
