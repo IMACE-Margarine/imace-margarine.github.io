@@ -36,9 +36,13 @@ const opening = level === 1;
    not collapse to the flat-colour case meant for the Glossary. */
 const hasPhoto = Boolean(photoLabel || photoSrc);
 
-/* A photograph wants the screen; a flat colour does not — 88vh of plain
-   verdigris above a glossary is a lot of nothing to scroll past. */
-const height = !hasPhoto ? 'min-h-[52vh]' : opening ? 'min-h-[88vh]' : 'min-h-[62vh]';
+/* A photographic hero is a splash screen for its section: at least as tall as
+   the screen, and taller where the copy needs it (a phone, say), which is why
+   it is a minimum. `svh` is the small viewport, so a phone's collapsing address
+   bar cannot push the headline off the bottom. A flat colour is not a splash —
+   a full screen of plain verdigris above the glossary is a lot of nothing to
+   scroll past — so it stays short. */
+const height = hasPhoto ? 'min-h-svh' : 'min-h-[52vh]';
 ---
 
 <header
@@ -53,9 +57,12 @@ const height = !hasPhoto ? 'min-h-[52vh]' : opening ? 'min-h-[88vh]' : 'min-h-[6
   {/* The wordmark, standing in for a logo until one exists. */}
   {
     opening && (
-      <span class="absolute top-8 left-8 z-3 text-eyebrow tracking-[.22em] text-ecru/85 uppercase">
+      <a
+        href="/"
+        class="absolute top-8 left-6 z-3 text-eyebrow tracking-[.22em] text-ecru/85 uppercase no-underline hover:text-ecru focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-dandelion md:left-16"
+      >
         {site.hero.wordmark}
-      </span>
+      </a>
     )
   }
 
