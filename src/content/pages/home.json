@@ -60,9 +60,8 @@
       "component": "MediaText",
       "props": {
         "tone": "paper",
-        "eyebrow": "A food with a story",
-        "heading": "Margarine was invented in 1869 in response to a challenge. Napoleon III of France organised a competition seeking an affordable, nutritious spread for the French army and the working classes. The winner was Hippolyte Mège-Mouriès, a French chemist, whose recipe blended animal fat, skimmed milk and water. He named it 'margarine', from the Greek word margarites, meaning pearl, inspired by its pearly, lustrous appearance.",
-        "body": "Over the 150 years that followed, margarine has evolved continuously, always guided by nutritional science and consumer needs.",
+        "heading": "A food with a story",
+        "body": "Margarine was invented in 1869 in response to a challenge. Napoleon III of France organised a competition seeking an affordable, nutritious spread for the French army and the working classes. The winner was Hippolyte Mège-Mouriès, a French chemist, whose recipe blended animal fat, skimmed milk and water. He named it 'margarine', from the Greek word margarites, meaning pearl, inspired by its pearly, lustrous appearance.\n\nOver the 150 years that followed, margarine has evolved continuously, always guided by nutritional science and consumer needs.",
         "timelineItems": [
           {
             "year": "1869",
