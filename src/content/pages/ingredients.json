@@ -17,7 +17,7 @@
     {
       "component": "Carousel",
       "props": {
-        "tone": "paper",
+        "tone": "verdigris",
         "eyebrow": "No Secrets",
         "heading": "Ten things in every tub",
         "items": [
@@ -67,7 +67,7 @@
     {
       "component": "Carousel",
       "props": {
-        "tone": "verdigris",
+        "tone": "paper",
         "eyebrow": "Five Core Oils",
         "heading": "The Oils That Make Margarine",
         "intro": "As we know, margarine is made from a carefully selected blend of plant oils. By blending these oils with precision, margarine makers create the perfect combination of taste, texture, functionality and nutritional quality.",
@@ -109,7 +109,7 @@
     {
       "component": "MediaText",
       "props": {
-        "tone": "paper",
+        "tone": "verdigris",
         "heading": "A tale of two plant oils",
         "body": "Rapeseed and sunflower seed are the heroes of this story. Not only do they provide essential nutritional benefits to margarine, these mighty European crops are also crucial to supporting sustainable farming in Europe.",
         "photoLabel": "close up of sunflower or rapeseed",
@@ -134,7 +134,7 @@
             "body": "With rapeseed widely grown across Europe, margarines containing rapeseed oil can be produced with a short and traceable supply chain. This matters for food security and supply chain resilience. The disruption caused to global sunflower oil supply by the conflict in Ukraine from 2022 highlighted the strategic importance of European sunflower production. Expanding cultivation across southern and eastern EU member states contributes to reducing dependence on imports and strengthening the EU's edible oil supply chain resilience."
           }
         ],
-        "tone": "paper"
+        "tone": "verdigris"
       }
     },
     {
