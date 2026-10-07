@@ -108,7 +108,7 @@
   /* Body — Inter ........................................................... */
 
   /* .link — nav panel link */
-  --text-navlink: clamp(24px, 4vw, 38px);
+  --text-navlink: clamp(20px, 2.6vw, 28px);
   --text-navlink--line-height: 1.12;
   --text-navlink--font-weight: 600;
   --text-navlink--letter-spacing: -0.01em;

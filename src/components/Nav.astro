@@ -48,7 +48,7 @@ const current = Astro.url.pathname.replace(/\/$/, '') || '/';
     <div
       id="nav-panel"
       data-nav-panel
-      class="fixed inset-y-0 right-0 z-90 flex w-[min(480px,88vw)] translate-x-full flex-col overflow-y-auto bg-sage-tint px-11 pt-22 pb-10 shadow-[-30px_0_70px_rgba(0,0,0,.2)] transition-transform duration-300 group-data-open/nav:translate-x-0 motion-reduce:transition-none"
+      class="fixed inset-y-0 right-0 z-90 flex w-[min(480px,88vw)] translate-x-full flex-col overflow-y-auto bg-sage-tint px-11 pt-20 pb-8 shadow-[-30px_0_70px_rgba(0,0,0,.2)] transition-transform duration-300 group-data-open/nav:translate-x-0 motion-reduce:transition-none"
     >
       <button
         type="button"
@@ -67,7 +67,7 @@ const current = Astro.url.pathname.replace(/\/$/, '') || '/';
             <a
               href={link.href}
               aria-current={link.href === current ? 'page' : undefined}
-              class="flex items-center gap-4 border-b border-verdigris-ink/10 py-[15px] text-navlink text-verdigris-ink no-underline"
+              class="flex items-center gap-4 border-b border-verdigris-ink/10 py-3 text-navlink text-verdigris-ink no-underline"
             >
               <Mark variant="nav" hidden={link.href !== current} />
               {link.label}
