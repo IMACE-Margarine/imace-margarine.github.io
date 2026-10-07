@@ -158,9 +158,10 @@
       }
     },
     {
-      "component": "BoxGrid",
+      "component": "Carousel",
       "props": {
-        "heading": "Margarine packaging formats",
+        "tone": "verdigris",
+        "eyebrow": "Margarine packaging formats",
         "intro": "Margarine is sold in three main formats, each with its own packaging profile and recyclability.",
         "items": [
           {
@@ -175,13 +176,13 @@
             "title": "Blocks",
             "body": "Foil or paper-wrapped blocks use minimal packaging material. Paper-based wrappers are renewable and compostable, and are increasingly replacing the foil wrappers of old."
           }
-        ],
-        "tone": "verdigris"
+        ]
       }
     },
     {
       "component": "BoxGrid",
       "props": {
+        "tone": "verdigris",
         "items": [
           {
             "title": "Reducing food waste",
@@ -190,13 +191,17 @@
           {
             "title": "Efficient distribution",
             "body": "Dairy fat production requires intensive refrigeration from farm to retail, whereas margarine does not have the same energy requirements. This contributes to a lower overall carbon footprint across the distribution chain."
-          },
-          {
-            "title": "A sector committed to doing more",
-            "body": "The European margarine sector, through its member companies and IMACE, is committed to progress on sustainable packaging, waste reduction and circular economy principles. This means working towards fully recyclable, reusable or compostable packaging, increasing the use of recycled content, and reducing packaging weight and complexity wherever possible without compromising food safety."
           }
-        ],
-        "tone": "verdigris"
+        ]
+      }
+    },
+    {
+      "component": "Prose",
+      "props": {
+        "variant": "callout",
+        "tone": "dandelion",
+        "eyebrow": "A sector committed to doing more",
+        "body": "The European margarine sector, through its member companies and IMACE, is committed to progress on sustainable packaging, waste reduction and circular economy principles. This means working towards fully recyclable, reusable or compostable packaging, increasing the use of recycled content, and reducing packaging weight and complexity wherever possible without compromising food safety."
       }
     },
     {
