@@ -23,8 +23,9 @@
     },
     {
       "anchor": "margarine-as-a-food-ingredient",
-      "component": "BoxGrid",
+      "component": "BulletList",
       "props": {
+        "tone": "paper",
         "heading": "Margarine as a Food Ingredient",
         "intro": "Margarine fats are used across a wide range of industrial food categories. In each case, the fat is not just a nutritional component, it is a functional one, shaping the texture, structure, appearance and shelf life of the finished product.",
         "items": [
@@ -48,13 +49,13 @@
             "title": "Enriched breads and morning goods",
             "body": "A small addition of fat to bread dough improves crumb softness, extends shelf life and enhances eating quality. In brioche, milk bread, burger buns and other enriched doughs, margarine adds richness and a tender crumb. Its neutral flavour allows the bread's own character to come through clearly."
           }
-        ],
-        "tone": "paper"
+        ]
       }
     },
     {
-      "component": "BoxGrid",
+      "component": "Carousel",
       "props": {
+        "tone": "sage",
         "heading": "What Makes Industrial Margarine Work",
         "intro": "Understanding why margarine performs so well as an industrial ingredient requires a look at its physical properties. These are not accidental. They are the result of precise formulation, controlled crystallisation and decades of food science expertise.",
         "items": [
@@ -86,8 +87,7 @@
             "title": "Shelf life stability",
             "body": "Resistance to oxidation, rancidity and microbial growth. Industrial margarines are formulated for stability at relevant storage and production temperatures, contributing to the shelf life of finished products."
           }
-        ],
-        "tone": "sage"
+        ]
       }
     },
     {
@@ -104,8 +104,9 @@
       }
     },
     {
-      "component": "BoxGrid",
+      "component": "BulletList",
       "props": {
+        "tone": "paper",
         "heading": "Improving Your Products for Today's Market",
         "intro": "For food manufacturers across Europe, there is increasing pressure from regulation, retailers, consumers and their own sustainability commitments to reduce the environmental impact and improve the nutritional profile of their products, eliminate industrial trans fats, and develop credible plant-based offerings. Industrial margarine suppliers are a key partner in all three.",
         "items": [
@@ -125,8 +126,7 @@
             "title": "Halal and kosher compliance",
             "body": "Margarine-based fats are inherently suitable for halal and kosher certification, subject to the specific requirements of the certifying body. This makes them an important ingredient option for manufacturers supplying diverse consumer markets across Europe and globally."
           }
-        ],
-        "tone": "paper"
+        ]
       }
     },
     {
@@ -185,8 +185,9 @@
       }
     },
     {
-      "component": "BoxGrid",
+      "component": "BulletList",
       "props": {
+        "tone": "paper",
         "heading": "Functional Advantages for the Professional Kitchen",
         "intro": "Beyond its culinary performance, professional margarine offers a range of practical and operational advantages that are particularly relevant in a foodservice context.",
         "items": [
@@ -222,8 +223,7 @@
             "title": "No cholesterol",
             "body": "Margarine is cholesterol-free, relevant for health-conscious menu positioning and dietary preference communication."
           }
-        ],
-        "tone": "paper"
+        ]
       }
     },
     {

@@ -24,54 +24,61 @@
     {
       "component": "BoxGrid",
       "props": {
+        "tone": "sage",
         "heading": "Fats Explained",
         "intro": "Not all fats are equal. The type of fat you eat matters just as much as the amount. Understanding the difference between 'good' and 'bad' fats is the first step to making better dietary choices.",
         "items": [
           {
             "title": "Why we need fat",
             "body": "Fat is an essential part of a healthy diet. It provides energy, forms the structure of every cell membrane in our body, transports fat-soluble vitamins (A, D, E and K), supports brain and nervous system function, and makes food taste good. The World Health Organization recommends that adults limit total fat intake to 30% or less of their total daily energy intake to help prevent unhealthy weight gain."
+          }
+        ]
+      }
+    },
+    {
+      "component": "BulletList",
+      "props": {
+        "tone": "sage",
+        "heading": "The four types of fat",
+        "items": [
+          {
+            "title": "Polyunsaturated fats (PUFA)",
+            "body": "The best fats for cardiovascular health. Replacing saturated fats with polyunsaturated fats contributes to the maintenance of normal blood cholesterol levels and margarine may be an excellent source for polyunsaturated fats like omega-3 and omega 6."
           },
           {
-            "title": "The four types of fat",
-            "body": "",
-            "items": [
-              {
-                "title": "Polyunsaturated fats (PUFA)",
-                "body": "The best fats for cardiovascular health. Replacing saturated fats with polyunsaturated fats contributes to the maintenance of normal blood cholesterol levels and margarine may be an excellent source for polyunsaturated fats like omega-3 and omega 6."
-              },
-              {
-                "title": "Monounsaturated fats (MUFA)",
-                "body": "Replacing saturated fats with monounsaturated fats also contributes to healthy blood cholesterol levels. These fats are widely present in the plant oils used in margarine."
-              },
-              {
-                "title": "Saturated fats (SFA)",
-                "body": "A bad fat! Saturated fats raise LDL ('bad') cholesterol when consumed in excess. Leading health authorities recommend keeping saturated fat intake as low as possible. Soft margarines are often below 30% saturated fat, whereas butter contains around 63%."
-              },
-              {
-                "title": "Trans fats (TFA)",
-                "body": "Trans fats are to be avoided! Elevated LDL cholesterol is a known risk factor in lowering HDL cholesterol, which is a key marker for the development of cardiovascular disease. These fats were banned by EU regulations in 2019. However, trans fats from partially hydrogenation were removed from EU margarines many years before this. It is also important to note that butter contains between 2.6 % to 6.8 % of natural ruminant trans fats, which are just as harmful to heart health as industrial trans fats."
-              }
-            ]
+            "title": "Monounsaturated fats (MUFA)",
+            "body": "Replacing saturated fats with monounsaturated fats also contributes to healthy blood cholesterol levels. These fats are widely present in the plant oils used in margarine."
           },
           {
-            "title": "The essential fats",
-            "body": "There are two ‘essential’ fatty acids, which means the body cannot produce them and they must come from our diet. Both are found in the plant oils used to make margarine and both are forms of polyunsaturated fats.",
-            "items": [
-              {
-                "title": "Omega-3 (ALA)",
-                "body": "Alpha-linolenic acid (ALA), the plant-based omega-3 fatty acid, contributes to maintaining normal blood cholesterol levels, supports eye health and reduces inflammation. Rapeseed and linseed oil-based margarines provide an especially good source of ALA."
-              },
-              {
-                "title": "Omega-6 (LA)",
-                "body": "Linoleic acid (LA), the omega-6 fatty acid, is essential for normal growth and development and plays a key role in maintaining healthy blood cholesterol levels. Linoleic acid is found in abundance in sunflower and soybean oil. By blending oils containing both omega-3 and omega-6, margarine provides a daily source of these essential fatty acids."
-              }
-            ]
+            "title": "Saturated fats (SFA)",
+            "body": "A bad fat! Saturated fats raise LDL ('bad') cholesterol when consumed in excess. Leading health authorities recommend keeping saturated fat intake as low as possible. Soft margarines are often below 30% saturated fat, whereas butter contains around 63%."
+          },
+          {
+            "title": "Trans fats (TFA)",
+            "body": "Trans fats are to be avoided! Elevated LDL cholesterol is a known risk factor in lowering HDL cholesterol, which is a key marker for the development of cardiovascular disease. These fats were banned by EU regulations in 2019. However, trans fats from partially hydrogenation were removed from EU margarines many years before this. It is also important to note that butter contains between 2.6 % to 6.8 % of natural ruminant trans fats, which are just as harmful to heart health as industrial trans fats."
           }
         ],
         "sources": [
           "Murray Skeaff C. Ruminant TFA intake and consumption of dairy: a modelling exercise. Annex 8 (Table A8.1), in: Saturated fatty acid and trans-fatty acid intake for adults and children: WHO guideline. Geneva: World Health Organization; 2023 (Annex 8 begins at p. 111)."
-        ],
-        "tone": "sage"
+        ]
+      }
+    },
+    {
+      "component": "BoxGrid",
+      "props": {
+        "tone": "sage",
+        "heading": "The essential fats",
+        "intro": "There are two ‘essential’ fatty acids, which means the body cannot produce them and they must come from our diet. Both are found in the plant oils used to make margarine and both are forms of polyunsaturated fats.",
+        "items": [
+          {
+            "title": "Omega-3 (ALA)",
+            "body": "Alpha-linolenic acid (ALA), the plant-based omega-3 fatty acid, contributes to maintaining normal blood cholesterol levels, supports eye health and reduces inflammation. Rapeseed and linseed oil-based margarines provide an especially good source of ALA."
+          },
+          {
+            "title": "Omega-6 (LA)",
+            "body": "Linoleic acid (LA), the omega-6 fatty acid, is essential for normal growth and development and plays a key role in maintaining healthy blood cholesterol levels. Linoleic acid is found in abundance in sunflower and soybean oil. By blending oils containing both omega-3 and omega-6, margarine provides a daily source of these essential fatty acids."
+          }
+        ]
       }
     },
     {
@@ -110,8 +117,9 @@
       }
     },
     {
-      "component": "BoxGrid",
+      "component": "BulletList",
       "props": {
+        "tone": "sage",
         "heading": "What Science and Dietary Guidelines Say",
         "intro": "The nutritional case for margarine, specifically for replacing saturated animal fats with unsaturated plant-based fats, is strongly backed up by nutritional science.",
         "items": [
@@ -142,8 +150,7 @@
         ],
         "sources": [
           "Sources: IMACE/IFMA 'Nutritional recommendations' factsheet | WHO Healthy Diet fact sheet | EFSA NDA Panel | Voedingscentrum (NL) | NHS Eatwell Guide (UK) | Canada's Food Guide | Nordic Nutrition Recommendations"
-        ],
-        "tone": "sage"
+        ]
       }
     },
     {

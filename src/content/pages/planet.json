@@ -79,8 +79,9 @@
       }
     },
     {
-      "component": "BoxGrid",
+      "component": "BulletList",
       "props": {
+        "tone": "sage",
         "eyebrow": "Our Commitment",
         "heading": "Sustainable Sourcing: Our Commitment to the Planet",
         "intro": "The oils used in margarine are grown and traded across the globe and that reach comes with responsibility. The European margarine sector has and always will be committed to sourcing its raw ingredients in a way that protects the planet's ecosystems, supports fair treatment of workers and farming communities, and ensures the security of supply.",
@@ -104,8 +105,7 @@
         ],
         "sources": [
           "Source: Nilsson K et al. Comparative Life Cycle Assessment of margarine and butter consumed in the UK, Germany and France. International Journal of Life Cycle Assessment. 2010;15:916-926."
-        ],
-        "tone": "sage"
+        ]
       }
     },
     {
