@@ -100,10 +100,11 @@ const mediaText = z
     tone: tone.default('paper'),
     sources,
   })
-  /* Either column, never both. A photograph counts whether it is still a
-     direction or already a picture. */
-  .refine((v) => Boolean(v.photoLabel || v.photoSrc) !== Boolean(v.timelineItems), {
-    message: 'MediaText needs exactly one of a photograph or timelineItems',
+  /* At least one, or the second column is empty. Both is allowed: the photo
+     goes under the text and the timeline takes the second column. A photograph
+     counts whether it is still a direction or already a picture. */
+  .refine((v) => Boolean(v.photoLabel || v.photoSrc || v.timelineItems), {
+    message: 'MediaText needs a photograph, timelineItems, or both',
   })
   .refine(altRequired, ALT_REQUIRED);
 

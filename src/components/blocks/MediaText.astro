@@ -1,7 +1,10 @@
 ---
-/* 4. MediaText — text beside a photo, or beside a vertical timeline.
-   The presence of `timelineItems` is what switches the second column. Used once
-   in the site, for the history of margarine on the Home page. */
+/* 4. MediaText — text beside a photo, or beside a vertical timeline, or both.
+
+   With a photo, the photo is the second column. With a timeline, the timeline
+   is. With both — the history of margarine on the Home page — the timeline is
+   the second column and the photo goes under the text in the first, filling
+   whatever height the timeline leaves it, so the two columns end together. */
 import Eyebrow from '../ui/Eyebrow.astro';
 import PhotoSlot from '../ui/PhotoSlot.astro';
 import RichText from '../ui/RichText.astro';
@@ -25,47 +28,63 @@ interface Props {
 
 const { eyebrow, heading, body, photoLabel, photoSrc, photoAlt, timelineItems, reverse = false, tone = 'paper', joined = false, sources } =
   Astro.props;
+
+const hasPhoto = Boolean(photoLabel || photoSrc);
+const both = hasPhoto && Boolean(timelineItems);
+
+/* The timeline's year and rail take the colour the ground allows. */
+const onBold = tone === 'dark' || tone === 'verdigris';
+const year = onBold ? 'text-dandelion' : 'text-verdigris';
+const dot = tone === 'dandelion' ? 'bg-verdigris-ink' : 'bg-dandelion';
 ---
 
 <section class:list={[BAND_X, 'w-full', bandY(joined), TONE[tone]]}>
-  <div
-    class:list={[
-      'flex flex-wrap gap-8 md:gap-14',
-      reverse && 'flex-row-reverse',
-    ]}
-  >
-    <div class="flex shrink grow basis-105 flex-col justify-center gap-4">
+  <div class:list={['flex flex-wrap gap-8 md:gap-14', reverse && 'flex-row-reverse']}>
+    <div class:list={['flex shrink grow basis-105 flex-col gap-4', both ? 'justify-start' : 'justify-center']}>
       {eyebrow && <Eyebrow text={eyebrow} />}
       <h2 class="font-serif text-h2">{heading}</h2>
       <RichText content={body} class="text-mt opacity-90" />
       <Sources sources={sources} {tone} class="mt-1" />
+      {
+        both && (
+          <div class="relative mt-2 aspect-4/3 w-full overflow-hidden rounded-[20px] md:aspect-auto md:min-h-72 md:grow">
+            <PhotoSlot
+              variant="bleed"
+              label={photoLabel}
+              src={photoSrc}
+              alt={photoAlt}
+              scrim={false}
+              sizes="(min-width: 768px) 50vw, 100vw"
+              lazy
+            />
+          </div>
+        )
+      }
     </div>
 
     <div class="min-w-75 shrink grow basis-105">
       {
         timelineItems ? (
-          <ol class="flex flex-col gap-5.5 border-l-2 border-verdigris-ink/14 pl-6.5">
+          <ol class="flex flex-col gap-4 border-l-2 border-current/20 pl-6.5">
             {timelineItems.map((item) => (
               <li>
                 {/* verdigris, not the export's gold-deep, which reads 2.01:1
-                    on this band. See open question 8. */}
-                <div class="relative font-serif text-[20px]/none font-bold text-verdigris">
+                    on a pale band; dandelion where the band is dark. */}
+                <div class:list={['relative font-serif text-[18px]/none font-bold', year]}>
                   {/* Sits on the rail: half the 9px dot, plus the 26px inset
                       and the 2px border. */}
                   <span
                     aria-hidden="true"
-                    class="absolute top-[5px] -left-[32.5px] h-[9px] w-[9px] rounded-full bg-dandelion"
+                    class:list={['absolute top-[4px] -left-[32.5px] h-[9px] w-[9px] rounded-full', dot]}
                   />
                   {item.year}
                 </div>
-                <p class="mt-1 text-note opacity-88">{item.text}</p>
+                <p class="mt-1 text-[13.5px]/[1.5] opacity-90">{item.text}</p>
               </li>
             ))}
           </ol>
         ) : (
-          (photoLabel || photoSrc) && (
-            <PhotoSlot label={photoLabel} src={photoSrc} alt={photoAlt} />
-          )
+          hasPhoto && <PhotoSlot label={photoLabel} src={photoSrc} alt={photoAlt} />
         )
       }
     </div>

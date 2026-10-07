@@ -154,10 +154,10 @@ const BLOCK_TYPES = [
       SOURCES,
     ],
     [
-      'Fill in a photograph or a Timeline, never both — the block is either text',
-      'beside a photograph or text beside a timeline. A photo direction counts as',
-      'a photograph. Decap cannot hide one when the other is filled, so filling',
-      'both, or neither, fails the build rather than showing an error here.',
+      'Fill in a photograph, a Timeline, or both. With a photograph, the block is',
+      'text beside it; with a Timeline, text beside that; with both, the',
+      'photograph goes under the text and the Timeline takes the second column.',
+      'A photo direction counts as a photograph. Filling neither fails the build.',
       'See docs/open-questions.md.',
     ]
   ),

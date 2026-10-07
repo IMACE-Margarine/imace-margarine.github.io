@@ -84,7 +84,7 @@ const PAIRS = [
   ['source footnote', 'verdigris-ink', 'paper', 0.7],
   ['source footnote', 'verdigris-ink', 'sage-tint', 0.7],
   ['source footnote', 'verdigris-ink', 'ecru', 0.7],
-  ['timeline text', 'verdigris-ink', 'paper', 0.88],
+  ['timeline text', 'verdigris-ink', 'paper', 0.9],
   // Dark bands.
   ['footer blurb', 'ecru', 'verdigris-ink', 0.7],
   ['footer link', 'ecru', 'verdigris-ink', 0.8],
