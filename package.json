@@ -15,6 +15,7 @@
     "verify:copy": "node scripts/verify-copy.mjs",
     "extract:wireframe": "node scripts/extract-wireframe.mjs",
     "check": "pnpm build && pnpm verify:copy && pnpm verify:cms && pnpm qa",
+    "photo": "node scripts/prepare-photo.mjs",
     "cms:bundle": "node scripts/cms-bundle.mjs",
     "cms:config": "node scripts/cms-config.mjs",
     "verify:cms": "node scripts/verify-cms.mjs",
