@@ -16,8 +16,10 @@
  *
  * Designer instructions are not copy and are excluded by the extractor: the
  * bracketed notes, "Scroll down to…" markers, page banners and the document
- * preamble. Photo directions are checked too, since they reach the page as the
- * caption naming the shot each placeholder stands in for.
+ * preamble. Photo directions are checked too, against the content files: they
+ * reach the page as the caption naming the shot a placeholder stands in for,
+ * and leave it when the photograph arrives, so the rendered page is not held to
+ * them.
  */
 
 import { readFileSync, readdirSync, existsSync } from 'node:fs';
@@ -98,9 +100,19 @@ for (const page of wireframe.pages) {
       sec.heading,
       ...sec.body,
       ...sec.sources,
-      sec.photo,
       ...sec.items.flatMap((i) => [i.title, ...i.body]),
     ].filter(Boolean);
+
+    /* A photo direction is the designer's brief for a photograph, not copy: it
+       reaches the page only as a placeholder's caption, and goes the moment the
+       photograph arrives. So it is held to the content files, where it stays as
+       the record of what the slot is for, and not to the rendered page. */
+    if (sec.photo) {
+      checked++;
+      if (!hay.includes(flatten(applyCopyFixes(sec.photo)))) {
+        missing.push({ page: page.id, index, text: sec.photo, where: 'content (photo direction)' });
+      }
+    }
 
     for (const raw of strings) {
       checked++;
