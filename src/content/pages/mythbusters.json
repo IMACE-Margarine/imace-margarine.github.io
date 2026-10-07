@@ -190,7 +190,39 @@
         "variant": "section",
         "tone": "paper",
         "heading": "Does margarine really lower cholesterol?",
-        "body": "Yes, in plant sterol enriched margarines and a n EU-authorised health claim is available under a stricter evidentiary standard — Article 14 of Regulation (EC) 1924/2006, which covers claims on disease risk reduction. This is the most demanding category of claim in EU food law, reserved for products with robust clinical evidence:\n\nAUTHORISED CLAIM \"Plant sterols have been shown to lower/reduce blood cholesterol. High cholesterol is a risk factor in the development of coronary heart disease.\"\n\nRegulation (EC) 983/2009 and Regulation (EU) 686/2014 — Article 14 disease risk reduction claim. Assessed and authorised by EFSA. | Condition: the food must provide a daily intake of 1.5-3g plant sterols/stanols. The claim must be accompanied by a statement that the beneficial effect is obtained with a daily intake of 1.5-3g plant sterols, and that the product is intended for people who want to lower their blood cholesterol.\n\nThis claim is significant not only for its clinical content but for what it represents: it is one of very few disease risk reduction claims authorised for any food product in the EU. It reflects decades of clinical research and a rigorous EFSA review process. For consumers with raised LDL cholesterol, it offers a clear, evidence-backed option within their everyday diet.\n\n### For website visitors:\n\nLook for the EFSA-authorised claim on pack when choosing a plant sterol-enriched spread. The claim, the required daily amount (1.5-3g plant sterols) and the target group (people who want to lower their blood cholesterol) must all appear on the label. See Pillar 3 (Everyday Healthy) for full guidance on how to use these products effectively.\n\nRegulatory basis: EU Regulation (EC) 1924/2006 on nutrition and health claims (Annex: nutrition claims; Article 14: disease risk reduction claims). | Regulation (EC) 983/2009 and Regulation (EU) 686/2014: plant sterol/stanol health claim conditions. | EFSA NDA Panel opinions on plant sterols, omega-3 and unsaturated fat claims."
+        "body": "Yes, in plant sterol enriched margarines and a n EU-authorised health claim is available under a stricter evidentiary standard — Article 14 of Regulation (EC) 1924/2006, which covers claims on disease risk reduction. This is the most demanding category of claim in EU food law, reserved for products with robust clinical evidence:"
+      }
+    },
+    {
+      "component": "Prose",
+      "props": {
+        "variant": "callout",
+        "tone": "dandelion",
+        "eyebrow": "AUTHORISED CLAIM",
+        "body": "\"Plant sterols have been shown to lower/reduce blood cholesterol. High cholesterol is a risk factor in the development of coronary heart disease.\"",
+        "sources": [
+          "Regulation (EC) 983/2009 and Regulation (EU) 686/2014 — Article 14 disease risk reduction claim. Assessed and authorised by EFSA. | Condition: the food must provide a daily intake of 1.5-3g plant sterols/stanols. The claim must be accompanied by a statement that the beneficial effect is obtained with a daily intake of 1.5-3g plant sterols, and that the product is intended for people who want to lower their blood cholesterol."
+        ]
+      }
+    },
+    {
+      "component": "Prose",
+      "props": {
+        "variant": "section",
+        "tone": "paper",
+        "body": "This claim is significant not only for its clinical content but for what it represents: it is one of very few disease risk reduction claims authorised for any food product in the EU. It reflects decades of clinical research and a rigorous EFSA review process. For consumers with raised LDL cholesterol, it offers a clear, evidence-backed option within their everyday diet."
+      }
+    },
+    {
+      "component": "Prose",
+      "props": {
+        "variant": "callout",
+        "tone": "dandelion",
+        "eyebrow": "For website visitors:",
+        "body": "Look for the EFSA-authorised claim on pack when choosing a plant sterol-enriched spread. The claim, the required daily amount (1.5-3g plant sterols) and the target group (people who want to lower their blood cholesterol) must all appear on the label. See Pillar 3 (Everyday Healthy) for full guidance on how to use these products effectively.",
+        "sources": [
+          "Regulatory basis: EU Regulation (EC) 1924/2006 on nutrition and health claims (Annex: nutrition claims; Article 14: disease risk reduction claims). | Regulation (EC) 983/2009 and Regulation (EU) 686/2014: plant sterol/stanol health claim conditions. | EFSA NDA Panel opinions on plant sterols, omega-3 and unsaturated fat claims."
+        ]
       }
     },
     {
