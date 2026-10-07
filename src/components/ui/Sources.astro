@@ -5,20 +5,32 @@
    page — but set as a quiet footnote rather than another paragraph of body
    copy, which is how they read in the source.
 
-   At 11px they sit at 70% rather than the 55% they started at: 55% is 3.2:1
-   against every band on the site, and small text needs 4.5:1. `pnpm qa`
-   computes it. */
+   At 11px they need 4.5:1, and how much of the text colour that takes depends
+   on the ground: 70% on the pale bands, but light type on verdigris needs 90%.
+   `pnpm qa` computes each. */
+import type { Tone } from '../../lib/tokens';
+
 interface Props {
   sources?: string[];
+  tone?: Tone;
   class?: string;
 }
 
-const { sources, class: className } = Astro.props;
+const MUTED = {
+  cream: 'opacity-70',
+  sage: 'opacity-70',
+  paper: 'opacity-70',
+  dark: 'opacity-70',
+  verdigris: 'opacity-90',
+  dandelion: 'opacity-80',
+} satisfies Record<Tone, string>;
+
+const { sources, tone = 'cream', class: className } = Astro.props;
 ---
 
 {
   sources?.length ? (
-    <div class:list={['flex flex-col gap-1 text-micro leading-[1.5] normal-case opacity-70', className]}>
+    <div class:list={['flex flex-col gap-1 text-micro leading-[1.5] normal-case', MUTED[tone], className]}>
       {sources.map((line) => (
         <p>{line}</p>
       ))}

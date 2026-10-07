@@ -126,6 +126,9 @@ collections:
                       - sage
                       - paper
                       - dark
+                      - verdigris
+                      - dandelion
+                    hint: 'Neighbouring blocks with the same background read as one section, with no seam between them. Give two blocks the same one to group them.'
                   - label: Eyebrow
                     name: eyebrow
                     widget: string
@@ -166,6 +169,18 @@ collections:
                 name: props
                 widget: object
                 fields:
+                  - label: Background
+                    name: tone
+                    widget: select
+                    options:
+                      - cream
+                      - sage
+                      - paper
+                      - dark
+                      - verdigris
+                      - dandelion
+                    required: false
+                    hint: 'Neighbouring blocks with the same background read as one section, with no seam between them. Give two blocks the same one to group them.'
                   - label: Eyebrow
                     name: eyebrow
                     widget: string
@@ -238,6 +253,10 @@ collections:
                       - sage
                       - paper
                       - dark
+                      - verdigris
+                      - dandelion
+                    required: false
+                    hint: 'Neighbouring blocks with the same background read as one section, with no seam between them. Give two blocks the same one to group them.'
                   - label: Eyebrow
                     name: eyebrow
                     widget: string
@@ -297,6 +316,18 @@ collections:
                 name: props
                 widget: object
                 fields:
+                  - label: Background
+                    name: tone
+                    widget: select
+                    options:
+                      - cream
+                      - sage
+                      - paper
+                      - dark
+                      - verdigris
+                      - dandelion
+                    required: false
+                    hint: 'Neighbouring blocks with the same background read as one section, with no seam between them. Give two blocks the same one to group them.'
                   - label: Eyebrow
                     name: eyebrow
                     widget: string
@@ -416,6 +447,18 @@ collections:
                 name: props
                 widget: object
                 fields:
+                  - label: Background
+                    name: tone
+                    widget: select
+                    options:
+                      - cream
+                      - sage
+                      - paper
+                      - dark
+                      - verdigris
+                      - dandelion
+                    required: false
+                    hint: 'Neighbouring blocks with the same background read as one section, with no seam between them. Give two blocks the same one to group them.'
                   - label: Eyebrow
                     name: eyebrow
                     widget: string

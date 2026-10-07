@@ -4,30 +4,31 @@
 import Eyebrow from '../ui/Eyebrow.astro';
 import RichText from '../ui/RichText.astro';
 import Sources from '../ui/Sources.astro';
-import { TONE } from '../../lib/tokens';
-import { BAND_X } from '../../lib/layout';
+import { TONE, type Tone } from '../../lib/tokens';
+import { BAND_X, bandY } from '../../lib/layout';
 
 interface Props {
   variant: 'section' | 'card' | 'callout';
-  tone: 'cream' | 'sage' | 'paper' | 'dark';
+  tone: Tone;
+  joined?: boolean;
   eyebrow?: string;
   heading?: string;
   body: string;
   sources?: string[];
 }
 
-const { variant, tone, eyebrow, heading, body, sources } = Astro.props;
+const { variant, tone, joined = false, eyebrow, heading, body, sources } = Astro.props;
 const toned = TONE[tone];
 ---
 
 {
   variant === 'section' && (
-    <section class:list={[BAND_X, 'w-full py-14 md:py-22', toned]}>
+    <section class:list={[BAND_X, 'w-full', bandY(joined), toned]}>
       <div class="flex max-w-190 flex-col gap-4.5">
         {eyebrow && <Eyebrow text={eyebrow} />}
         {heading && <h2 class="font-serif text-h2">{heading}</h2>}
         <RichText content={body} class="text-body opacity-92" />
-        <Sources sources={sources} class="mt-2" />
+        <Sources sources={sources} {tone} class="mt-2" />
       </div>
     </section>
   )
@@ -45,7 +46,7 @@ const toned = TONE[tone];
         {eyebrow && <Eyebrow text={eyebrow} />}
         {heading && <h2 class="font-serif text-h2">{heading}</h2>}
         <RichText content={body} class="text-body opacity-92" />
-        <Sources sources={sources} class="mt-2" />
+        <Sources sources={sources} {tone} class="mt-2" />
       </div>
     </div>
   )
@@ -63,7 +64,7 @@ const toned = TONE[tone];
         {eyebrow && <Eyebrow text={eyebrow} />}
         {heading && <h2 class="font-serif text-h2">{heading}</h2>}
         <RichText content={body} class="text-body opacity-92" />
-        <Sources sources={sources} class="mt-2" />
+        <Sources sources={sources} {tone} class="mt-2" />
       </div>
     </div>
   )

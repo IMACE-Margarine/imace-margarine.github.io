@@ -12,20 +12,23 @@
 import Eyebrow from '../ui/Eyebrow.astro';
 import RichText from '../ui/RichText.astro';
 import { site } from '../../lib/site';
-import { BAND_X } from '../../lib/layout';
+import { BAND_X, bandY } from '../../lib/layout';
+import { CARD_SURFACE, TONE, type Tone } from '../../lib/tokens';
 
 interface Props {
   eyebrow?: string;
   heading?: string;
   intro?: string;
+  tone?: Tone;
+  joined?: boolean;
   items: { title: string; body: string; href?: string }[];
 }
 
-const { eyebrow, heading, intro, items } = Astro.props;
+const { eyebrow, heading, intro, tone = 'sage', joined = false, items } = Astro.props;
 const hasHead = Boolean(eyebrow || heading || intro);
 ---
 
-<section class:list={[BAND_X, 'w-full bg-sage-tint py-14 md:py-20']} data-carousel>
+<section class:list={[BAND_X, 'w-full', bandY(joined), TONE[tone]]} data-carousel>
   {
     hasHead && (
       <div class="mb-7 flex flex-col gap-3.5">
@@ -52,7 +55,8 @@ const hasHead = Boolean(eyebrow || heading || intro);
             <Card
               href={item.href}
               class:list={[
-                'flex w-full flex-col gap-2.5 rounded-2xl bg-paper px-8.5 py-8 shadow-[0_1px_0_rgba(44,51,29,.14)]',
+                'flex w-full flex-col gap-2.5 rounded-2xl px-8.5 py-8 text-verdigris-ink shadow-[0_1px_0_rgba(44,51,29,.14)]',
+                CARD_SURFACE[tone],
                 item.href &&
                   'transition-shadow hover:shadow-[0_2px_0_rgba(44,51,29,.28)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-verdigris motion-reduce:transition-none',
               ]}
@@ -96,7 +100,7 @@ const hasHead = Boolean(eyebrow || heading || intro);
       type="button"
       data-carousel-prev
       aria-label={site.carousel.previousLabel}
-      class="cursor-pointer p-2 text-verdigris-ink opacity-55 transition-opacity hover:opacity-100 disabled:cursor-default disabled:opacity-20 motion-reduce:transition-none"
+      class="cursor-pointer p-2 opacity-70 transition-opacity hover:opacity-100 disabled:cursor-default disabled:opacity-20 motion-reduce:transition-none"
     >
       <svg width="26" height="20" viewBox="0 0 26 20" fill="none" aria-hidden="true">
         <path d="M12 3L4 10L12 17" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path>
@@ -106,7 +110,7 @@ const hasHead = Boolean(eyebrow || heading || intro);
       type="button"
       data-carousel-next
       aria-label={site.carousel.nextLabel}
-      class="cursor-pointer p-2 text-verdigris-ink opacity-55 transition-opacity hover:opacity-100 disabled:cursor-default disabled:opacity-20 motion-reduce:transition-none"
+      class="cursor-pointer p-2 opacity-70 transition-opacity hover:opacity-100 disabled:cursor-default disabled:opacity-20 motion-reduce:transition-none"
     >
       <svg width="26" height="20" viewBox="0 0 26 20" fill="none" aria-hidden="true">
         <path d="M14 3L22 10L14 17" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path>

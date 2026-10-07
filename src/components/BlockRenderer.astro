@@ -7,7 +7,13 @@
    A block carrying an `anchor` gets a zero-height target rendered just before
    it, so in-page links can point at any block without every component having to
    accept an id. scroll-mt clears the fixed nav toggle, which would otherwise
-   sit on top of whatever you just jumped to. */
+   sit on top of whatever you just jumped to.
+
+   A band whose tone matches the band above it belongs to the same section, so
+   it is rendered `joined`: no seam, no second helping of top padding. This is
+   how a case study — the oils, palm oil — reads as one thing though it is built
+   from several blocks. It is purely a function of the content's tones: to
+   group two blocks, give them the same one. */
 import type { CollectionEntry } from 'astro:content';
 import Hero from './blocks/Hero.astro';
 import Prose from './blocks/Prose.astro';
@@ -26,20 +32,30 @@ interface Props {
 }
 
 const { blocks } = Astro.props;
+
+/* Blocks that carry no tone of their own, and the one they are painted with. */
+const FIXED_TONE = { StatsTable: 'paper', Quote: 'dark' } as const;
+const toneOf = (block: Props['blocks'][number]) =>
+  'tone' in block.props ? block.props.tone : FIXED_TONE[block.component as keyof typeof FIXED_TONE];
+
+const joined = (index: number) => {
+  const tone = toneOf(blocks[index]);
+  return Boolean(tone) && index > 0 && toneOf(blocks[index - 1]) === tone;
+};
 ---
 
 {
-  blocks.map((block) => (
+  blocks.map((block, index) => (
     <>
       {block.anchor && <div id={block.anchor} class="scroll-mt-24" />}
       {block.component === 'Hero' && <Hero {...block.props} />}
-      {block.component === 'Prose' && <Prose {...block.props} />}
-      {block.component === 'MediaText' && <MediaText {...block.props} />}
-      {block.component === 'BoxGrid' && <BoxGrid {...block.props} />}
-      {block.component === 'Carousel' && <Carousel {...block.props} />}
+      {block.component === 'Prose' && <Prose {...block.props} joined={joined(index)} />}
+      {block.component === 'MediaText' && <MediaText {...block.props} joined={joined(index)} />}
+      {block.component === 'BoxGrid' && <BoxGrid {...block.props} joined={joined(index)} />}
+      {block.component === 'Carousel' && <Carousel {...block.props} joined={joined(index)} />}
       {block.component === 'Quote' && <Quote {...block.props} />}
-      {block.component === 'StatsTable' && <StatsTable {...block.props} />}
-      {block.component === 'StatsTiles' && <StatsTiles {...block.props} />}
+      {block.component === 'StatsTable' && <StatsTable {...block.props} joined={joined(index)} />}
+      {block.component === 'StatsTiles' && <StatsTiles {...block.props} joined={joined(index)} />}
       {block.component === 'AudienceChooser' && <AudienceChooser {...block.props} />}
       {block.component === 'CTANext' && <CTANext {...block.props} />}
       {block.component === 'GlossaryList' && <GlossaryList {...block.props} />}

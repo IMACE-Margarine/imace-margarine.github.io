@@ -1,5 +1,6 @@
 import { defineCollection, z } from 'astro:content';
 import { glob } from 'astro/loaders';
+import { TONES } from './lib/tokens';
 
 /* ---------------------------------------------------------------------------
    Content schemas.
@@ -61,6 +62,12 @@ const altRequired = (v: { photoSrc?: string; photoAlt?: string }) =>
   !v.photoSrc || Boolean(v.photoAlt);
 const ALT_REQUIRED = { message: 'A photograph needs alt text: set photoAlt' };
 
+/* The band behind a block: a pale neutral, or one of the bold grounds the client
+   asked for. The list lives in src/lib/tokens.ts beside the classes it maps to,
+   and scripts/cms-config.mjs repeats it for the editor's dropdown — verify:cms
+   fails if the two disagree. */
+const tone = z.enum(TONES);
+
 /* 2. Hero — full-bleed page header, at the top of every page and once
    mid-page. `level` is the heading it renders: a page has one h1, so the
    Professional Kitchens band the wireframe asks for (para 463) takes an h2.
@@ -80,7 +87,7 @@ const hero = z
    `dark` is part of the tone scale in components.md but unused in the export. */
 const prose = z.object({
   variant: z.enum(['section', 'card', 'callout']),
-  tone: z.enum(['cream', 'sage', 'paper', 'dark']),
+  tone,
   eyebrow: z.string().optional(),
   heading: z.string().optional(),
   body: z.string(), // markdown
@@ -100,6 +107,7 @@ const mediaText = z
     ...photo,
     timelineItems: z.array(timelineItem).min(1).optional(),
     reverse: z.boolean().default(false),
+    tone: tone.default('paper'),
     sources,
   })
   /* Either column, never both. A photograph counts whether it is still a
@@ -117,7 +125,7 @@ const mediaText = z
    Carrying the tone means a grid that belongs to the section above it can share
    that section's background, and two grids in a row never share one. */
 const boxGrid = z.object({
-  tone: z.enum(['cream', 'sage', 'paper', 'dark']).default('cream'),
+  tone: tone.default('cream'),
   eyebrow: z.string().optional(),
   heading: z.string().optional(),
   intro: z.string().optional(), // markdown
@@ -129,6 +137,7 @@ const boxGrid = z.object({
    An item with an `href` is a link: the Home page's cards are the site's own
    navigation, and a card that describes a page should go to it. */
 const carousel = z.object({
+  tone: tone.default('sage'),
   eyebrow: z.string().optional(),
   heading: z.string().optional(),
   intro: z.string().optional(), // markdown
@@ -168,6 +177,7 @@ const statsTable = z.object({
 });
 
 const statsTiles = z.object({
+  tone: tone.default('paper'),
   eyebrow: z.string().optional(),
   heading: z.string().optional(),
   tiles: z.array(z.object({ value: z.string(), label: z.string() })).min(1),

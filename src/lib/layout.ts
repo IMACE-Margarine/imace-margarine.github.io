@@ -9,3 +9,9 @@ export const BAND_X = 'px-6 md:px-16';
 
 /** Vertical rhythm for a standard content band (the export's 88px). */
 export const BAND_Y = 'py-14 md:py-22';
+
+/** Vertical padding of a band. A band that shares its tone with the one above
+    is part of the same section: it drops its top padding so the two read as
+    one continuous ground, not as two sections that happen to match. */
+export const bandY = (joined = false) =>
+  joined ? 'pt-0 pb-14 md:pb-22' : 'py-14 md:py-22';

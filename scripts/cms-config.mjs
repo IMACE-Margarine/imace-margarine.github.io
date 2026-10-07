@@ -25,6 +25,7 @@ import { writeFileSync, mkdirSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { stringify } from './cms-yaml.mjs';
+import { TONES } from '../src/lib/tokens.ts';
 
 const here = dirname(fileURLToPath(import.meta.url));
 const root = join(here, '..');
@@ -64,7 +65,12 @@ const SOURCES = stringList('sources', 'Sources', 'Citation line', {
   ...optional,
   hint: 'Printed small and muted under the block. One line per citation.',
 });
-const TONE = select('tone', 'Background', ['cream', 'sage', 'paper', 'dark']);
+/* The list comes from src/lib/tokens.ts, the one place it is written down, so
+   a tone added there appears in the dropdown without a second edit here. */
+const TONE_HINT =
+  'Neighbouring blocks with the same background read as one section, with no seam between them. Give two blocks the same one to group them.';
+const TONE = select('tone', 'Background', TONES, { hint: TONE_HINT });
+const TONE_OPTIONAL = select('tone', 'Background', TONES, { ...optional, hint: TONE_HINT });
 
 const TITLE_BODY = [str('title', 'Title'), md('body', 'Body')];
 
@@ -136,6 +142,7 @@ const BLOCK_TYPES = [
     'MediaText',
     '{{fields.props.heading}}',
     [
+      TONE_OPTIONAL,
       EYEBROW,
       str('heading', 'Heading'),
       md('body', 'Body'),
@@ -154,7 +161,7 @@ const BLOCK_TYPES = [
   ),
 
   blockType('BoxGrid', '{{fields.props.heading}}', [
-    TONE,
+    TONE_OPTIONAL,
     EYEBROW,
     HEADING,
     md('intro', 'Intro', optional),
@@ -174,6 +181,7 @@ const BLOCK_TYPES = [
   ]),
 
   blockType('Carousel', '{{fields.props.heading}}', [
+    TONE_OPTIONAL,
     EYEBROW,
     HEADING,
     md('intro', 'Intro', optional),
@@ -203,6 +211,7 @@ const BLOCK_TYPES = [
   ]),
 
   blockType('StatsTiles', 'Figure tiles', [
+    TONE_OPTIONAL,
     EYEBROW,
     HEADING,
     list('tiles', 'Tiles', [str('value', 'Figure'), text('label', 'Label')], {
