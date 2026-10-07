@@ -69,7 +69,12 @@ const rendered = existsSync(distDir)
         .filter((f) => String(f).endsWith('.html'))
         .map((f) => readFileSync(join(distDir, String(f)), 'utf8'))
         .join('\n')
-        /* Compare on text, not markup. */
+        /* Compare on text, not markup. Attribute values go first: a value may
+           hold a ">" — RichText's Tailwind classes do ("[&>*+*]:mt-4") — and
+           stripping tags up to the first ">" would leave class-name debris
+           between two adjacent elements, breaking a paragraph that a layout
+           splits across them (a callout's label and its body). */
+        .replace(/\s[\w:-]+="[^"]*"/g, '')
         .replace(/<[^>]+>/g, ' ')
         /* Decode entities generally: the renderer emits numeric forms such as
            &#x26; as well as named ones, and a partial decoder silently turns a
