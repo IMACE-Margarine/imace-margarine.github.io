@@ -23,14 +23,14 @@ const isFraction = (value: string) => /\d\/\d/.test(value);
 <section class:list={[BAND_X, 'w-full bg-paper py-14 md:py-20']}>
   {
     hasHead && (
-      <div class="mx-auto mb-8.5 flex max-w-205 flex-col gap-3">
+      <div class="mb-8.5 flex max-w-205 flex-col gap-3">
         {eyebrow && <Eyebrow text={eyebrow} />}
         {heading && <h2 class="font-serif text-h2">{heading}</h2>}
       </div>
     )
   }
 
-  <ul class="mx-auto flex max-w-295 flex-wrap gap-4.5">
+  <ul class="flex flex-wrap gap-4.5">
     {
       tiles.map((tile) => (
         <li class="flex shrink grow basis-55 flex-col gap-1.5 rounded-[18px] bg-sage-tint px-6.5 py-7.5">
@@ -56,5 +56,5 @@ const isFraction = (value: string) => /\d\/\d/.test(value);
     }
   </ul>
 
-  <Sources sources={sources} class="mx-auto mt-6 max-w-295" />
+  <Sources sources={sources} class="mt-6" />
 </section>

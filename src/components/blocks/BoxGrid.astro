@@ -54,7 +54,7 @@ const laid = items.map((item) => ({
 <section class:list={[BAND_X, 'w-full py-14 md:py-22', TONE[tone]]}>
   {
     hasHead && (
-      <div class="mx-auto mb-10 flex max-w-205 flex-col gap-3.5">
+      <div class="mb-10 flex max-w-205 flex-col gap-3.5">
         {eyebrow && <Eyebrow text={eyebrow} />}
         {heading && <h2 class="font-serif text-h2">{heading}</h2>}
         {intro && <RichText content={intro} class="text-body opacity-90" />}
@@ -62,7 +62,7 @@ const laid = items.map((item) => ({
     )
   }
 
-  <ul class="mx-auto flex max-w-320 flex-wrap gap-4.5">
+  <ul class="flex flex-wrap gap-4.5">
     {
       laid.map((item) =>
         item.children ? (
@@ -113,5 +113,5 @@ const laid = items.map((item) => ({
     }
   </ul>
 
-  <Sources sources={sources} class="mx-auto mt-6 max-w-320" />
+  <Sources sources={sources} class="mt-6" />
 </section>

@@ -28,7 +28,7 @@ const hasHead = Boolean(eyebrow || heading || intro);
 <section class:list={[BAND_X, 'w-full bg-sage-tint py-14 md:py-20']} data-carousel>
   {
     hasHead && (
-      <div class="mx-auto mb-7 flex max-w-320 flex-col gap-3.5">
+      <div class="mb-7 flex flex-col gap-3.5">
         {eyebrow && <Eyebrow text={eyebrow} />}
         {heading && <h2 class="font-serif text-h2">{heading}</h2>}
         {intro && <RichText content={intro} class="max-w-205 text-body opacity-90" />}
@@ -40,7 +40,7 @@ const hasHead = Boolean(eyebrow || heading || intro);
     data-carousel-track
     tabindex="0"
     aria-label={heading}
-    class="mx-auto flex max-w-320 snap-x snap-mandatory gap-6 overflow-x-auto pb-1.5 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+    class="flex snap-x snap-mandatory gap-6 overflow-x-auto pb-1.5 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
   >
     {
       items.map((item) => {
@@ -91,7 +91,7 @@ const hasHead = Boolean(eyebrow || heading || intro);
   {/* Hidden until the script takes charge of them. The track scrolls and snaps
       natively, so without JavaScript the carousel still works — it just has no
       arrows, rather than two that do nothing when clicked. */}
-  <div data-carousel-controls hidden class="mx-auto mt-4 flex max-w-320 justify-end gap-1">
+  <div data-carousel-controls hidden class="mt-4 flex justify-end gap-1">
     <button
       type="button"
       data-carousel-prev

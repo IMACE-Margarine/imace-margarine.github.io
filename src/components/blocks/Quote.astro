@@ -16,7 +16,7 @@ interface Props {
 const { quote, attribution, pending = false } = Astro.props;
 ---
 
-<section class:list={[BAND_X, 'flex w-full justify-center bg-verdigris-ink py-14 md:py-20']}>
+<section class:list={[BAND_X, 'w-full bg-verdigris-ink py-14 md:py-20']}>
   <figure class="flex max-w-205 flex-col items-start gap-5.5">
     <span aria-hidden="true" class="font-serif text-[72px]/none font-black text-dandelion">
       {site.quote.openingMark}
