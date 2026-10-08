@@ -10,13 +10,11 @@
   The decap/ folder beside this file is copied out of node_modules by
   `pnpm cms:bundle` and is gitignored; run that once if this page loads to a
   blank screen. It is a whole directory because the bundle is code-split —
-  see scripts/cms-bundle.mjs. Decap reads
-  ./config.yml on its own — that path is its default, so nothing here points at
-  it. Generate the config with `pnpm cms:config`.
+  see scripts/cms-bundle.mjs. Generate the config with `pnpm cms:config`.
 
-  Under `astro dev` this file is only reachable as /admin/index.html: the dev
-  server does not resolve a directory to its index for public/ files. Netlify
-  and `astro preview` both serve /admin/ as expected.
+  Every path here is absolute, so the page works at /admin as well as /admin/.
+  Decap's default is ./config.yml, which at /admin resolves to /config.yml;
+  the cms-config-url link below names the real one.
 -->
 <html lang="en">
   <head>
@@ -26,6 +24,7 @@
          otherwise be crawlable. -->
     <meta name="robots" content="noindex" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="cms-config-url" href="/admin/config.yml" type="text/yaml" />
     <title>Margarine — content</title>
   </head>
   <body>
