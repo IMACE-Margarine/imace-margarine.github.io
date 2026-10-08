@@ -89,6 +89,12 @@ naming the field:
   items) or a `BulletList` (long ones).
 - A photograph needs alt text.
 
+Headings an editor writes into body copy cannot break the page outline. The
+toolbar offers Heading 1 to 6, but the level picked is renumbered to sit under
+the block's own heading (`nestHeadings` in `src/lib/markdown.ts`), and every
+level looks the same. Only their order counts: a larger heading above a
+smaller one.
+
 Decap has no conditional field visibility, so every field is shown and the hint
 explains the rule. See `open-questions.md`.
 

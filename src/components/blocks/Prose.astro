@@ -20,13 +20,16 @@ interface Props {
   accent?: Tone;
   joined?: boolean;
   joinedNext?: boolean;
+  /** The heading level this block sits under when it has no heading of its
+      own; BlockRenderer works it out from the blocks above. */
+  section?: 1 | 2;
   eyebrow?: string;
   heading?: string;
   body: string;
   sources?: string[];
 }
 
-const { variant, tone, accent, joined = false, joinedNext = false, eyebrow, heading, body, sources } = Astro.props;
+const { variant, tone, accent, joined = false, joinedNext = false, section = 1, eyebrow, heading, body, sources } = Astro.props;
 const toned = TONE[tone];
 
 ---
@@ -37,7 +40,7 @@ const toned = TONE[tone];
       <div class="flex max-w-190 flex-col gap-4.5">
         {eyebrow && <Eyebrow text={eyebrow} />}
         {heading && <h2 class="font-serif text-h2">{heading}</h2>}
-        <RichText content={body} class="text-body opacity-92" />
+        <RichText content={body} under={heading ? 2 : section} class="text-body opacity-92" />
         <Sources sources={sources} {tone} size="note" class="mt-2 border-t border-current/25 pt-3.5" />
       </div>
     </section>
@@ -62,7 +65,7 @@ const toned = TONE[tone];
       >
         {eyebrow && <p class="font-serif text-[22px]/none font-black">{eyebrow}</p>}
         {heading && <h2 class="font-serif text-h2">{heading}</h2>}
-        <RichText content={body} class="font-serif text-[20px]/[1.6] md:text-[22px]/[1.55]" />
+        <RichText content={body} under={heading ? 2 : section} class="font-serif text-[20px]/[1.6] md:text-[22px]/[1.55]" />
         <Sources
           sources={sources}
           tone={accent ?? tone}

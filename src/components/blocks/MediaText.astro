@@ -44,7 +44,7 @@ const dot = tone === 'dandelion' ? 'bg-verdigris-ink' : 'bg-dandelion';
     <div class:list={['flex shrink grow basis-105 flex-col gap-4', both ? 'justify-start' : 'justify-center']}>
       {eyebrow && <Eyebrow text={eyebrow} />}
       <h2 class="font-serif text-h2">{heading}</h2>
-      <RichText content={body} class="text-body opacity-90" />
+      <RichText content={body} under={2} class="text-body opacity-90" />
       <Sources sources={sources} {tone} class="mt-1" />
       {
         both && (

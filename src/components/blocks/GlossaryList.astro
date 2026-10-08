@@ -37,7 +37,7 @@ const entries = await glossaryInOrder();
         >
           <dt class="font-serif text-card">{entry.data.term}</dt>
           <dd class="mt-2 text-note opacity-90">
-            <RichText content={entry.body ?? ''} />
+            <RichText content={entry.body ?? ''} under={1} />
           </dd>
         </div>
       ))

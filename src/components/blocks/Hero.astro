@@ -70,7 +70,7 @@ const height = hasPhoto ? 'min-h-svh' : 'min-h-[52vh]';
   <div class:list={[BAND_X, 'relative z-2 flex max-w-230 flex-col gap-4.5 pt-14 pb-16']}>
     {eyebrow && <Eyebrow text={eyebrow} class="text-ecru/90" />}
     <Heading class="font-serif text-hero text-white">{headline}</Heading>
-    <RichText content={body} class="max-w-160 text-lead text-paper/92" />
+    <RichText content={body} under={level} class="max-w-160 text-lead text-paper/92" />
   </div>
 
   {

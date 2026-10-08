@@ -31,6 +31,9 @@ interface Props {
   tone?: Tone;
   joined?: boolean;
   joinedNext?: boolean;
+  /** The heading level this block sits under when it has no heading of its
+      own; BlockRenderer works it out from the blocks above. */
+  section?: 1 | 2;
   imageStyle?: 'bottom' | 'background';
   sources?: string[];
   items: {
@@ -43,7 +46,7 @@ interface Props {
   }[];
 }
 
-const { eyebrow, heading, intro, tone = 'sage', joined = false, joinedNext = false, imageStyle = 'bottom', items, sources } = Astro.props;
+const { eyebrow, heading, intro, tone = 'sage', joined = false, joinedNext = false, section = 1, imageStyle = 'bottom', items, sources } = Astro.props;
 
 /* Cards per row at each breakpoint: 2, 3 and 4 as the screen widens, but never
    more than there are cards — three cards on a 1440px screen fill the row
@@ -79,7 +82,7 @@ const ARROW =
 ---
 
 <section class:list={[BAND_X, 'w-full', bandY(joined, joinedNext), TONE[tone]]} data-carousel>
-  <SectionHead {eyebrow} {heading} {intro} class="mb-7 gap-3.5" />
+  <SectionHead {eyebrow} {heading} {intro} {section} class="mb-7 gap-3.5" />
 
   <ul
     data-carousel-track
@@ -130,7 +133,7 @@ const ARROW =
                 <h3 class:list={['font-serif text-card', item.href && 'underline underline-offset-3 decoration-1']}>
                   {item.title}
                 </h3>
-                <RichText content={item.body} class:list={['text-note', onPhoto ? 'opacity-95' : 'opacity-90']} />
+                <RichText content={item.body} under={3} class:list={['text-note', onPhoto ? 'opacity-95' : 'opacity-90']} />
                 {item.href && (
                   /* Drawn, not typed: U+2192 is outside the Inter subset this
                      site ships and would fall back to a system face. */

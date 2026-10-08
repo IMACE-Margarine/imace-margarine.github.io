@@ -10,15 +10,19 @@
    whose own scale would fight the design tokens. Size and colour are inherited
    from the caller, so a RichText inside `text-body` is body copy and the same
    component inside `text-note` is supporting copy. */
-import { renderMarkdown } from '../../lib/markdown';
+import { nestHeadings, renderMarkdown } from '../../lib/markdown';
 
 interface Props {
   content: string;
+  /** The level of the heading this copy sits under, so the headings inside it
+      can be nested beneath it. 1 where the block has no heading of its own:
+      its sub-headings are then sections of the page. */
+  under: 1 | 2 | 3 | 4 | 5;
   class?: string;
 }
 
-const { content, class: className } = Astro.props;
-const html = await renderMarkdown(content);
+const { content, under, class: className } = Astro.props;
+const html = nestHeadings(await renderMarkdown(content), under);
 ---
 
 <div
@@ -34,10 +38,12 @@ const html = await renderMarkdown(content);
     '[&_strong]:font-semibold [&_em]:italic',
     /* Sub-headings inside body copy. These are the client's own bold lead-ins
        — "1. Hydrogenation", "For website visitors:" — set as a heading where
-       the sentence after them starts afresh. Tighter beneath
-       than above, so each one reads as belonging to the copy that follows. */
-    '[&_:is(h3,h4,h5)]:font-serif [&_:is(h3,h4,h5)]:text-card [&_*+:is(h3,h4,h5)]:mt-7',
-    '[&_:is(h3,h4,h5)+*]:mt-1.5',
+       the sentence after them starts afresh. One look at every level: the
+       level is the copy's structure (see nestHeadings), not its emphasis.
+       Tighter beneath than above, so each one reads as belonging to the copy
+       that follows. */
+    '[&_:is(h2,h3,h4,h5,h6)]:font-serif [&_:is(h2,h3,h4,h5,h6)]:text-card [&_*+:is(h2,h3,h4,h5,h6)]:mt-7',
+    '[&_:is(h2,h3,h4,h5,h6)+*]:mt-1.5',
     className,
   ]}
   set:html={html}

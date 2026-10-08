@@ -53,7 +53,7 @@ const BUTTON =
       </svg>
     </button>
 
-    {intro && <RichText content={intro} class="text-lead opacity-92" />}
+    {intro && <RichText content={intro} under={1} class="text-lead opacity-92" />}
 
     <p id="audience-question" class="font-serif text-[28px]/[1.15] font-black">
       {site.audienceChooser.question}
@@ -76,7 +76,7 @@ const BUTTON =
 <noscript>
   <section class:list={[BAND_X, 'w-full bg-verdigris py-12 text-ecru md:py-16']}>
     <div class="flex max-w-170 flex-col gap-6">
-      {intro && <RichText content={intro} class="text-lead opacity-92" />}
+      {intro && <RichText content={intro} under={1} class="text-lead opacity-92" />}
       <p class="font-serif text-[28px]/[1.15] font-black">{site.audienceChooser.question}</p>
       <ul class="flex flex-col gap-3">
         {

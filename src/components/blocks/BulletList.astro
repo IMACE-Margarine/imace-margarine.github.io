@@ -16,6 +16,9 @@ interface Props {
   tone?: Tone;
   joined?: boolean;
   joinedNext?: boolean;
+  /** The heading level this block sits under when it has no heading of its
+      own; BlockRenderer works it out from the blocks above. */
+  section?: 1 | 2;
   eyebrow?: string;
   heading?: string;
   intro?: string;
@@ -23,18 +26,18 @@ interface Props {
   sources?: string[];
 }
 
-const { tone = 'cream', joined = false, joinedNext = false, eyebrow, heading, intro, items, sources } = Astro.props;
+const { tone = 'cream', joined = false, joinedNext = false, section = 1, eyebrow, heading, intro, items, sources } = Astro.props;
 ---
 
 <section class:list={[BAND_X, 'w-full', bandY(joined, joinedNext), TONE[tone]]}>
-  <SectionHead {eyebrow} {heading} {intro} class="mb-9 max-w-190 gap-3.5" />
+  <SectionHead {eyebrow} {heading} {intro} {section} class="mb-9 max-w-190 gap-3.5" />
 
   <ul class="flex max-w-190 list-disc flex-col gap-6 pl-5 marker:text-current">
     {
       items.map((item) => (
         <li class="pl-2">
           <h3 class="font-serif text-card">{item.title}</h3>
-          {item.body && <RichText content={item.body} class="mt-1.5 text-body opacity-92" />}
+          {item.body && <RichText content={item.body} under={3} class="mt-1.5 text-body opacity-92" />}
         </li>
       ))
     }

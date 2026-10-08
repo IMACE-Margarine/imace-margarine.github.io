@@ -49,6 +49,13 @@ const joined = (index: number) => {
   return Boolean(tone) && index > 0 && toneOf(blocks[index - 1]) === tone;
 };
 const joinedNext = (index: number) => index < blocks.length - 1 && joined(index + 1);
+
+/* The heading a block without one of its own sits under: the h2 of a section,
+   once any block since the page's h1 has opened one, and the h1 before that.
+   The headings in such a block's copy nest beneath it (see nestHeadings). */
+const opensSection = (block: Props['blocks'][number]) =>
+  block.component === 'Hero' || block.component === 'MediaText' || Boolean('heading' in block.props && block.props.heading);
+const section = (index: number) => (blocks.slice(1, index).some(opensSection) ? 2 : 1);
 ---
 
 {
@@ -58,10 +65,10 @@ const joinedNext = (index: number) => index < blocks.length - 1 && joined(index 
       <>
         {block.anchor && <div id={block.anchor} class="scroll-mt-24" />}
         {block.component === 'Hero' && <Hero {...block.props} level={index === 0 ? 1 : 2} />}
-        {block.component === 'Prose' && <Prose {...block.props} {...join} />}
+        {block.component === 'Prose' && <Prose {...block.props} {...join} section={section(index)} />}
         {block.component === 'MediaText' && <MediaText {...block.props} {...join} />}
-        {block.component === 'BoxGrid' && <BoxGrid {...block.props} {...join} />}
-        {block.component === 'Carousel' && <Carousel {...block.props} {...join} />}
+        {block.component === 'BoxGrid' && <BoxGrid {...block.props} {...join} section={section(index)} />}
+        {block.component === 'Carousel' && <Carousel {...block.props} {...join} section={section(index)} />}
         {block.component === 'Quote' && <Quote {...block.props} />}
         {block.component === 'StatsTable' && <StatsTable {...block.props} {...join} />}
         {block.component === 'StatsTiles' && <StatsTiles {...block.props} {...join} />}
@@ -69,7 +76,7 @@ const joinedNext = (index: number) => index < blocks.length - 1 && joined(index 
         {block.component === 'CTANext' && <CTANext {...block.props} />}
         {block.component === 'GlossaryList' && <GlossaryList {...block.props} />}
         {block.component === 'Photo' && <Photo {...block.props} />}
-        {block.component === 'BulletList' && <BulletList {...block.props} {...join} />}
+        {block.component === 'BulletList' && <BulletList {...block.props} {...join} section={section(index)} />}
       </>
     );
   })
