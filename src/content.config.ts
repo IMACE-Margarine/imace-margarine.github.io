@@ -224,9 +224,11 @@ const audienceChooser = z.object({
   anchorB: z.string(),
 });
 
-/* 10. CTANext — footer band linking to the next page in the sequence. */
+/* 10. CTANext — footer band linking to the next page in the sequence. `sub`
+   has no default: a default here would be UI text outside site.json, and the
+   CMS asks for it anyway. */
 const ctaNext = z.object({
-  sub: z.string().default('Next'),
+  sub: z.string(),
   label: z.string(),
   href: z.string(),
 });
