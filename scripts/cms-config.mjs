@@ -119,10 +119,6 @@ const blockType = (name, summary, fields, note) => ({
 
 const BLOCK_TYPES = [
   blockType('Hero', '{{fields.props.headline}}', [
-    select('level', 'Heading level', [1, 2], {
-      ...optional,
-      hint: 'Leave at 1. A page has one h1; 2 is for the one hero that sits mid-page.',
-    }),
     EYEBROW,
     str('headline', 'Headline'),
     md('body', 'Body'),

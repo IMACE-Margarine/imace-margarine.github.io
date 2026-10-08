@@ -81,6 +81,8 @@ shipping:
 Rules the CMS cannot express, and so enforces at build time with a message
 naming the field:
 
+- A page starts with a `Hero`. It carries the page's title, its one h1; a
+  `Hero` further down the page is a section heading.
 - A `MediaText` block needs a photograph, a timeline, or both.
 - A `Photo` block needs a photograph (or a photo direction to stand in for one).
 - A `BoxGrid` holds at most three boxes. Longer lists are a `Carousel` (short

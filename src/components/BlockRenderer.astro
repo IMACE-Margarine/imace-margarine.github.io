@@ -4,6 +4,10 @@
    Adding a page is data, not code. Adding a block *type* means three edits: the
    Zod union in src/content.config.ts, a component, and a line here.
 
+   A page opens with a Hero, which is its h1. A Hero further down is a section
+   and takes an h2, so the page keeps one h1 whatever order an editor puts the
+   blocks in.
+
    A block carrying an `anchor` gets a zero-height target rendered just before
    it, so in-page links can point at any block without every component having to
    accept an id. scroll-mt clears the fixed nav toggle, which would otherwise
@@ -53,7 +57,7 @@ const joinedNext = (index: number) => index < blocks.length - 1 && joined(index 
     return (
       <>
         {block.anchor && <div id={block.anchor} class="scroll-mt-24" />}
-        {block.component === 'Hero' && <Hero {...block.props} />}
+        {block.component === 'Hero' && <Hero {...block.props} level={index === 0 ? 1 : 2} />}
         {block.component === 'Prose' && <Prose {...block.props} {...join} />}
         {block.component === 'MediaText' && <MediaText {...block.props} {...join} />}
         {block.component === 'BoxGrid' && <BoxGrid {...block.props} {...join} />}

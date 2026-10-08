@@ -60,13 +60,12 @@ const ALT_REQUIRED = { message: 'A photograph needs alt text: set photoAlt' };
 const tone = z.enum(TONES);
 
 /* 2. Hero — full-bleed page header, at the top of every page and once
-   mid-page. `level` is the heading it renders: a page has one h1, so the
-   Professional Kitchens band the wireframe asks for (para 463) takes an h2.
-   `photoLabel` is optional — without one the band is a flat colour, which is
+   mid-page. Its heading level is not content: the page's first block is its
+   h1, and a Hero further down (the Professional Kitchens band the wireframe
+   asks for, para 463) is an h2. `photoLabel` is optional — without one the band is a flat colour, which is
    what the Glossary uses. */
 const hero = z
   .object({
-    level: z.union([z.literal(1), z.literal(2)]).default(1),
     eyebrow: z.string().optional(),
     headline: z.string(),
     body: z.string(), // markdown
@@ -297,7 +296,11 @@ const pages = defineCollection({
     order: z.number().int(),
     /* Meta description. Seeded from the hero's opening sentence; editable. */
     description: z.string().optional(),
-    blocks: z.array(block).min(1),
+    /* The opening Hero carries the page's one h1, so a page without one at the
+       top would have none. */
+    blocks: z.array(block).refine((blocks) => blocks[0]?.component === 'Hero', {
+      message: 'A page starts with a Hero: it carries the page title',
+    }),
   }),
 });
 

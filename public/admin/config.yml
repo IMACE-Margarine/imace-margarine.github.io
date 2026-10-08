@@ -63,14 +63,6 @@ collections:
                 name: props
                 widget: object
                 fields:
-                  - label: Heading level
-                    name: level
-                    widget: select
-                    options:
-                      - 1
-                      - 2
-                    required: false
-                    hint: 'Leave at 1. A page has one h1; 2 is for the one hero that sits mid-page.'
                   - label: Eyebrow
                     name: eyebrow
                     widget: string
