@@ -133,3 +133,27 @@ portrait ones, which crop hard.
 - **Glossary anchors.** `slug` is set once and never derived from the term, so
   that rewording a term cannot break an inbound `/glossary#…` link.
 - **Routes.** Same reasoning: `route` is stored, never derived from `title`.
+
+## Restoring the handover content
+
+Every save in Decap is a commit, so the content as it was at handover is a
+commit too. Tag it on handover day:
+
+```sh
+git tag handover && git push origin handover
+```
+
+Then any part of it can be put back without touching the rest:
+
+```sh
+git diff handover -- src/content                        # what has changed since
+git checkout handover -- src/content/pages/planet.json  # one page
+git checkout handover -- src/content                    # all copy and glossary
+git checkout handover -- public/images                  # photographs
+```
+
+Commit the result and push; the deploy that follows publishes it. Restoring a
+single page keeps every other edit the client has made.
+
+If the content model has changed since handover, restored files may no longer
+match it. The build says so, naming the file and the field.
