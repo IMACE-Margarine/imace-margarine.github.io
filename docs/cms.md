@@ -28,12 +28,10 @@ pnpm cms:bundle && astro dev --background   # once; see CLAUDE.md
 npx decap-server
 ```
 
-Then open **`http://localhost:4321/admin/index.html`** — note the filename.
-`astro dev` does not resolve a directory to its `index.html` for files in
-`public/`, so `/admin/` alone gives a 404 there. Nothing else does this:
-`astro preview` and Netlify both serve `/admin/` correctly, which is the URL
-the client will use. A reload part-way through a Decap session can 404 for the
-same reason; load the page again from the path above.
+Then open **`http://localhost:4321/admin`**. (`astro dev` on its own serves
+files in `public/` only at their exact path; a small dev-server rewrite in
+`astro.config.mjs` gives `/admin` and `/admin/` the same page they get on
+Netlify.)
 
 Changes land in `src/content/` as ordinary file edits — inspect them with
 `git diff`, and run `pnpm check` against them before trusting the model.

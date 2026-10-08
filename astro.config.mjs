@@ -52,6 +52,25 @@ const variants = (family, [first, ...rest], subset, range) => {
 
 const local = fontProviders.local();
 
+/* `astro dev` serves a file in public/ only at its exact path, so the CMS at
+   public/admin/index.html answered /admin/index.html and 404'd on /admin and
+   /admin/. Netlify and `astro preview` resolve the directory themselves; this
+   gives the dev server the same URLs. Dev only: a build never sees it. */
+/** @type {import('vite').Plugin} */
+const adminIndex = {
+  name: 'admin-index',
+  apply: 'serve',
+  configureServer(server) {
+    server.middlewares.use((req, _res, next) => {
+      const [path, query] = (req.url ?? '').split('?');
+      if (path === '/admin' || path === '/admin/') {
+        req.url = `/admin/index.html${query ? `?${query}` : ''}`;
+      }
+      next();
+    });
+  },
+};
+
 // https://astro.build/config
 export default defineConfig({
   // TODO: confirm the production domain with the client. Used for canonical
@@ -83,6 +102,6 @@ export default defineConfig({
   ],
 
   vite: {
-    plugins: [tailwindcss()],
+    plugins: [tailwindcss(), adminIndex],
   },
 });
