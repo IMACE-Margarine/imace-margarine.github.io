@@ -75,5 +75,3 @@ const siteSchema = z.object({
 
 /** Throws at build time if site.json drifts from the schema. */
 export const site = siteSchema.parse(raw);
-
-export type Site = typeof site;

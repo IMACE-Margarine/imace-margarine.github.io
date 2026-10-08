@@ -22,14 +22,14 @@
    sit on top of the term you just jumped to. */
 import { getCollection } from 'astro:content';
 import RichText from '../ui/RichText.astro';
-import { BAND_X } from '../../lib/layout';
+import { BAND_X, bandY } from '../../lib/layout';
 
 const entries = (await getCollection('glossary')).sort((a, b) =>
   a.data.term.localeCompare(b.data.term)
 );
 ---
 
-<section class:list={[BAND_X, 'w-full bg-ecru py-14 md:py-22']}>
+<section class:list={[BAND_X, 'w-full bg-ecru', bandY()]}>
   <dl class="mx-auto flex max-w-190 flex-col gap-4.5">
     {
       entries.map((entry) => (

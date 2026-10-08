@@ -29,7 +29,6 @@ interface Props {
   sizes?: string;
   /** Defers loading. Anything below the fold; a hero is the page's LCP. */
   lazy?: boolean;
-  class?: string;
 }
 
 const {
@@ -41,7 +40,6 @@ const {
   caption = true,
   sizes,
   lazy = variant === 'framed',
-  class: className,
 } = Astro.props;
 const framed = variant === 'framed';
 
@@ -84,7 +82,6 @@ const srcset =
        resolves to `relative` and a bleed slot collapses to nothing — which is
        how the hero came to show the page background instead of a photograph. */
     framed ? 'relative aspect-4/3 w-full rounded-[20px]' : 'absolute inset-0',
-    className,
   ]}
 >
   {
