@@ -1,9 +1,11 @@
 [build]
+  # `pnpm check`, so a deploy runs exactly the gates a local check does:
+  # the build itself, which validates every content file against its schema.
   # verify:cms asserts that every field the content uses is editable in Decap —
   # a field the CMS does not declare is dropped when an editor saves that block.
   # qa audits the built HTML: heading structure, accessible names, colour
   # contrast, the mark device, and strings hardcoded into templates.
-  command = "pnpm build && pnpm verify:cms && pnpm qa"
+  command = "pnpm check"
   publish = "dist"
 
 [build.environment]
