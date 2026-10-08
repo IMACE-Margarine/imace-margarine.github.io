@@ -1,4 +1,5 @@
-import { defineCollection, z } from 'astro:content';
+import { defineCollection } from 'astro:content';
+import { z } from 'astro/zod';
 import { glob } from 'astro/loaders';
 import { MAX_BOXES, TONES } from './lib/tokens';
 
@@ -263,7 +264,7 @@ const photoBox = z
 
    Like the glossary slugs, anchors are set explicitly and never derived from a
    heading: editing the wording of a heading must not silently break a link. */
-const blockOf = <C extends string, P extends z.ZodTypeAny>(component: C, props: P) =>
+const blockOf = <C extends string, P extends z.ZodType>(component: C, props: P) =>
   z.object({ anchor: z.string().optional(), component: z.literal(component), props });
 
 const block = z.discriminatedUnion('component', [
