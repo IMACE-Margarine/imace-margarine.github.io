@@ -142,6 +142,25 @@ portrait ones, which crop hard.
   that rewording a term cannot break an inbound `/glossary#…` link.
 - **Routes.** Same reasoning: `route` is stored, never derived from `title`.
 
+## When an edit does not reach the site
+
+Decap reports a save as published the moment it is committed. The deploy runs
+afterwards, and if a gate fails it, the site keeps the previous version and
+nothing in the CMS says so. Every later edit then fails the same way until the
+cause is fixed.
+
+So at handover, send Netlify's failure email to the client, not to the
+developer: **Project configuration → Notifications → Emails and webhooks →
+Deploy notifications → Add notification → Email notification**, event
+**Deploy failed**, to the address of the client's editors (or a shared inbox
+of theirs). It goes to any address, not only to Netlify team members. Tell
+them what it means: their last edit is not live, and whoever looks after the
+site needs to see the deploy log.
+
+Most of what an editor can do wrong cannot get that far — see
+[What an editor cannot break](#what-an-editor-cannot-break). What is left is
+mostly a rule the build enforces with a message naming the field.
+
 ## Restoring the handover content
 
 Every save in Decap is a commit, so the content as it was at handover is a
