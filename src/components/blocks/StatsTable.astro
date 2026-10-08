@@ -18,6 +18,9 @@ interface Props {
 }
 
 const { eyebrow, heading, colA, colB, rows, joined = false, joinedNext = false, sources } = Astro.props;
+
+const HEAD = 'px-5.5 py-4 text-left text-micro font-bold uppercase';
+const CELL = 'px-5.5 py-4 text-left text-[15px]/[1.5]';
 ---
 
 <section class:list={[BAND_X, 'w-full bg-paper', bandY(joined, joinedNext)]}>
@@ -28,48 +31,28 @@ const { eyebrow, heading, colA, colB, rows, joined = false, joinedNext = false, 
     <table class="w-full min-w-150 border-collapse overflow-hidden rounded-[18px] bg-ecru">
       <thead>
         <tr>
-          <th scope="col" class="bg-verdigris-ink px-5.5 py-4 text-left text-micro font-bold text-ecru uppercase">
+          <th scope="col" class:list={[HEAD, 'bg-verdigris-ink text-ecru']}>
             <span class="sr-only">{colA} and {colB} compared</span>
           </th>
-          <th scope="col" class="bg-verdigris-ink px-5.5 py-4 text-left text-micro font-bold text-ecru uppercase">
-            {colA}
-          </th>
-          <th scope="col" class="bg-gold-deep px-5.5 py-4 text-left text-micro font-bold text-verdigris-ink uppercase">
-            {colB}
-          </th>
+          <th scope="col" class:list={[HEAD, 'bg-verdigris-ink text-ecru']}>{colA}</th>
+          <th scope="col" class:list={[HEAD, 'bg-gold-deep text-verdigris-ink']}>{colB}</th>
         </tr>
       </thead>
       <tbody>
         {
-          rows.map((row, index) => (
-            <tr>
-              <th
-                scope="row"
-                class:list={[
-                  'px-5.5 py-4 text-left text-[15px]/[1.5] font-semibold whitespace-nowrap',
-                  index < rows.length - 1 && 'border-b border-verdigris-ink/14',
-                ]}
-              >
-                {row.label}
-              </th>
-              <td
-                class:list={[
-                  'px-5.5 py-4 text-left text-[15px]/[1.5]',
-                  index < rows.length - 1 && 'border-b border-verdigris-ink/14',
-                ]}
-              >
-                {row.a}
-              </td>
-              <td
-                class:list={[
-                  'bg-dandelion/35 px-5.5 py-4 text-left text-[15px]/[1.5] font-semibold',
-                  index < rows.length - 1 && 'border-b border-verdigris-ink/14',
-                ]}
-              >
-                {row.b}
-              </td>
-            </tr>
-          ))
+          rows.map((row, index) => {
+            /* A rule between rows, not under the last one. */
+            const ruled = index < rows.length - 1 && 'border-b border-verdigris-ink/14';
+            return (
+              <tr>
+                <th scope="row" class:list={[CELL, 'font-semibold whitespace-nowrap', ruled]}>
+                  {row.label}
+                </th>
+                <td class:list={[CELL, ruled]}>{row.a}</td>
+                <td class:list={[CELL, 'bg-dandelion/35 font-semibold', ruled]}>{row.b}</td>
+              </tr>
+            );
+          })
         }
       </tbody>
     </table>
