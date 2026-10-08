@@ -73,6 +73,9 @@ const CARD_SIZES = [
   `(min-width: 640px) ${Math.round(100 / Math.min(n, 2))}vw`,
   '100vw',
 ].join(', ');
+
+const ARROW =
+  'cursor-pointer p-2 opacity-70 transition-opacity hover:opacity-100 disabled:cursor-default disabled:opacity-20 motion-reduce:transition-none';
 ---
 
 <section class:list={[BAND_X, 'w-full', bandY(joined, joinedNext), TONE[tone]]} data-carousel>
@@ -92,6 +95,17 @@ const CARD_SIZES = [
         const pictured = Boolean(item.photoSrc || item.photoLabel);
         const onPhoto = pictured && imageStyle === 'background';
         const atBottom = pictured && imageStyle === 'bottom';
+        /* The same photograph either way; only where it sits differs. */
+        const photo = {
+          variant: 'bleed',
+          label: item.photoLabel,
+          src: item.photoSrc,
+          alt: item.photoAlt,
+          scrim: false,
+          caption: false,
+          sizes: CARD_SIZES,
+          lazy: true,
+        } as const;
         return (
           <li class:list={['flex shrink-0 grow-0 basis-full snap-start', widths]}>
             <Card
@@ -105,16 +119,7 @@ const CARD_SIZES = [
             >
               {onPhoto && (
                 <>
-                  <PhotoSlot
-                    variant="bleed"
-                    label={item.photoLabel}
-                    src={item.photoSrc}
-                    alt={item.photoAlt}
-                    scrim={false}
-                    caption={false}
-                    sizes={CARD_SIZES}
-                    lazy
-                  />
+                  <PhotoSlot {...photo} />
                   <div
                     aria-hidden="true"
                     class="absolute inset-0 bg-linear-to-t from-verdigris-ink/92 via-verdigris-ink/60 to-verdigris-ink/15"
@@ -149,16 +154,7 @@ const CARD_SIZES = [
               </div>
               {atBottom && (
                 <div class="relative aspect-4/3 w-full">
-                  <PhotoSlot
-                    variant="bleed"
-                    label={item.photoLabel}
-                    src={item.photoSrc}
-                    alt={item.photoAlt}
-                    scrim={false}
-                    caption={false}
-                    sizes={CARD_SIZES}
-                    lazy
-                  />
+                  <PhotoSlot {...photo} />
                 </div>
               )}
             </Card>
@@ -176,7 +172,7 @@ const CARD_SIZES = [
       type="button"
       data-carousel-prev
       aria-label={site.carousel.previousLabel}
-      class="cursor-pointer p-2 opacity-70 transition-opacity hover:opacity-100 disabled:cursor-default disabled:opacity-20 motion-reduce:transition-none"
+      class={ARROW}
     >
       <svg width="26" height="20" viewBox="0 0 26 20" fill="none" aria-hidden="true">
         <path d="M12 3L4 10L12 17" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path>
@@ -186,7 +182,7 @@ const CARD_SIZES = [
       type="button"
       data-carousel-next
       aria-label={site.carousel.nextLabel}
-      class="cursor-pointer p-2 opacity-70 transition-opacity hover:opacity-100 disabled:cursor-default disabled:opacity-20 motion-reduce:transition-none"
+      class={ARROW}
     >
       <svg width="26" height="20" viewBox="0 0 26 20" fill="none" aria-hidden="true">
         <path d="M14 3L22 10L14 17" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path>
