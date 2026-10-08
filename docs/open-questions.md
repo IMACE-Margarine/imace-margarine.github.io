@@ -26,6 +26,9 @@ Authentication), which should wait for the client's agreement.
 Both legal links point at the imace.org home page; the client agreed to link
 their existing legal pages, but the actual URLs are still needed.
 
+On `/benefits`, the "Nordic countries" box has a title and no text. Intended,
+or is copy missing?
+
 None of the following comes from the design export. It exists because the
 Glossary page was added after the design was handed over, and because the site
 gained a footer. All of it is editable in Decap; it is seeded so the pages
@@ -117,6 +120,18 @@ it against the working copy (`docs/cms.md`, "Editing locally"), then:
 
 Then `pnpm check`, and `git checkout -- src/content public/images` to drop the
 test edits.
+
+**Progress, 2026-10-08.** Saving `/benefits` (the page title, and the body of
+a box in a nested list) and `/glossary` (the title) changed exactly the edited
+lines: no key dropped, reordered or reformatted, and the `GlossaryList` block
+came back as it was. That settles the round-trip and the no-settings block.
+Still to try: the block list and the Anchor-only field as they appear in the
+editor, adding and reordering blocks, an image upload, `site.json`, a new
+glossary term, and a Heading 1 in a body field.
+
+**Also to decide:** the CMS sidebar has a Glossary collection (the terms) and a
+Glossary page under Pages (its heading and intro). Renaming the collection to
+"Glossary terms" would stop an editor confusing the two.
 
 ### 8. Image transformations on the Netlify plan
 
