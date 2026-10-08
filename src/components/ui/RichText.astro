@@ -33,8 +33,8 @@ const html = await renderMarkdown(content);
     '[&_ol]:list-decimal [&_ol]:space-y-1 [&_ol]:pl-5',
     '[&_strong]:font-semibold [&_em]:italic',
     /* Sub-headings inside body copy. These are the client's own bold lead-ins
-       — "1. Hydrogenation", "For website visitors:" — which the seed promotes
-       to a heading when the sentence after them starts afresh. Tighter beneath
+       — "1. Hydrogenation", "For website visitors:" — set as a heading where
+       the sentence after them starts afresh. Tighter beneath
        than above, so each one reads as belonging to the copy that follows. */
     '[&_:is(h3,h4,h5)]:font-serif [&_:is(h3,h4,h5)]:text-card [&_*+:is(h3,h4,h5)]:mt-7',
     '[&_:is(h3,h4,h5)+*]:mt-1.5',

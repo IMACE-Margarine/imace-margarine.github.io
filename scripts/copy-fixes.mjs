@@ -3,10 +3,10 @@
  * wireframe document says.
  *
  * The wireframe text is the final copy, so this file is deliberately tiny and
- * deliberately central: `scripts/seed-content.mjs` applies it on the way in and
- * `scripts/verify-copy.mjs` applies it before checking, which means a change
- * here is the only way a word can differ from the client's document without the
- * verifier failing. Anything not listed below reaches the page verbatim.
+ * deliberately central: `scripts/verify-copy.mjs` applies it before checking,
+ * which means a change here is the only way a word can differ from the client's
+ * document without the verifier failing. Anything not listed below reaches the
+ * page verbatim.
  */
 
 /** Typing corrected on the client's behalf. Each one is a missing space, bar
@@ -55,13 +55,3 @@ const typography = (s) => s.replace(/--/g, '—').replace(/ {2,}/g, ' ');
 /** Applies every correction above to one string. */
 export const applyCopyFixes = (s) =>
   typography(CORRECTIONS.reduce((t, { from, to }) => t.split(from).join(to), s));
-
-/** Applies them to every string in a nested structure, in place of the original. */
-export const deepFix = (value) =>
-  typeof value === 'string'
-    ? applyCopyFixes(value)
-    : Array.isArray(value)
-      ? value.map(deepFix)
-      : value && typeof value === 'object'
-        ? Object.fromEntries(Object.entries(value).map(([k, v]) => [k, deepFix(v)]))
-        : value;

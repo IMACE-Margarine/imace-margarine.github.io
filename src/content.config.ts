@@ -299,7 +299,7 @@ const glossary = defineCollection({
   loader: glob({ pattern: '*.md', base: './src/content/glossary' }),
   schema: z.object({
     term: z.string(),
-    /* The anchor target, as /glossary#<slug>. Set once at seed time and then
+    /* The anchor target, as /glossary#<slug>. Set once and then
        fixed: deriving it from `term` would mean that editing a term's wording
        silently breaks every link pointing at the old anchor. */
     slug: z.string(),

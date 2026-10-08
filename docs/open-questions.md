@@ -27,8 +27,8 @@ depart from the design export, and who signed them off) and **open questions**
 | 18 | `/specimen` is a temporary type-and-primitive reference page, not part of the site. **Delete before launch** — it is not in the nav, the footer, or the CTA chain, but it would still be crawlable | Build scaffolding |
 | 19 | Glossary terms use the card-title token over supporting-copy definitions, matching how terms and definitions were already styled in the system, rather than the section-heading + body pair. A 40px heading per term would make a ten-entry reference page harder to scan, not easier | Proposed by the build, flagged |
 | 16 | Horizontal band padding steps down to 24px below `md`, then returns to the export's 64px. A flat 64px leaves only 247px of content on a 375px phone | Proposed by the build, flagged |
-| 20 | Presentation text from the design export — section kickers, the titles over the "ten things in every tub" grid and the five-core-oils carousel, and the `/benefits` stat tiles — is kept in `scripts/design-extras.json`, not in `src/content`. It is the only text on the site the client did not write, and deleting the file removes all of it and changes nothing else | Project owner, this build |
-| 21 | The five core oils render as a Carousel, as in the export. The wireframe lists them as five items and says nothing about arrangement, so grid vs. carousel is a layout decision; `AS_CAROUSEL` in `scripts/seed-content.mjs` records it | Project owner, this build |
+| 20 | Presentation text from the design export — section kickers, the titles over the "ten things in every tub" grid and the five-core-oils carousel, and the `/benefits` stat tiles — was kept apart in `scripts/design-extras.json` while the pages were seeded from the wireframe. It is the only text on the site the client did not write. Since handover to the CMS it lives in `src/content` like everything else, and the seed and that file are gone (deviation 45) | Project owner, this build |
+| 21 | The five core oils render as a Carousel, as in the export. The wireframe lists them as five items and says nothing about arrangement, so grid vs. carousel is a layout decision, recorded in the content | Project owner, this build |
 | 22 | ~~A section and its own list are one band. The export puts a section's heading on one stripe and the boxes belonging to it on the next, which reads as two unrelated sections — most visibly "Margarine packaging formats" above the formats. The seed folds the heading and intro into the grid; where the wireframe's "Scroll down to…" marker split a heading from its list, the heading is carried down into it~~ **Superseded: deviation 38 — sections are now grouped by sharing a tone, on any block.** | Project owner, this build |
 | 23 | ~~Band backgrounds are assigned when the page is assembled (`paintBands`), not when each block is built, so no two touching bands share a colour. `BoxGrid` gained a `tone` for this; the seed throws if two same-coloured bands still end up adjacent~~ **Superseded: deviation 38 — bands take their tone from the content, and neighbours that match are joined.** | Project owner, this build |
 | 24 | ~~A BoxGrid item may contain items. "The four types of fat" and "The essential fats" head the boxes that follow them in the copy, and are drawn as titled regions containing them rather than as boxes beside them~~ **Superseded: deviation 37 — boxes no longer nest; a box holds nothing.** | Project owner, this build |
@@ -44,7 +44,7 @@ depart from the design export, and who signed them off) and **open questions**
 | 15 | The Glossary page has a Hero like every other page, but with no photograph — it was added after the design was handed over and has no photo direction, and inventing one would be putting words in the designer's mouth. A flat band, 52vh rather than 88vh, since there is no photograph to show | Project owner, this build |
 | 34 | **The CMS backend is `github`, not `git-gateway`.** The requirements chose Netlify specifically for Git Gateway, which would have let editors sign in with an email address and never touch GitHub. Netlify has since deprecated it — "new Git Gateway configurations are not recommended… we will no longer fix bugs" — and this site would have been a new one. Decap's `github` backend, authenticated through Netlify's OAuth provider service, is supported. **The client has to agree to the consequence: an editor now needs a GitHub account with push access to the repository.** | Project owner, this build — **client sign-off outstanding** |
 | 35 | Photographs are served through the Netlify Image CDN rather than `astro:assets`, which couples `PhotoSlot` to the host in exchange for not rebuilding the eleven block schemas around the `image()` helper. Off Netlify the photograph is unoptimised, not missing. See open question 2 | Project owner, this build |
-| 36 | **The design round.** The designer’s corrections and the client’s verbal ones (solid bold backgrounds with light type; fewer and calmer boxes; more side-scroll; one left margin; heroes at least a screen tall; a modal for the professionals question; stronger "Did you know?") are implemented as deviations 37–44. The seed (`scripts/seed-content.mjs`) is **not** updated for them and `pnpm seed --force` would undo them: `src/content/` has been the source of truth since the CMS shipped, and the seed is now only the record of where it started | Project owner, this build |
+| 36 | **The design round.** The designer’s corrections and the client’s verbal ones (solid bold backgrounds with light type; fewer and calmer boxes; more side-scroll; one left margin; heroes at least a screen tall; a modal for the professionals question; stronger "Did you know?") are implemented as deviations 37–44. The seed was not updated for them: `src/content/` has been the source of truth since the CMS shipped. The seed has since been removed (deviation 45) | Project owner, this build |
 | 37 | **Boxes are stacked and limited to three.** A `BoxGrid` is up to three light, full-width boxes, one above the next; the schema rejects a fourth. No grid of mixed widths, no boxes inside boxes, no four-colour cycle. Longer lists are a `Carousel` when every item is short (about 330 characters or fewer — the cutoff that keeps a card from being half a screen tall; the 150 characters first proposed would have made nearly every list bullets) and a new `BulletList` block when any item runs longer. Strong colour is kept for stat tiles only | Project owner, this build |
 | 38 | **Bands are bold, and neighbours that match are one section.** Band tones gain `verdigris` and `dandelion` beside the pale neutrals and `dark`; `Carousel`, `MediaText` and `StatsTiles` gain a tone. A band whose tone matches the band above renders joined, with no seam, so a "case study" (the oils, palm oil, margarine versus butter…) is grouped by giving its blocks one tone. Shadow is not a band tone: light type on it is 3:1, short of the 4.5:1 body copy needs | Project owner, this build |
 | 39 | **Every block starts at one left edge.** The centred max-width wrappers on box grids, carousels, tiles, tables and the footer are gone; text keeps its reading measure but starts at the 64px band edge, as prose always did. The glossary list is untouched — the glossary is approved as it stands | Project owner, this build |
@@ -53,6 +53,7 @@ depart from the design export, and who signed them off) and **open questions**
 | 42 | **The `card` Prose variant is gone**; its three uses are a plain section and a callout. **Callouts** ("Did you know?", the chef’s note) are a full band on a strong ground with a rule down the side and larger type; their title is a serif label, not an Eyebrow, because the eyebrow’s dandelion mark vanishes on a dandelion band | Project owner, this build |
 | 43 | **`AudienceChooser` is a modal.** A native `<dialog>` opens when `/professionals` loads, once per browser session, and closes on the X, Escape, a click outside, or choosing a section. Without JavaScript the two links print inline in `<noscript>`. Its second button carried a designer’s note ("section later in this page — i will highlight it…"); that is in `copy-fixes.mjs` and removed | Project owner, this build |
 | 44 | **A `MediaText` may carry a photograph and a timeline together** (the Home history), the photograph under the text stretching to the timeline’s height. The timeline’s type steps down to make the room. Photo directions are held to the content files by `verify:copy`, not to the rendered page, since they leave the page when a photograph arrives | Project owner, this build |
+| 45 | **The seed and the wireframe extractor are removed.** Both did their job once: the content has been edited by hand and in the CMS since, and `pnpm seed --force` had fallen behind the schema far enough to write blocks the build rejects. Restoring the handover content is a git operation, not a re-seed — see `docs/cms.md` | Project owner, this build |
 
 ---
 
@@ -165,7 +166,7 @@ final step.
 
 ### 6. The `/benefits` stat tiles quote the copy twice — designer to confirm
 
-`scripts/design-extras.json` gives `benefits:12` two tiles: **7–12%** ("LDL
+The design export gives `benefits:12` two tiles: **7–12%** ("LDL
 cholesterol reduction at a daily intake of 1.5–3g plant sterols") and
 **2–3 wks** ("Time for the clinically proven effect to take hold").
 
@@ -178,7 +179,7 @@ Both figures are lifted out of the middle of one client sentence —
 sentence itself stays exactly where the client put it, in the box below the
 tiles, so nothing is cut: the page states the numbers twice, once as design and
 once as copy. That is the deliberate consequence of restoring the tiles without
-editing copy. Delete the `tiles` map to drop them again.
+editing copy. Delete the `StatsTiles` block on `/benefits` to drop them again.
 
 Contrast `/planet`, where the client wrote the stats as standalone sentences
 ("Less than ⅓ of the carbon footprint.") and a tile can present one whole
@@ -229,8 +230,8 @@ colour rather than going to ink. Deviation 33.
 
 ### 9. Glossary anchors are fixed from now on
 
-The ten `/glossary#<slug>` anchors were assigned once in
-`scripts/seed-content.mjs` and stored explicitly in each entry's frontmatter.
+The ten `/glossary#<slug>` anchors were assigned once, when the content was
+seeded, and stored explicitly in each entry's frontmatter.
 They are deliberately not derived from the term text. Changing a `slug` after
 launch breaks any inbound link using it, so treat them as permanent:
 
@@ -255,10 +256,10 @@ to…" markers, page banners and the document preamble.
 
 ### How that is enforced
 
-- `pnpm extract:wireframe` converts the document into
-  `scripts/wireframe-content.json` (checked in, so seeding works without the
-  11 MB source).
-- `pnpm seed --force` builds the pages and glossary from it.
+- The document was converted into `scripts/wireframe-content.json` (checked
+  in, so the check below runs without the 11 MB source), and the pages and
+  glossary were seeded from it. The extractor and the seed did their job once
+  and are gone (deviation 45).
 - **`pnpm verify:copy` asserts every one of the 540 customer-facing paragraphs
   appears verbatim, both in `src/content/` and in the rendered HTML.** It runs
   as part of `pnpm check` and of the Netlify build command, so a deploy that
@@ -356,7 +357,7 @@ badly — it takes the whole CMS down with "Error loading the CMS configuration"
 
 `GlossaryList` genuinely has no settings: the entries come from the glossary
 collection, the heading and intro belong to the Hero above it, and its band is
-fixed rather than tunable (`FIXED_BAND` in the seed; see deviation 23). So it
+fixed rather than tunable. So it
 declares **no `props` object at all** rather than an empty one — the block type
 carries only its `anchor`. Inventing a field to satisfy the validator would
 have put a setting on a block that has none.
