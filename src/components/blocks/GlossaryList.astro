@@ -20,13 +20,11 @@
    Each entry is an anchor target for /glossary#<slug> links written into body
    copy elsewhere. scroll-mt clears the fixed nav toggle, which would otherwise
    sit on top of the term you just jumped to. */
-import { getCollection } from 'astro:content';
+import { glossaryInOrder } from '../../lib/collections';
 import RichText from '../ui/RichText.astro';
 import { BAND_X, bandY } from '../../lib/layout';
 
-const entries = (await getCollection('glossary')).sort((a, b) =>
-  a.data.term.localeCompare(b.data.term)
-);
+const entries = await glossaryInOrder();
 ---
 
 <section class:list={[BAND_X, 'w-full bg-ecru', bandY()]}>

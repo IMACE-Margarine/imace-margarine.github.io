@@ -1,5 +1,5 @@
 import type { APIRoute } from 'astro';
-import { getCollection } from 'astro:content';
+import { glossaryInOrder, pagesInOrder } from '../lib/collections';
 import { site } from '../lib/site';
 
 /* ---------------------------------------------------------------------------
@@ -35,10 +35,8 @@ export const GET: APIRoute = async (context) => {
   const base = context.site ?? new URL('http://localhost/');
   const url = (path: string) => new URL(path, base).href;
 
-  const pages = (await getCollection('pages')).sort((a, b) => a.data.order - b.data.order);
-  const glossary = (await getCollection('glossary')).sort((a, b) =>
-    a.data.term.localeCompare(b.data.term)
-  );
+  const pages = await pagesInOrder();
+  const glossary = await glossaryInOrder();
 
   const lines = [
     `# ${site.llms.title}`,

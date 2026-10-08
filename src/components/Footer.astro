@@ -10,12 +10,11 @@
    behind a toggle, so without this there is nowhere a reader can see the shape
    of the site at a glance. That list is derived from the pages collection, like
    the nav's. */
-import { getCollection } from 'astro:content';
+import { pageLinks } from '../lib/collections';
 import { site } from '../lib/site';
 import { BAND_X } from '../lib/layout';
 
-const pages = (await getCollection('pages')).sort((a, b) => a.data.order - b.data.order);
-const links = pages.map((page) => ({ label: page.data.title, href: `/${page.data.route}` }));
+const links = await pageLinks();
 
 /* Frozen at build time. The pattern lives in site.json so the whole string
    stays translatable rather than being assembled in the template. */
