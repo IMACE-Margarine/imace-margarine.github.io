@@ -1,4 +1,7 @@
-@import "tailwindcss";
+/* Classes are looked for in src/ only. Left to itself Tailwind reads every file
+   the repo tracks, and a word in the README, the docs or a script comment
+   ("outline", "static") became a real, unused rule. */
+@import "tailwindcss" source("..");
 
 /* ===========================================================================
    Design tokens — the single source of truth for the whole site.
