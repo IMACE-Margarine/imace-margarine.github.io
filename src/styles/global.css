@@ -20,13 +20,13 @@
   --font-serif: var(--font-noto-serif);
 
   /* -------------------------------------------------------------------------
-     Palette — verbatim from tokens.css.
+     Palette — verbatim from tokens.css, less `shadow`: no text on it passes
+     WCAG AA, so nothing uses it (docs/open-questions.md, question 8).
      The hairline border (--line, verdigris-ink at 14%) is written as
      border-verdigris-ink/14 at the call site, so it stays visibly derived.
      ------------------------------------------------------------------------- */
   --color-verdigris: #576238;     /* primary */
   --color-verdigris-ink: #2c331d; /* body text, dark backgrounds */
-  --color-shadow: #8d844d;        /* primary */
   --color-dandelion: #ffd95e;     /* accent — the "mark" colour */
   --color-gold-deep: #e8ab2e;     /* derived accent, highlights */
   --color-ecru: #f0eadc;          /* secondary bg, light text on dark */

@@ -24,7 +24,7 @@ depart from the design export, and who signed them off) and **open questions**
 | 12 | Site chrome (`src/content/site.json`) is a plain import validated with Zod rather than a content collection — a single nested entry would otherwise need a one-item array or a three-way union every call site has to narrow. Decap edits it as a `file` collection either way | Proposed by the build, flagged |
 | 13 | The nav's link list is derived from the pages collection (title/route/order) rather than stored in `site.json`, so there is one source of truth for what pages exist | Proposed by the build, flagged |
 | 14 | `Stats` split into two block types, `StatsTable` and `StatsTiles`, instead of one component with a `variant` prop. Each has its own component, `StatsTable.astro` and `StatsTiles.astro` | Project owner, this build |
-| 18 | `/specimen` is a temporary type-and-primitive reference page, not part of the site. **Delete before launch** — it is not in the nav, the footer, or the CTA chain, but it would still be crawlable | Build scaffolding |
+| 18 | ~~`/specimen` is a temporary type-and-primitive reference page, not part of the site. **Delete before launch** — it is not in the nav, the footer, or the CTA chain, but it would still be crawlable~~ **Deleted.** | Build scaffolding |
 | 19 | Glossary terms use the card-title token over supporting-copy definitions, matching how terms and definitions were already styled in the system, rather than the section-heading + body pair. A 40px heading per term would make a ten-entry reference page harder to scan, not easier | Proposed by the build, flagged |
 | 16 | Horizontal band padding steps down to 24px below `md`, then returns to the export's 64px. A flat 64px leaves only 247px of content on a 375px phone | Proposed by the build, flagged |
 | 20 | Presentation text from the design export — section kickers, the titles over the "ten things in every tub" grid and the five-core-oils carousel, and the `/benefits` stat tiles — was kept apart in `scripts/design-extras.json` while the pages were seeded from the wireframe. It is the only text on the site the client did not write. Since handover to the CMS it lives in `src/content` like everything else, and the seed and that file are gone (deviation 45) | Project owner, this build |
@@ -220,8 +220,8 @@ fail: `ecru` on `shadow` at 2.98:1, on every fourth box of the old four-colour
 cycle, against the 4.5:1 that 14.5px copy needs. No foreground fixes it (`paper`
 reaches 3.73:1, `verdigris-ink` 3.47:1). The design round (deviation 37) removed
 the cycle, so no text sits on `shadow` any more and `scripts/qa.mjs` carries no
-exceptions. If `shadow` comes back, it is for large type or
-decoration only.
+exceptions. With `/specimen` gone nothing used `shadow` at all, so it is out
+of the theme too. If it comes back, it is for large type or decoration only.
 
 **Settled, for the record.** Two further failures were `gold-deep` used as text
 on a pale ground — the `/planet` and `/benefits` tile figures at 1.78:1, and

@@ -32,7 +32,6 @@ const notes = [];
 const PALETTE = {
   verdigris: '#576238',
   'verdigris-ink': '#2c331d',
-  shadow: '#8d844d',
   dandelion: '#ffd95e',
   'gold-deep': '#e8ab2e',
   ecru: '#f0eadc',
@@ -143,7 +142,7 @@ if (!existsSync(dist)) {
 /* /admin is Decap's page, not one of ours. It has no h1, none of the site's
    copy and none of its tokens, and every check below would report on markup
    we do not write and cannot change. Excluded once here rather than exempted
-   check by check — the same treatment /specimen gets further down. */
+   check by check. */
 const pages = readdirSync(dist, { recursive: true })
   .map(String)
   .filter((f) => f.endsWith('.html') && !f.startsWith('admin/'));
@@ -212,16 +211,14 @@ for (const file of pages) {
 
 /* "Hard rule: no hardcoded UI strings in component templates… Required to keep
    future i18n a routing change, not a content audit." — requirements. Text
-   between tags in an .astro file is a string a translator will never find.
-
-   /specimen is excluded: it is build scaffolding, deleted before launch. */
+   between tags in an .astro file is a string a translator will never find. */
 const walk = (dir) =>
   readdirSync(dir, { withFileTypes: true }).flatMap((entry) =>
     entry.isDirectory() ? walk(join(dir, entry.name)) : [join(dir, entry.name)]
   );
 
 const src = join(here, '..', 'src');
-for (const file of walk(src).filter((f) => f.endsWith('.astro') && !f.endsWith('specimen.astro'))) {
+for (const file of walk(src).filter((f) => f.endsWith('.astro'))) {
   const body = readFileSync(file, 'utf8')
     .replace(/^---[\s\S]*?^---/m, '')          // frontmatter is code, not output
     .replace(/\{\/\*[\s\S]*?\*\/\}/g, '')      // comments
