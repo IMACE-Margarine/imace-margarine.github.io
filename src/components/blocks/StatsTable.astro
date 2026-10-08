@@ -2,7 +2,7 @@
 /* 8a. Stats, table variant — the Butter vs Margarine comparison, with the
    margarine column highlighted. Split from StatsTiles so the CMS can offer
    each variant with only its own fields; both are the same design component. */
-import Eyebrow from '../ui/Eyebrow.astro';
+import SectionHead from '../ui/SectionHead.astro';
 import Sources from '../ui/Sources.astro';
 import { BAND_X, bandY } from '../../lib/layout';
 
@@ -18,18 +18,10 @@ interface Props {
 }
 
 const { eyebrow, heading, colA, colB, rows, joined = false, joinedNext = false, sources } = Astro.props;
-const hasHead = Boolean(eyebrow || heading);
 ---
 
 <section class:list={[BAND_X, 'w-full bg-paper', bandY(joined, joinedNext)]}>
-  {
-    hasHead && (
-      <div class="mb-8.5 flex max-w-205 flex-col gap-3">
-        {eyebrow && <Eyebrow text={eyebrow} />}
-        {heading && <h2 class="font-serif text-h2">{heading}</h2>}
-      </div>
-    )
-  }
+  <SectionHead {eyebrow} {heading} class="mb-8.5 max-w-205 gap-3" />
 
   {/* Scrolls inside its own container rather than pushing the page sideways. */}
   <div class="max-w-245 overflow-x-auto">

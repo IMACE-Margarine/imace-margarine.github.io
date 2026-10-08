@@ -1,0 +1,30 @@
+---
+/* The eyebrow, heading and intro that open a block of items — a box grid, a
+   bullet list, a carousel, a table or a row of tiles. Each part is optional,
+   and with none of them nothing renders.
+
+   The spacing beneath it and its measure differ by block, so they come in as
+   `class`. */
+import Eyebrow from './Eyebrow.astro';
+import RichText from './RichText.astro';
+
+interface Props {
+  eyebrow?: string;
+  heading?: string;
+  /** Markdown. */
+  intro?: string;
+  class?: string;
+}
+
+const { eyebrow, heading, intro, class: className } = Astro.props;
+---
+
+{
+  (eyebrow || heading || intro) && (
+    <div class:list={['flex flex-col', className]}>
+      {eyebrow && <Eyebrow text={eyebrow} />}
+      {heading && <h2 class="font-serif text-h2">{heading}</h2>}
+      {intro && <RichText content={intro} class="max-w-205 text-body opacity-92" />}
+    </div>
+  )
+}
