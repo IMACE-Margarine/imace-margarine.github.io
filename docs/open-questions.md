@@ -219,8 +219,8 @@ throughout the document and may well be deliberate.
 fail: `ecru` on `shadow` at 2.98:1, on every fourth box of the old four-colour
 cycle, against the 4.5:1 that 14.5px copy needs. No foreground fixes it (`paper`
 reaches 3.73:1, `verdigris-ink` 3.47:1). The design round (deviation 37) removed
-the cycle, so no text sits on `shadow` any more and the exception in
-`scripts/qa.mjs` is gone. If `shadow` comes back, it is for large type or
+the cycle, so no text sits on `shadow` any more and `scripts/qa.mjs` carries no
+exceptions. If `shadow` comes back, it is for large type or
 decoration only.
 
 **Settled, for the record.** Two further failures were `gold-deep` used as text

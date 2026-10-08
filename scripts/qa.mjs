@@ -122,22 +122,6 @@ const PAIRS = [
   ['quote', 'ecru', 'verdigris-ink', 1, 'large'],
 ];
 
-/**
- * Failures that are the design system's to resolve, not this build's.
- *
- * A colour pairing is a brand decision: repainting one here would be redrawing
- * the design rather than implementing it. They are listed so the build stays
- * green while the question is open, and so that anything NOT listed fails
- * loudly. Each is written up in docs/open-questions.md with its numbers and
- * the options.
- */
-const ACCEPTED = new Map([
-  // Empty since the box colour cycle went: shadow, the one pairing that failed,
-  // is no longer used for text anywhere.
-]);
-
-const accepted = new Set();
-
 for (const [what, fg, bg, alpha, kind] of PAIRS) {
   const effective = alpha === 1 ? PALETTE[fg] : blend(PALETTE[fg], PALETTE[bg], alpha);
   const value = ratio(effective, PALETTE[bg]);
@@ -145,20 +129,8 @@ for (const [what, fg, bg, alpha, kind] of PAIRS) {
   const pair = `${what}: ${fg}${alpha === 1 ? '' : `/${Math.round(alpha * 100)}`} on ${bg}`;
   const line = `${pair} — ${value.toFixed(2)}:1, needs ${needed}:1`;
 
-  if (value >= needed) {
-    if (value < needed * 1.15) notes.push(`contrast  ${line} (passes, with little room)`);
-  } else if (ACCEPTED.has(pair)) {
-    accepted.add(pair);
-    notes.push(`contrast  ${line} — known: ${ACCEPTED.get(pair)}`);
-  } else {
-    problems.push(`contrast  ${line}`);
-  }
-}
-
-/* An entry that no longer describes a real failure is stale, and a stale
-   exception is how a fixed problem quietly comes back. */
-for (const pair of ACCEPTED.keys()) {
-  if (!accepted.has(pair)) problems.push(`contrast  "${pair}" is in ACCEPTED but now passes or no longer exists — remove it`);
+  if (value < needed) problems.push(`contrast  ${line}`);
+  else if (value < needed * 1.15) notes.push(`contrast  ${line} (passes, with little room)`);
 }
 
 /* ------------------------------------------------------------------- pages */
