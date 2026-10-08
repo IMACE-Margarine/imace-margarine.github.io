@@ -30,5 +30,7 @@ Netlify.
 
 - [`docs/cms.md`](docs/cms.md) — how the CMS is put together, running it
   locally, authentication, and restoring the handover content.
-- [`docs/open-questions.md`](docs/open-questions.md) — every deviation from the
-  design export, who approved it, and what is still open.
+- [`docs/decisions.md`](docs/decisions.md) — every deviation from the design
+  export, who approved it and why, and the questions since settled.
+- [`docs/open-questions.md`](docs/open-questions.md) — what is still undecided,
+  by who has to decide it, and the steps for handover day.
