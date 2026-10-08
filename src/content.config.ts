@@ -261,20 +261,23 @@ const photoBox = z
 
    Like the glossary slugs, anchors are set explicitly and never derived from a
    heading: editing the wording of a heading must not silently break a link. */
+const blockOf = <C extends string, P extends z.ZodTypeAny>(component: C, props: P) =>
+  z.object({ anchor: z.string().optional(), component: z.literal(component), props });
+
 const block = z.discriminatedUnion('component', [
-  z.object({ anchor: z.string().optional(), component: z.literal('Hero'), props: hero }),
-  z.object({ anchor: z.string().optional(), component: z.literal('Prose'), props: prose }),
-  z.object({ anchor: z.string().optional(), component: z.literal('MediaText'), props: mediaText }),
-  z.object({ anchor: z.string().optional(), component: z.literal('BoxGrid'), props: boxGrid }),
-  z.object({ anchor: z.string().optional(), component: z.literal('Carousel'), props: carousel }),
-  z.object({ anchor: z.string().optional(), component: z.literal('Quote'), props: quote }),
-  z.object({ anchor: z.string().optional(), component: z.literal('StatsTable'), props: statsTable }),
-  z.object({ anchor: z.string().optional(), component: z.literal('StatsTiles'), props: statsTiles }),
-  z.object({ anchor: z.string().optional(), component: z.literal('AudienceChooser'), props: audienceChooser }),
-  z.object({ anchor: z.string().optional(), component: z.literal('CTANext'), props: ctaNext }),
-  z.object({ anchor: z.string().optional(), component: z.literal('GlossaryList'), props: glossaryList }),
-  z.object({ anchor: z.string().optional(), component: z.literal('Photo'), props: photoBox }),
-  z.object({ anchor: z.string().optional(), component: z.literal('BulletList'), props: bulletList }),
+  blockOf('Hero', hero),
+  blockOf('Prose', prose),
+  blockOf('MediaText', mediaText),
+  blockOf('BoxGrid', boxGrid),
+  blockOf('Carousel', carousel),
+  blockOf('Quote', quote),
+  blockOf('StatsTable', statsTable),
+  blockOf('StatsTiles', statsTiles),
+  blockOf('AudienceChooser', audienceChooser),
+  blockOf('CTANext', ctaNext),
+  blockOf('GlossaryList', glossaryList),
+  blockOf('Photo', photoBox),
+  blockOf('BulletList', bulletList),
 ]);
 
 const pages = defineCollection({
