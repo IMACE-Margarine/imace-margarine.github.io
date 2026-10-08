@@ -66,12 +66,10 @@ outstanding with the client.
 
 ## What an editor cannot break
 
-The four gates in the build command (`pnpm check`, and the same line in
+The three gates in the build command (`pnpm check`, and the same line in
 `netlify.toml`) run on every save, so a bad edit fails the deploy rather than
 shipping:
 
-- `verify:copy` — every one of the 540 customer-facing wireframe paragraphs
-  still appears verbatim.
 - `verify:cms` — every field the content uses is still editable. This is the
   one that matters most: Decap silently drops keys it does not know about when
   an editor saves a block, so an undeclared field means copy disappearing from

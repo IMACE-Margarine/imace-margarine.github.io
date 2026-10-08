@@ -51,9 +51,10 @@ depart from the design export, and who signed them off) and **open questions**
 | 40 | **A full-bleed `Photo` block**, and images on carousel cards. Photo is edge to edge at one fixed 16:9 ratio, no caption. A carousel’s `imageStyle` puts card photographs at the foot of the card or behind its text, chosen per carousel so the designer can compare; background cards carry a heavy scrim that `pnpm qa` cannot check, so each real photograph needs looking at | Project owner, this build |
 | 41 | **Photographic heroes are at least a screen tall** (`min-h-svh`), including the mid-page professionals hero, and grow past it where the copy needs room. The flat-colour glossary hero is unchanged. The wordmark links to the home page | Project owner, this build |
 | 42 | **The `card` Prose variant is gone**; its three uses are a plain section and a callout. **Callouts** ("Did you know?", the chef’s note) are a full band on a strong ground with a rule down the side and larger type; their title is a serif label, not an Eyebrow, because the eyebrow’s dandelion mark vanishes on a dandelion band | Project owner, this build |
-| 43 | **`AudienceChooser` is a modal.** A native `<dialog>` opens when `/professionals` loads, once per browser session, and closes on the X, Escape, a click outside, or choosing a section. Without JavaScript the two links print inline in `<noscript>`. Its second button carried a designer’s note ("section later in this page — i will highlight it…"); that is in `copy-fixes.mjs` and removed | Project owner, this build |
-| 44 | **A `MediaText` may carry a photograph and a timeline together** (the Home history), the photograph under the text stretching to the timeline’s height. The timeline’s type steps down to make the room. Photo directions are held to the content files by `verify:copy`, not to the rendered page, since they leave the page when a photograph arrives | Project owner, this build |
+| 43 | **`AudienceChooser` is a modal.** A native `<dialog>` opens when `/professionals` loads, once per browser session, and closes on the X, Escape, a click outside, or choosing a section. Without JavaScript the two links print inline in `<noscript>`. Its second button carried a designer’s note ("section later in this page — i will highlight it…"); that is removed | Project owner, this build |
+| 44 | **A `MediaText` may carry a photograph and a timeline together** (the Home history), the photograph under the text stretching to the timeline’s height. The timeline’s type steps down to make the room. | Project owner, this build |
 | 45 | **The seed and the wireframe extractor are removed.** Both did their job once: the content has been edited by hand and in the CMS since, and `pnpm seed --force` had fallen behind the schema far enough to write blocks the build rejects. Restoring the handover content is a git operation, not a re-seed — see `docs/cms.md` | Project owner, this build |
+| 46 | **The copy is no longer held to the wireframe.** `verify:copy` is out of the build: after handover the client edits copy in the CMS, and a deploy that fails whenever a paragraph differs from the document would block every such edit. `scripts/copy-fixes.mjs` and `scripts/wireframe-content.json` existed only for it and are removed | Project owner, this build |
 
 ---
 
@@ -187,8 +188,9 @@ without repeating anything.
 
 ### 7. Six places where the site does not say what the document says
 
-All six are in `scripts/copy-fixes.mjs`, which both the seed and the verifier
-read — so this list is exhaustive by construction. Everything else is verbatim.
+These were the whole of the difference at handover; everything else was
+verbatim. Since then the copy is the client's to edit in the CMS, and nothing
+holds it to the document any more (deviation 46).
 
 | | Change |
 |---|---|
@@ -254,18 +256,18 @@ paragraph appears on the site verbatim — nothing cut, nothing summarised.**
 Only the designer's own instructions are dropped: bracketed notes, "Scroll down
 to…" markers, page banners and the document preamble.
 
-### How that is enforced
+### How that was enforced
 
-- The document was converted into `scripts/wireframe-content.json` (checked
-  in, so the check below runs without the 11 MB source), and the pages and
-  glossary were seeded from it. The extractor and the seed did their job once
-  and are gone (deviation 45).
-- **`pnpm verify:copy` asserts every one of the 540 customer-facing paragraphs
-  appears verbatim, both in `src/content/` and in the rendered HTML.** It runs
-  as part of `pnpm check` and of the Netlify build command, so a deploy that
-  has lost copy fails rather than shipping quietly.
+The document was converted into structured content, the pages and glossary
+were seeded from it, and `pnpm verify:copy` held every one of the 540
+customer-facing paragraphs to the rendered pages through the build. The site
+reached 100% of the wireframe's copy, up from 53%.
 
-The site now carries 100% of the wireframe's copy, up from 53%.
+That was the rule for building the site, not for running it. At handover the
+copy becomes the client's to edit, and a gate that fails the deploy when a
+paragraph changes would stop them publishing. The check, the converted
+document and the tools that produced the content are all removed
+(deviations 45 and 46); the handover content stays recoverable from git.
 
 ### Consequences worth knowing
 
