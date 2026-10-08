@@ -37,13 +37,14 @@ const problems = [];
 const collection = (name) => config.collections.find((c) => c.name === name);
 const fieldNames = (fields) => new Set((fields ?? []).map((f) => f.name));
 
-const blocks = collection('pages').fields.find((f) => f.name === 'blocks');
+const pageFields = collection('pages').fields;
+const blocks = pageFields.find((f) => f.name === 'blocks');
 const declared = new Map(
-  blocks.types.map((type) => {
+  blocks.types.map((type) => [
+    type.name,
     /* A block type with no settings has no props object — see cms-config.mjs. */
-    const props = type.fields.find((f) => f.name === 'props');
-    return [type.name, { block: fieldNames(type.fields), props: fieldNames(props?.fields) }];
-  })
+    { block: fieldNames(type.fields), props: type.fields.find((f) => f.name === 'props') },
+  ])
 );
 
 /** Walks a value against a field list, so nested lists are checked too. */
@@ -66,7 +67,6 @@ function checkValue(where, value, fields) {
 
 for (const file of readdirSync(join(root, 'src/content/pages'))) {
   const page = JSON.parse(readFileSync(join(root, 'src/content/pages', file), 'utf8'));
-  const pageFields = collection('pages').fields;
   for (const key of Object.keys(page)) {
     if (!fieldNames(pageFields).has(key)) problems.push(`pages/${file}: no CMS field for "${key}"`);
   }
@@ -81,11 +81,8 @@ for (const file of readdirSync(join(root, 'src/content/pages'))) {
     for (const key of Object.keys(block)) {
       if (key !== 'component' && !type.block.has(key)) problems.push(`${where}: no CMS field for "${key}"`);
     }
-    const props = blocks.types
-      .find((t) => t.name === block.component)
-      .fields.find((f) => f.name === 'props');
-    if (props) {
-      checkValue(`${where} props`, block.props, props.fields);
+    if (type.props) {
+      checkValue(`${where} props`, block.props, type.props.fields);
     } else if (block.props && Object.keys(block.props).length) {
       /* The type declares no settings, so anything stored under props is
          invisible to the editor and dropped on the next save. */
@@ -97,15 +94,14 @@ for (const file of readdirSync(join(root, 'src/content/pages'))) {
 const site = JSON.parse(readFileSync(join(root, 'src/content/site.json'), 'utf8'));
 checkValue('site.json', site, collection('site').files[0].fields);
 
+const glossaryNames = fieldNames(collection('glossary').fields);
+if (!glossaryNames.has('body')) problems.push('glossary: no CMS field for the definition body');
 for (const file of readdirSync(join(root, 'src/content/glossary'))) {
   const frontmatter = readFileSync(join(root, 'src/content/glossary', file), 'utf8')
     .split('---')[1] ?? '';
-  const keys = [...frontmatter.matchAll(/^(\w+):/gm)].map((m) => m[1]);
-  const names = fieldNames(collection('glossary').fields);
-  for (const key of keys) {
-    if (!names.has(key)) problems.push(`glossary/${file}: no CMS field for "${key}"`);
+  for (const [, key] of frontmatter.matchAll(/^(\w+):/gm)) {
+    if (!glossaryNames.has(key)) problems.push(`glossary/${file}: no CMS field for "${key}"`);
   }
-  if (!names.has('body')) problems.push('glossary: no CMS field for the definition body');
 }
 
 /* --------------------------------------- 2. what Decap will refuse to load */
