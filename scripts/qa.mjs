@@ -22,21 +22,21 @@ import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const here = dirname(fileURLToPath(import.meta.url));
-const dist = join(here, '..', 'dist');
+const root = join(here, '..');
+const dist = join(root, 'dist');
 
 const problems = [];
 const notes = [];
 
 /* ------------------------------------------------------------------ colour */
 
+/* Read from the theme, so the check can never test colours the site has
+   stopped using. White is Tailwind's own, not a theme colour. */
 const PALETTE = {
-  verdigris: '#576238',
-  'verdigris-ink': '#2c331d',
-  dandelion: '#ffd95e',
-  'gold-deep': '#e8ab2e',
-  ecru: '#f0eadc',
-  'sage-tint': '#eef1e2',
-  paper: '#fffdf8',
+  ...Object.fromEntries(
+    [...readFileSync(join(root, 'src/styles/global.css'), 'utf8').matchAll(/--color-([\w-]+):\s*(#[0-9a-f]{6})/gi)]
+      .map(([, name, hex]) => [name, hex])
+  ),
   white: '#ffffff',
 };
 
@@ -122,6 +122,10 @@ const PAIRS = [
 ];
 
 for (const [what, fg, bg, alpha, kind] of PAIRS) {
+  if (!PALETTE[fg] || !PALETTE[bg]) {
+    problems.push(`contrast  ${what}: ${fg} on ${bg} — not a colour in the theme`);
+    continue;
+  }
   const effective = alpha === 1 ? PALETTE[fg] : blend(PALETTE[fg], PALETTE[bg], alpha);
   const value = ratio(effective, PALETTE[bg]);
   const needed = kind === 'large' || kind === 'ui' ? 3 : 4.5;
@@ -175,6 +179,18 @@ for (const file of pages) {
     if (!heading.text) problems.push(`${where}  empty <h${heading.level}>`);
   }
 
+  /* The mark, and only before a label. "A small dandelion-yellow rounded
+     rectangle placed BEFORE an eyebrow label or nav link is the system's one
+     recurring graphic device… Do not introduce a trailing-dot variant
+     anywhere. Treat as a hard design-QA constraint." — requirements. A comment
+     in Mark.astro says so; this makes it true. */
+  for (const match of html.matchAll(/<span[^>]*\bbg-dandelion\b[^>]*><\/span>/g)) {
+    const before = html.slice(0, match.index).trimEnd();
+    if (!before.endsWith('>')) {
+      problems.push(`${where}  the mark follows text instead of preceding it: …${before.slice(-40)}`);
+    }
+  }
+
   /* Anything interactive needs a name, and anything pictorial needs alt. */
   for (const [tag] of html.matchAll(/<img\b[^>]*>/g)) {
     if (attr(tag, 'alt') === undefined) problems.push(`${where}  <img> without alt: ${tag.slice(0, 70)}`);
@@ -190,23 +206,6 @@ for (const file of pages) {
   }
 }
 
-/* ------------------------------------------------- the mark, and only there */
-
-/* "A small dandelion-yellow rounded rectangle placed BEFORE an eyebrow label or
-   nav link is the system's one recurring graphic device… Do not introduce a
-   trailing-dot variant anywhere. Treat as a hard design-QA constraint."
-   — requirements. A comment in Mark.astro says so; this makes it true. */
-for (const file of pages) {
-  const html = readFileSync(join(dist, file), 'utf8');
-  const where = `/${file.replace(/index\.html$/, '')}`;
-  for (const match of html.matchAll(/<span[^>]*\bbg-dandelion\b[^>]*><\/span>/g)) {
-    const before = html.slice(0, match.index).trimEnd();
-    if (!before.endsWith('>')) {
-      problems.push(`${where}  the mark follows text instead of preceding it: …${before.slice(-40)}`);
-    }
-  }
-}
-
 /* ------------------------------------------------ strings in the templates */
 
 /* "Hard rule: no hardcoded UI strings in component templates… Required to keep
@@ -217,7 +216,7 @@ const walk = (dir) =>
     entry.isDirectory() ? walk(join(dir, entry.name)) : [join(dir, entry.name)]
   );
 
-const src = join(here, '..', 'src');
+const src = join(root, 'src');
 for (const file of walk(src).filter((f) => f.endsWith('.astro'))) {
   const body = readFileSync(file, 'utf8')
     .replace(/^---[\s\S]*?^---/m, '')          // frontmatter is code, not output
