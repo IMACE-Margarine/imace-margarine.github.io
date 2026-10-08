@@ -7,8 +7,8 @@ Saving commits to `main`, which deploys.
 
 | Thing | Where | Made by |
 |---|---|---|
-| The admin page | `public/admin/index.html` | Hand-written; it is four lines of shell |
-| The Decap bundle | `public/admin/decap-cms.js` | `pnpm cms:bundle`, copied out of `node_modules`. Gitignored |
+| The admin page | `public/admin/index.html` | Hand-written; a page shell that loads the bundle |
+| The Decap bundle | `public/admin/decap/` | `pnpm cms:bundle`, copied out of `node_modules`. Gitignored |
 | The content model | `public/admin/config.yml` | `pnpm cms:config`, generated from `scripts/cms-config.mjs` |
 
 **Never edit `config.yml` by hand.** It is generated, and `pnpm verify:cms`
@@ -16,7 +16,7 @@ fails the build when the committed copy is not what the generator produces.
 Edit `scripts/cms-config.mjs` and regenerate.
 
 `pnpm build` runs `cms:bundle` first, so a deploy always ships the bundle the
-lockfile pins. Locally it only needs running once — the file stays put.
+lockfile pins. Locally it only needs running once — the files stay put.
 
 ## Editing locally, without GitHub or a deploy
 
@@ -80,7 +80,7 @@ shipping:
   excluded; it is Decap's page, not ours.
 - The Zod schemas in `src/content.config.ts`, via the build itself.
 
-Two rules the CMS cannot express, and so enforces at build time with a message
+Rules the CMS cannot express, and so enforces at build time with a message
 naming the field:
 
 - A `MediaText` block needs a photograph, a timeline, or both.

@@ -10,7 +10,7 @@ depart from the design export, and who signed them off) and **open questions**
 
 | # | Deviation | Approved by |
 |---|---|---|
-| 1 | Glossary built as a dedicated list — not the Carousel the export uses on Mythbusters, which cannot be scanned, searched or read straight through. Two columns from `md`, each entry in its own card | Pre-approved in `requirements/margarine-requirements.md`; boxed on the project owner's call |
+| 1 | Glossary built as a dedicated list — not the Carousel the export uses on Mythbusters, which cannot be scanned, searched or read straight through. One column at the reading measure, each entry in its own card | Pre-approved in `requirements/margarine-requirements.md`; boxed on the project owner's call |
 | 2 | Glossary added as a 7th nav link; Mythbusters' CTANext → `/glossary`; Glossary's CTANext → imace.org; the removed carousel block replaced by a `callout` Prose block | Project owner, this build |
 | 3 | Site-wide footer added — absent from the design export entirely | Project owner, this build |
 | 4 | Carousel arrows step one card at a time, not ~90% of track width as `components.md` specifies | Project owner, this build |
@@ -23,7 +23,7 @@ depart from the design export, and who signed them off) and **open questions**
 | 11 | `GlossaryList` added as an 11th block type, so the Glossary stays a normal ordered-block page composing a Hero and CTANext from data rather than a hand-built template | Follows from deviations 1 and 2 |
 | 12 | Site chrome (`src/content/site.json`) is a plain import validated with Zod rather than a content collection — a single nested entry would otherwise need a one-item array or a three-way union every call site has to narrow. Decap edits it as a `file` collection either way | Proposed by the build, flagged |
 | 13 | The nav's link list is derived from the pages collection (title/route/order) rather than stored in `site.json`, so there is one source of truth for what pages exist | Proposed by the build, flagged |
-| 14 | `Stats` split into two block types, `StatsTable` and `StatsTiles`, instead of one component with a `variant` prop. Both render through a single `Stats.astro` — it is a content-modelling split, not a second component | Project owner, this build |
+| 14 | `Stats` split into two block types, `StatsTable` and `StatsTiles`, instead of one component with a `variant` prop. Each has its own component, `StatsTable.astro` and `StatsTiles.astro` | Project owner, this build |
 | 18 | `/specimen` is a temporary type-and-primitive reference page, not part of the site. **Delete before launch** — it is not in the nav, the footer, or the CTA chain, but it would still be crawlable | Build scaffolding |
 | 19 | Glossary terms use the card-title token over supporting-copy definitions, matching how terms and definitions were already styled in the system, rather than the section-heading + body pair. A 40px heading per term would make a ten-entry reference page harder to scan, not easier | Proposed by the build, flagged |
 | 16 | Horizontal band padding steps down to 24px below `md`, then returns to the export's 64px. A flat 64px leaves only 247px of content on a 375px phone | Proposed by the build, flagged |

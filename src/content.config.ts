@@ -185,8 +185,8 @@ const quote = z.object({
    would see no error until the next build failed with a Zod message they
    cannot act on. Splitting makes that state impossible to create.
 
-   Both still render through one Stats.astro — this is a content-modelling
-   split, not a second component. Deviation 14. */
+   Each renders through its own component, StatsTable.astro and
+   StatsTiles.astro. Deviation 14. */
 const statsTable = z.object({
   eyebrow: z.string().optional(),
   heading: z.string().optional(),

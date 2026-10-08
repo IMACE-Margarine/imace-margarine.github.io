@@ -4,7 +4,7 @@
  *
  *   pnpm verify:cms
  *
- * Two checks, both aimed at the failure that is silent:
+ * Three checks, each aimed at a failure that is silent:
  *
  * 1. Every component and every field present in src/content/ is declared in
  *    the model. A field Decap does not know about is not shown to the editor
@@ -15,7 +15,9 @@
  *    the Zod schema produces a key the schema rejects, and the next build says
  *    so out loud.
  *
- * 2. public/admin/config.yml is what scripts/cms-config.mjs currently produces.
+ * 2. The config has no empty field list, which Decap refuses to load.
+ *
+ * 3. public/admin/config.yml is what scripts/cms-config.mjs currently produces.
  *    Without this the generated file is just a copy that can be edited in place
  *    and fall behind, which is the drift the generator exists to prevent.
  */

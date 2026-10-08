@@ -9,8 +9,7 @@
     The client likes solid, bold grounds with light type on them, so `dark`,
     `verdigris` and `dandelion` are the ones the site leans on; the three
     neutrals are the rests between them. Verdigris takes light type at 5.4:1.
-    Shadow takes none that passes (3:1), which is why it is not a band tone —
-    it stays in the box cycle for large type only. */
+    Shadow takes none that passes (3:1), which is why it is not a band tone. */
 export const TONES = ['cream', 'sage', 'paper', 'dark', 'verdigris', 'dandelion'] as const;
 export type Tone = (typeof TONES)[number];
 
