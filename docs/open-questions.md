@@ -11,11 +11,11 @@ depart from the design export, and who signed them off) and **open questions**
 | # | Deviation | Approved by |
 |---|---|---|
 | 1 | Glossary built as a dedicated list — not the Carousel the export uses on Mythbusters, which cannot be scanned, searched or read straight through. One column at the reading measure, each entry in its own card | Pre-approved in `requirements/margarine-requirements.md`; boxed on the project owner's call |
-| 2 | Glossary added as a 7th nav link; Mythbusters' CTANext → `/glossary`; Glossary's CTANext → imace.org; the removed carousel block replaced by a `callout` Prose block | Project owner, this build |
+| 2 | Glossary added as a 7th nav link; Mythbusters' CTANext → `/glossary`; Glossary's CTANext → imace.org | Project owner, this build |
 | 3 | Site-wide footer added — absent from the design export entirely | Project owner, this build |
 | 4 | Carousel arrows step one card at a time, not ~90% of track width as `components.md` specifies | Project owner, this build |
 | 5 | Body copy is markdown-rendered rather than `white-space: pre-line` | Project owner, this build |
-| 6 | AudienceChooser is a signpost holding only two labels and the anchors they jump to. The two audience sections are ordinary blocks at their wireframe positions — not panels inside the block. This restores what the wireframe actually specifies; see open question 8 | Project owner, this build |
+| 6 | AudienceChooser is a signpost holding only two labels and the anchors they jump to. The two audience sections are ordinary blocks at their wireframe positions — not panels inside the block. This restores what the wireframe actually specifies. Since made a modal: deviation 43 | Project owner, this build |
 | 7 | Nav lifted out of each page's block list into the layout (identical props on all 6 pages; leaving it deletable per-page is a content-modelling hazard) | Proposed by the build, flagged |
 | 8 | Skip-to-content link and `<th scope>` on the Stats table added for accessibility | Proposed by the build, flagged |
 | 9 | Routes shortened from `content.json` ids: `/ingredients`, `/benefits`, `/planet`, `/professionals`, `/mythbusters` | Project owner, this build |
@@ -25,7 +25,7 @@ depart from the design export, and who signed them off) and **open questions**
 | 13 | The nav's link list is derived from the pages collection (title/route/order) rather than stored in `site.json`, so there is one source of truth for what pages exist | Proposed by the build, flagged |
 | 14 | `Stats` split into two block types, `StatsTable` and `StatsTiles`, instead of one component with a `variant` prop. Each has its own component, `StatsTable.astro` and `StatsTiles.astro` | Project owner, this build |
 | 18 | ~~`/specimen` is a temporary type-and-primitive reference page, not part of the site. **Delete before launch** — it is not in the nav, the footer, or the CTA chain, but it would still be crawlable~~ **Deleted.** | Build scaffolding |
-| 19 | Glossary terms use the card-title token over supporting-copy definitions, matching how terms and definitions were already styled in the system, rather than the section-heading + body pair. A 40px heading per term would make a ten-entry reference page harder to scan, not easier | Proposed by the build, flagged |
+| 19 | Glossary terms use the card-title token over supporting-copy definitions, matching how terms and definitions were already styled in the system, rather than the section-heading + body pair. A 40px heading per term would make a 27-entry reference page harder to scan, not easier | Proposed by the build, flagged |
 | 16 | Horizontal band padding steps down to 24px below `md`, then returns to the export's 64px. A flat 64px leaves only 247px of content on a 375px phone | Proposed by the build, flagged |
 | 20 | Presentation text from the design export — section kickers, the titles over the "ten things in every tub" grid and the five-core-oils carousel, and the `/benefits` stat tiles — was kept apart in `scripts/design-extras.json` while the pages were seeded from the wireframe. It is the only text on the site the client did not write. Since handover to the CMS it lives in `src/content` like everything else, and the seed and that file are gone (deviation 45) | Project owner, this build |
 | 21 | The five core oils render as a Carousel, as in the export. The wireframe lists them as five items and says nothing about arrangement, so grid vs. carousel is a layout decision, recorded in the content | Project owner, this build |
@@ -43,7 +43,7 @@ depart from the design export, and who signed them off) and **open questions**
 | 30 | `/llms.txt` lists every glossary term with its own `/glossary#slug` link, rather than linking the glossary page once. The definitions are the part of this site most likely to be quoted, every term already has a stable anchor, and a definition is short enough to be its own note. `/llms-full.txt`, the optional companion carrying every page's complete text, is deliberately not generated: the requirements name `llms.txt`, and the full copy is already on seven crawlable pages | Project owner, this build |
 | 15 | The Glossary page has a Hero like every other page, but with no photograph — it was added after the design was handed over and has no photo direction, and inventing one would be putting words in the designer's mouth. A flat band, 52vh rather than 88vh, since there is no photograph to show | Project owner, this build |
 | 34 | **The CMS backend is `github`, not `git-gateway`.** The requirements chose Netlify specifically for Git Gateway, which would have let editors sign in with an email address and never touch GitHub. Netlify has since deprecated it — "new Git Gateway configurations are not recommended… we will no longer fix bugs" — and this site would have been a new one. Decap's `github` backend, authenticated through Netlify's OAuth provider service, is supported. **The client has to agree to the consequence: an editor now needs a GitHub account with push access to the repository.** | Project owner, this build — **client sign-off outstanding** |
-| 35 | Photographs are served through the Netlify Image CDN rather than `astro:assets`, which couples `PhotoSlot` to the host in exchange for not rebuilding the eleven block schemas around the `image()` helper. Off Netlify the photograph is unoptimised, not missing. See open question 2 | Project owner, this build |
+| 35 | Photographs are served through the Netlify Image CDN rather than `astro:assets`, which couples `PhotoSlot` to the host in exchange for not rebuilding the block schemas around the `image()` helper. Off Netlify the photograph is unoptimised, not missing. See open question 2 | Project owner, this build |
 | 36 | **The design round.** The designer’s corrections and the client’s verbal ones (solid bold backgrounds with light type; fewer and calmer boxes; more side-scroll; one left margin; heroes at least a screen tall; a modal for the professionals question; stronger "Did you know?") are implemented as deviations 37–44. The seed was not updated for them: `src/content/` has been the source of truth since the CMS shipped. The seed has since been removed (deviation 45) | Project owner, this build |
 | 37 | **Boxes are stacked and limited to three.** A `BoxGrid` is up to three light, full-width boxes, one above the next; the schema rejects a fourth. No grid of mixed widths, no boxes inside boxes, no four-colour cycle. Longer lists are a `Carousel` when every item is short (about 330 characters or fewer — the cutoff that keeps a card from being half a screen tall; the 150 characters first proposed would have made nearly every list bullets) and a new `BulletList` block when any item runs longer. Strong colour is kept for stat tiles only | Project owner, this build |
 | 38 | **Bands are bold, and neighbours that match are one section.** Band tones gain `verdigris` and `dandelion` beside the pale neutrals and `dark`; `Carousel`, `MediaText` and `StatsTiles` gain a tone. A band whose tone matches the band above renders joined, with no seam, so a "case study" (the oils, palm oil, margarine versus butter…) is grouped by giving its blocks one tone. Shadow is not a band tone: light type on it is 3:1, short of the 4.5:1 body copy needs | Project owner, this build |
@@ -99,27 +99,26 @@ CDN.** Decap commits one file per photograph, so without this a 2400px image
 would be sent to a 375px phone. `PhotoSlot` emits a `srcset` of
 `/.netlify/images?url=…&w=…` URLs; Netlify picks AVIF or WebP from the
 browser's `Accept` header and caches the result at the edge. Relative source
-paths need no configuration. Decap's own `media_processing` converts and caps
-each upload in the browser first, so a camera original never enters git.
+paths need no configuration. Decap's own `media_processing` converts each
+upload to WebP in the browser, but it cannot cap the size, so supplied
+photographs go through `pnpm photo` instead (see `docs/cms.md`).
 
 **The cost is that optimisation is host-coupled.** `PhotoSlot` reads
 `process.env.NETLIFY` and emits the plain `src` everywhere else — in `astro
 dev`, in `astro preview`, and on any other host the photograph is unoptimised
 rather than missing. It is the only place in the site that knows where it is
-hosted. Transformations are metered on Netlify plans. The site now has 35
-photograph slots at four to five widths each — about 150–175 unique
-transformations — which should be well inside a quota, but check the plan before
-launch.
+hosted. Transformations are metered on Netlify plans. The site has 34
+photographs at four to five widths each — about 150 unique transformations —
+which should be well inside a quota, but check the plan before launch.
 
 **`astro:assets` was the alternative and was not taken.** It gives the same
 formats at build time, hermetically and without the host coupling — the honest
 advantage. But `image()` is only available inside `schema: ({ image }) => …`,
-so the eleven block schemas in `src/content.config.ts`, which are module-level
+so the block schemas in `src/content.config.ts`, which are module-level
 consts composed into a discriminated union, would all have had to become
 functions taking `image`; and Decap would have had to be configured to write
 content-relative media paths, the least well-trodden corner of its config.
-That is a structural change to the project's most load-bearing file to serve
-nine photographs. If the site ever leaves Netlify, this is the thing to build.
+That is a structural change to the project's most load-bearing file. If the site ever leaves Netlify, this is the thing to build.
 
 **Alt text is enforced in the Zod schema, not in Decap.** `pnpm qa` fails any
 `<img>` without an `alt`, so a photograph saved without alt text has to be
@@ -149,9 +148,6 @@ render, not because the wording is approved.
 | Where | String |
 |---|---|
 | Nav + page title | "Glossary" |
-| Glossary intro | "The words that come up when people talk about margarine — what they mean, in plain language." |
-| Mythbusters callout eyebrow | "Terms Worth Knowing" |
-| Mythbusters callout body | "The terms that come up throughout this site — from ALA to trans fatty acids — are explained in the [glossary](/glossary)." |
 | Mythbusters CTA label | "Glossary" |
 | Footer blurb | "IMACE is the European Margarine Association." |
 | Footer legal labels | "Privacy statement", "Legal notice" — both pointing at imace.org pending real URLs |
@@ -160,10 +156,10 @@ render, not because the wording is approved.
 | `/llms.txt` summary | "Plain-language information about margarine: what it is made of, how it is made, what it contributes to a healthy diet, its environmental footprint, and how it is used in professional kitchens. Published by IMACE, the European Margarine Association." |
 | `/llms.txt` headings | "Pages", "Glossary" |
 
-Reused from the export rather than invented: the glossary list heading ("Terms
-worth knowing") and the outbound CTA ("Stay in the loop" / "Visit IMACE.org"),
-which simply moved from Mythbusters to the Glossary page as the sequence's new
-final step.
+Reused from the export rather than invented: the outbound CTA ("Stay in the
+loop" / "Visit IMACE.org"), which moved from Mythbusters to the Glossary page as
+the sequence's new final step. The Glossary's heading and intro are the
+client's, from the wireframe.
 
 ### 6. The `/benefits` stat tiles quote the copy twice — designer to confirm
 
@@ -186,7 +182,7 @@ Contrast `/planet`, where the client wrote the stats as standalone sentences
 ("Less than ⅓ of the carbon footprint.") and a tile can present one whole
 without repeating anything.
 
-### 7. Six places where the site does not say what the document says
+### 7. Five places where the site does not say what the document says
 
 These were the whole of the difference at handover; everything else was
 verbatim. Since then the copy is the client's to edit in the CMS, and nothing
@@ -232,10 +228,11 @@ colour rather than going to ink. Deviation 33.
 
 ### 9. Glossary anchors are fixed from now on
 
-The ten `/glossary#<slug>` anchors were assigned once, when the content was
-seeded, and stored explicitly in each entry's frontmatter.
-They are deliberately not derived from the term text. Changing a `slug` after
-launch breaks any inbound link using it, so treat them as permanent:
+Every `/glossary#<slug>` anchor was assigned once, when the content was
+seeded, and is stored explicitly in its entry's frontmatter — deliberately not
+derived from the term text. Changing a `slug` after launch breaks any inbound
+link using it, so treat all 27 as permanent. These ten were already published
+before the glossary was complete:
 
 `ala` · `cholesterol` · `emulsifier` · `fractionation` ·
 `interesterification` · `ldl-cholesterol` · `nova` ·
@@ -287,7 +284,7 @@ document and the tools that produced the content are all removed
   The Planet figures are tiles again: the client set "Less than ⅓" in bold, so
   the split between value and label is the client's own and the sentence still
   reads whole. The `/benefits` tiles are the case where it does not work — see
-  open question 7.
+  open question 6.
 
 ### Still open
 
@@ -299,13 +296,6 @@ summarising that is not allowed here. Worth a design decision: leave it,
 or give the page a component that can hold a question and its full answer
 (a disclosure list, with the answers open by default so nothing is hidden from
 a reader without JavaScript, or from a search engine).
-
-**Four grids hold a single box.** On `/planet` and `/mythbusters` a section's
-only sub-section renders as a one-box grid, which is a full-width colour block.
-It reads as a deliberate callout rather than as a broken grid, so it is left
-alone — but if the design wants those as something else, they are the four to
-look at: "It's kinder to animals", "Water: an often-overlooked advantage" and
-"No new development on peatland" (twice).
 
 ## Decap CMS notes
 
@@ -322,14 +312,14 @@ Confirmed against the Decap docs while modelling the content:
 
 ### Still exposed to the same limitation: MediaText
 
-`MediaText` has the same disjoint-variant shape as Stats did — `photoLabel` for
-the photo column, `timelineItems` for the timeline column — and a Zod refinement
-enforcing exactly one of them. Decap will show both fields together, and an
-editor filling both or neither gets a failed build rather than an inline error.
+`MediaText` takes a photograph, a timeline, or both (deviation 44), and a Zod
+refinement requires at least one. Decap shows every field together, so an
+editor who fills neither gets a failed build, naming the block, rather than an
+inline error; the block's hint in the CMS says so.
 
-Left as-is deliberately: there is exactly one MediaText block in the whole site,
-it is the timeline variant, and the photo variant is never used. If a second one
-is ever added, split it the same way as Stats.
+Not split the way Stats was: the three uses are two photographs and one
+photograph-plus-timeline, so the variants overlap rather than being disjoint,
+and splitting would mean two block types for one layout.
 
 ### Sync between `config.yml` and the content — settled
 
