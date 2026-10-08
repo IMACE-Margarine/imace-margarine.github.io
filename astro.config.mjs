@@ -27,20 +27,28 @@ const MATH =
 
 /**
  * One @font-face per weight, pointing straight at the packaged woff2.
+ *
+ * Astro types a family's variants as a non-empty list; `map` cannot say that,
+ * so the first weight is mapped on its own.
  * @param {string} family  fontsource package name, e.g. 'noto-serif'
- * @param {number[]} weights
+ * @param {[number, ...number[]]} weights
  * @param {string} subset  'latin' | 'math'
  * @param {string} range   matching unicode-range
  */
-const variants = (family, weights, subset, range) =>
-  weights.map((weight) => ({
-    src: [
+const variants = (family, [first, ...rest], subset, range) => {
+  /** @param {number} weight */
+  const variant = (weight) => ({
+    src: /** @type {[string]} */ ([
       `./node_modules/@fontsource/${family}/files/${family}-${subset}-${weight}-normal.woff2`,
-    ],
+    ]),
     weight,
     style: /** @type {const} */ ('normal'),
     unicodeRange: /** @type {[string]} */ ([range]),
-  }));
+  });
+  /** @type {[ReturnType<typeof variant>, ...ReturnType<typeof variant>[]]} */
+  const list = [variant(first), ...rest.map(variant)];
+  return list;
+};
 
 const local = fontProviders.local();
 
