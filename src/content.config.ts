@@ -8,7 +8,7 @@ import { MAX_BOXES, TONES } from './lib/tokens';
 
    These mirror the prop contracts in requirements/design-export/components.md.
    Where the export's own data contradicts that document, the data wins and the
-   difference is recorded in docs/open-questions.md.
+   difference is recorded in docs/decisions.md.
 
    Fields marked "markdown" are rendered through @astrojs/markdown-remark, which
    is what allows body copy to carry links (notably to /glossary#<slug>). Every
@@ -235,7 +235,7 @@ const ctaNext = z.object({
 
 /* GlossaryList — not in the design export.
    The Glossary is a required page with a bespoke layout (see deviations 1 and 2
-   in docs/open-questions.md). Modelling it as a block keeps the glossary page a
+   in docs/decisions.md). Modelling it as a block keeps the glossary page a
    normal ordered-block page rather than a hand-built template, so it still
    composes a Hero and a CTANext from data.
 

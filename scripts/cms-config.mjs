@@ -158,7 +158,7 @@ const BLOCK_TYPES = [
       'text beside it; with a Timeline, text beside that; with both, the',
       'photograph goes under the text and the Timeline takes the second column.',
       'A photo direction counts as a photograph. Filling neither fails the build.',
-      'See docs/open-questions.md.',
+      'See docs/decisions.md.',
     ]
   ),
 
@@ -267,7 +267,7 @@ const BLOCK_TYPES = [
       'the page heading belongs to the Hero above it. It therefore has no props',
       'object — Decap refuses to load a config with an empty object widget, and',
       'inventing a field to satisfy it would put a setting on a block that has',
-      'none. See docs/open-questions.md.',
+      'none. See docs/decisions.md.',
     ]
   ),
 ];
@@ -396,7 +396,7 @@ export const config = {
 
      The cost lands on the client, and it is the one thing about this change
      they have to agree to: an editor now needs a GitHub account with push
-     access to the repo below. See docs/open-questions.md. */
+     access to the repo below. See docs/decisions.md, deviation 34. */
   backend: {
     name: 'github',
     repo: 'twlyp/imace-margarine',

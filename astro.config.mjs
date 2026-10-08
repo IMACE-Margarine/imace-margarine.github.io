@@ -74,7 +74,7 @@ export default defineConfig({
       options: {
         variants: [
           // 700/900 per components.md, plus 400 for the pull-quote — see the
-          // discrepancy note in docs/open-questions.md.
+          // discrepancy note in docs/decisions.md.
           ...variants('noto-serif', [400, 700, 900], 'latin', LATIN),
           ...variants('noto-serif', [400, 700, 900], 'math', MATH),
         ],

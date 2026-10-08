@@ -61,8 +61,8 @@ Setting it up is a one-off, off the repo:
 **Every editor needs a GitHub account with push access.** This is a change from
 what the requirements promised, and the reason is that Netlify deprecated Git
 Gateway — the service that would have let editors use an email address and no
-GitHub account at all. Deviation 34 in `open-questions.md` records it; it is
-outstanding with the client.
+GitHub account at all. Deviation 34 in `decisions.md` records it; the client's
+agreement is open question 2.
 
 ## What an editor cannot break
 
@@ -96,7 +96,7 @@ level looks the same. Only their order counts: a larger heading above a
 smaller one.
 
 Decap has no conditional field visibility, so every field is shown and the hint
-explains the rule. See `open-questions.md`.
+explains the rule. See `decisions.md`.
 
 ## Backgrounds and grouping
 

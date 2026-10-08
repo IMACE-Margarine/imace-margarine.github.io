@@ -21,7 +21,7 @@
 
   /* -------------------------------------------------------------------------
      Palette — verbatim from tokens.css, less `shadow`: no text on it passes
-     WCAG AA, so nothing uses it (docs/open-questions.md, question 8).
+     WCAG AA, so nothing uses it (docs/decisions.md, "Contrast").
      The hairline border (--line, verdigris-ink at 14%) is written as
      border-verdigris-ink/14 at the call site, so it stays visibly derived.
      ------------------------------------------------------------------------- */
@@ -89,7 +89,7 @@
   --text-h2--line-height: 1.2;
   --text-h2--font-weight: 900;
 
-  /* blockquote — note weight 400, see docs/open-questions.md.
+  /* blockquote — note weight 400, see docs/decisions.md.
      The `pending` state overrides size and adds italic. */
   --text-quote: 26px;
   --text-quote--line-height: 1.5;
