@@ -1,43 +1,34 @@
-# Astro Starter Kit: Minimal
+# Margarine
 
-```sh
-pnpm create astro@latest -- --template minimal
-```
+The IMACE margarine site: seven pages and a glossary, built with Astro and
+Tailwind, edited by the client through Decap CMS at `/admin/`, deployed on
+Netlify.
 
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
+## Commands
 
-## 🚀 Project Structure
+| Command | What it does |
+|---|---|
+| `pnpm dev` | Dev server at `localhost:4321` |
+| `pnpm build` | Copies in the Decap bundle, then builds to `dist/` |
+| `pnpm check` | Builds, then runs `verify:cms` and `qa`: the same gates as the Netlify build |
+| `pnpm verify:cms` | Fails if a field in the content is not editable in the CMS, or `config.yml` is stale |
+| `pnpm qa` | Audits `dist/`: headings, accessible names, colour contrast, hardcoded strings |
+| `pnpm cms:config` | Regenerates `public/admin/config.yml` from `scripts/cms-config.mjs` |
+| `pnpm photo <file> <name> [--hero]` | Resizes and converts a photograph into `public/images/` |
 
-Inside of your Astro project, you'll see the following folders and files:
+## Where things are
 
-```text
-/
-├── public/
-├── src/
-│   └── pages/
-│       └── index.astro
-└── package.json
-```
+- `src/content/` — every page, the glossary and the site chrome. Pages are an
+  ordered list of blocks; adding a page is a content file, not a route.
+- `src/content.config.ts` — the content schema, which the build enforces.
+- `src/components/blocks/` — one component per block type, mapped by
+  `BlockRenderer.astro`.
+- `src/styles/global.css` — the design tokens, as a Tailwind theme.
+- `scripts/` — the CMS model and its checks, the QA audit, the photo tool.
 
-Astro looks for `.astro` or `.md` files in the `src/pages/` directory. Each page is exposed as a route based on its file name.
+## Docs
 
-There's nothing special about `src/components/`, but that's where we like to put any Astro/React/Vue/Svelte/Preact components.
-
-Any static assets, like images, can be placed in the `public/` directory.
-
-## 🧞 Commands
-
-All commands are run from the root of the project, from a terminal:
-
-| Command                   | Action                                           |
-| :------------------------ | :----------------------------------------------- |
-| `pnpm install`             | Installs dependencies                            |
-| `pnpm dev`             | Starts local dev server at `localhost:4321`      |
-| `pnpm build`           | Build your production site to `./dist/`          |
-| `pnpm preview`         | Preview your build locally, before deploying     |
-| `pnpm astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `pnpm astro -- --help` | Get help using the Astro CLI                     |
-
-## 👀 Want to learn more?
-
-Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
+- [`docs/cms.md`](docs/cms.md) — how the CMS is put together, running it
+  locally, authentication, and restoring the handover content.
+- [`docs/open-questions.md`](docs/open-questions.md) — every deviation from the
+  design export, who approved it, and what is still open.
