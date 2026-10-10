@@ -63,6 +63,12 @@ are in [`decisions.md`](decisions.md); this is the house style they add up to.
 - **For a refactor, compare the built site.** Copy `dist/` aside, rebuild, and
   diff the HTML and CSS, ignoring hashed asset names. A refactor's diff is
   empty or class-order only; anything else is a behaviour change to explain.
+- **Look at a visual change.** With `astro dev` running, `pnpm shot /path`
+  saves screenshots at 1440 and 390px wide (`--at=` for scroll positions,
+  `--query=`, `--hover=`, `--hide=`; the options are at the top of
+  `scripts/shot.mjs`). It drives Playwright's cached headless Chromium
+  through `playwright-core`, which downloads nothing. From inside Claude
+  Code's sandbox, run it unsandboxed: the sandbox has its own `localhost`.
 - **Type-check** with
   `pnpm --package=@astrojs/check --package=typescript@6 dlx astro-check --root .`
   — `astro check` itself tries to install packages into the project, and

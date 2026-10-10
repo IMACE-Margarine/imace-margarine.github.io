@@ -16,7 +16,8 @@
     "cms:bundle": "node scripts/cms-bundle.mjs",
     "cms:config": "node scripts/cms-config.mjs",
     "verify:cms": "node scripts/verify-cms.mjs",
-    "qa": "node scripts/qa.mjs"
+    "qa": "node scripts/qa.mjs",
+    "shot": "node scripts/shot.mjs"
   },
   "dependencies": {
     "@astrojs/markdown-remark": "^7.3.1",
@@ -30,6 +31,7 @@
   "devDependencies": {
     "@tailwindcss/vite": "^4.3.3",
     "decap-cms": "3.16.2",
+    "playwright-core": "^1.64.0",
     "tailwindcss": "^4.3.3"
   }
 }
