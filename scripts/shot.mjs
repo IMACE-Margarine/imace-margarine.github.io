@@ -86,14 +86,17 @@ try {
       }
       if (hide.length) await page.addStyleTag({ content: `${hide.join(',')} { display: none !important; }` });
 
-      /* Scroll the length of the page so lazy images load, then wait for
+      /* Every scroll is instant: the site sets scroll-behavior: smooth, and a
+         shot taken mid-glide shows the wrong place.
+
+         Scroll the length of the page so lazy images load, then wait for
          them and the fonts. */
       await page.evaluate(async () => {
         for (let y = 0; y < document.body.scrollHeight; y += innerHeight / 2) {
-          scrollTo(0, y);
+          scrollTo({ top: y, behavior: 'instant' });
           await new Promise((r) => setTimeout(r, 60));
         }
-        scrollTo(0, 0);
+        scrollTo({ top: 0, behavior: 'instant' });
         await document.fonts.ready;
         /* Capped: a lazy image the page never brings into view never loads. */
         const loaded = Promise.all([...document.images].map((img) => (img.complete ? null : new Promise((r) => (img.onload = img.onerror = r)))));
@@ -105,14 +108,14 @@ try {
       for (const [i, position] of shots.entries()) {
         if (position !== null) {
           await page.evaluate((p) => {
-            if (/^\d+$/.test(p)) return scrollTo(0, Number(p));
+            if (/^\d+$/.test(p)) return scrollTo({ top: Number(p), behavior: 'instant' });
             const el = document.querySelector(p);
             if (!el) throw new Error(`--at: nothing matches ${p}`);
             const box = el.getBoundingClientRect();
             /* Its middle at the middle of the screen, or its top at the top
                when it is taller than the screen. */
             const offset = box.height > innerHeight ? 0 : box.height / 2 - innerHeight / 2;
-            scrollTo(0, scrollY + box.top + offset);
+            scrollTo({ top: scrollY + box.top + offset, behavior: 'instant' });
           }, position);
         }
         if (hover) await page.hover(hover);
