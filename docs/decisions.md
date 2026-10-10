@@ -182,6 +182,16 @@ before the glossary was complete:
 `interesterification` · `ldl-cholesterol` · `nova` ·
 `plant-sterols-and-stanols` · `rspo` · `trans-fatty-acids`
 
+### Hover styles apply on `:hover` alone
+
+Tailwind 4 only applies `hover:` styles inside `@media (hover: hover)`, so a
+tapped button does not stay lit on a phone. A Surface Pro in Brave reports
+`(hover: hover)` and even `(any-hover: hover)` as false with its trackpad in
+use, so every hover effect on the site was invisible on it. `global.css`
+redefines the `hover` variant as plain `:hover`, as Tailwind 3 had it: a
+hover state left behind by a tap is the lesser problem. Do not restore the
+default.
+
 ---
 
 ## The wireframe is the source of copy

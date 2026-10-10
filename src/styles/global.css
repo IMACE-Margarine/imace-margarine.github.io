@@ -3,6 +3,13 @@
    ("outline", "static") became a real, unused rule. */
 @import "tailwindcss" source("..");
 
+/* Hover styles on :hover alone, as in Tailwind 3. Tailwind 4 wraps them in
+   (hover: hover) so a tapped button does not stay lit on a phone, but a
+   touchscreen laptop can report that nothing hovers, not even
+   (any-hover: hover), with a mouse in hand. See docs/decisions.md.
+   group-hover and peer-hover are built from this variant and follow it. */
+@custom-variant hover (&:hover);
+
 /* ===========================================================================
    Design tokens — the single source of truth for the whole site.
 
