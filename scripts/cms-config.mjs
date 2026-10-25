@@ -74,8 +74,8 @@ const TONE_OPTIONAL = select('tone', 'Background', TONES, { ...optional, hint: T
 
 const TITLE_BODY = [str('title', 'Title'), md('body', 'Body')];
 
-/* A photograph. Both blocks that take one take all three fields, so the widget
-   choices are made once.
+/* A photograph. Every block or item that takes one takes all three fields, so
+   the widget choices are made once.
 
    Alt text is `required: false` here and required by the content schema the
    moment a photograph is set — Decap cannot make one field's requiredness
@@ -171,7 +171,7 @@ const BLOCK_TYPES = [
     EYEBROW,
     HEADING,
     md('intro', 'Intro', optional),
-    list('items', 'Boxes', TITLE_BODY, {
+    list('items', 'Boxes', [...TITLE_BODY, ...PHOTO], {
       summary: '{{fields.title}}',
       max: MAX_BOXES,
       hint: 'Four at most: up to three are stacked, four are laid out two by two. For a longer list use a Carousel.',

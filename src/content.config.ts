@@ -129,7 +129,8 @@ const boxGrid = z.object({
   eyebrow: z.string().optional(),
   heading: z.string().optional(),
   intro: z.string().optional(), // markdown
-  items: z.array(titleBody).min(1).max(MAX_BOXES, {
+  /* A box's photograph sits beside its text; see BoxGrid.astro. */
+  items: z.array(titleBody.extend(photo).refine(altRequired, ALT_REQUIRED)).min(1).max(MAX_BOXES, {
     message: `A BoxGrid holds at most ${MAX_BOXES} boxes — use a Carousel for a longer list`,
   }),
   sources,

@@ -293,6 +293,21 @@ collections:
                       - label: Body
                         name: body
                         widget: markdown
+                      - label: Photo direction
+                        name: photoLabel
+                        widget: string
+                        required: false
+                        hint: 'Describes the photograph this slot stands in for, until there is one. Leave empty for a flat colour band.'
+                      - label: Photograph
+                        name: photoSrc
+                        widget: image
+                        required: false
+                        hint: Replaces the placeholder. Uploads are converted and resized on the way in.
+                      - label: Alt text
+                        name: photoAlt
+                        widget: string
+                        required: false
+                        hint: 'What the photograph shows, for someone who cannot see it. Required once a photograph is set: leaving it empty fails the build.'
                     summary: '{{fields.title}}'
                     max: 4
                     hint: 'Four at most: up to three are stacked, four are laid out two by two. For a longer list use a Carousel.'

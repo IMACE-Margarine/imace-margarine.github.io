@@ -8,8 +8,13 @@
    there is neither: no wide-and-narrow spans, no nesting. A longer list is a
    Carousel, and the schema refuses a fifth box.
 
+   A box may carry a photograph (deviation 56): beside the text from `md` up, in
+   a frame of one fixed ratio whatever the copy's length, and above it on a
+   phone. A box without one is the plain card.
+
    The band's own colour comes from `tone`, so a grid can sit on the same ground
    as the section heading above it instead of starting a new stripe. */
+import PhotoSlot from '../ui/PhotoSlot.astro';
 import RichText from '../ui/RichText.astro';
 import SectionHead from '../ui/SectionHead.astro';
 import Sources from '../ui/Sources.astro';
@@ -26,7 +31,7 @@ interface Props {
   eyebrow?: string;
   heading?: string;
   intro?: string;
-  items: { title: string; body: string }[];
+  items: { title: string; body: string; photoLabel?: string; photoSrc?: string; photoAlt?: string }[];
   sources?: string[];
 }
 
@@ -39,9 +44,24 @@ const { tone = 'cream', joined = false, joinedNext = false, section = 1, eyebrow
   <ul class:list={['gap-4.5', items.length === 4 ? 'grid md:auto-rows-fr md:grid-cols-2' : 'flex flex-col']}>
     {
       items.map((item) => (
-        <li class:list={['flex flex-col gap-2.5 rounded-[18px] px-7 py-6.5 text-verdigris-ink', CARD_SURFACE[tone]]}>
-          <h3 class="font-serif text-card">{item.title}</h3>
-          <RichText content={item.body} under={3} class="max-w-205 text-note opacity-90" />
+        <li class:list={['flex flex-col overflow-hidden rounded-[18px] text-verdigris-ink md:flex-row', CARD_SURFACE[tone]]}>
+          {(item.photoLabel || item.photoSrc) && (
+            <div class="relative aspect-4/3 w-full shrink-0 md:w-[min(34%,24rem)] md:self-start">
+              <PhotoSlot
+                variant="bleed"
+                label={item.photoLabel}
+                src={item.photoSrc}
+                alt={item.photoAlt}
+                scrim={false}
+                sizes="(min-width: 768px) 24rem, 100vw"
+                lazy
+              />
+            </div>
+          )}
+          <div class="flex flex-col gap-2.5 px-7 py-6.5">
+            <h3 class="font-serif text-card">{item.title}</h3>
+            <RichText content={item.body} under={3} class="max-w-205 text-note opacity-90" />
+          </div>
         </li>
       ))
     }

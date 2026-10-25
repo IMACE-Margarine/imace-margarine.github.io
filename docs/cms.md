@@ -110,7 +110,8 @@ Give them different ones and they are separate sections.
 The site has three kinds of photo slot: a **hero**'s background, a photograph
 **beside the text** in a `MediaText`, and a full-bleed **`Photo`** block between
 sections. Carousel cards can carry one too; the carousel's *Card photographs*
-setting puts them at the foot of the card or behind its text.
+setting puts them at the foot of the card or behind its text. So can the boxes
+of a `BoxGrid`, where it sits beside the box's text.
 
 **Add a photograph with `pnpm photo`**, not by uploading it in the CMS:
 
