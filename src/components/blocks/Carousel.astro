@@ -1,5 +1,6 @@
 ---
-/* 6. Carousel — a scroll-snap row of cards, 1/2/3/4-up across the breakpoints.
+/* 6. Carousel — a scroll-snap row of cards, 1/2/3/4-up across the breakpoints,
+   or 1/1/2/3-up when its cards are long (deviation 55).
 
    The arrows step one card at a time rather than the export's ~90% of track
    width (deviation 4). Stepping to the adjacent snap point always lands on a
@@ -63,17 +64,24 @@ const BASIS = {
   },
 } as const;
 const n = items.length;
-const widths = [
-  BASIS.sm[Math.min(n, 2) as 1 | 2],
-  BASIS.lg[Math.min(n, 3) as 1 | 2 | 3],
-  BASIS.wide[Math.min(n, 4) as 1 | 2 | 3 | 4],
-];
+
+/* A long list's cards run to two paragraphs and more, and at four across they
+   would be a narrow column half a screen tall. So a carousel with any card
+   past the cutoff deviation 37 set for a short item shows fewer, wider cards:
+   one across below `lg`, two at `lg`, three at `wide` (deviation 55). */
+const LONG_CARD = 330;
+const long = items.some((item) => item.body.length > LONG_CARD);
+const across = long ? { sm: 1, lg: 2, wide: 3 } : { sm: 2, lg: 3, wide: 4 };
+const sm = Math.min(n, across.sm) as keyof typeof BASIS.sm;
+const lg = Math.min(n, across.lg) as keyof typeof BASIS.lg;
+const wide = Math.min(n, across.wide) as keyof typeof BASIS.wide;
+const widths = [BASIS.sm[sm], BASIS.lg[lg], BASIS.wide[wide]];
 
 /* How wide a card is at each breakpoint, for the image's `sizes` hint. */
 const CARD_SIZES = [
-  `(min-width: 1440px) ${Math.round(100 / Math.min(n, 4))}vw`,
-  `(min-width: 1024px) ${Math.round(100 / Math.min(n, 3))}vw`,
-  `(min-width: 640px) ${Math.round(100 / Math.min(n, 2))}vw`,
+  `(min-width: 1440px) ${Math.round(100 / wide)}vw`,
+  `(min-width: 1024px) ${Math.round(100 / lg)}vw`,
+  `(min-width: 640px) ${Math.round(100 / sm)}vw`,
   '100vw',
 ].join(', ');
 
