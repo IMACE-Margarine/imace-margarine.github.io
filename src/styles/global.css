@@ -84,7 +84,7 @@
      Left inline at their one call site (see each component):
        .mark-lg 72px · .tile .val 44px · .choicepanel h3 24px
        .q 22px · .tyear 20px
-       blockquote.pending 20px · th,td 15px/1.5 · .pill 15px/1 600
+       th,td 15px/1.5 · .pill 15px/1 600
        .footline 13px/1.5 500 · .choicepanel p 15.5px/1.7
      ------------------------------------------------------------------------- */
   --text-*: initial;
@@ -102,8 +102,7 @@
   --text-h2--font-weight: 900;
 
   /* blockquote — note weight 400, see docs/decisions.md. Larger than the
-     export's 26px/1.5 (deviation 49): the quote is its band's only content.
-     The `pending` state overrides size and adds italic. */
+     export's 26px/1.5 (deviation 49): the quote is its band's only content. */
   --text-quote: clamp(28px, 3.2vw, 44px);
   --text-quote--line-height: 1.35;
   --text-quote--font-weight: 400;

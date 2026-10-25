@@ -1,9 +1,5 @@
 ---
-/* 7. Quote — a pull-quote on a dark band.
-
-   `pending` is a real editorial state, not decoration: it marks a testimonial
-   that has not been approved for publication and renders it faded and italic so
-   it cannot be mistaken for signed-off copy. Used once, on /benefits. */
+/* 7. Quote — a pull-quote on a dark band. */
 import { site } from '../../lib/site';
 import { BAND_X } from '../../lib/layout';
 import { DARK_GROUND } from '../../lib/tokens';
@@ -11,10 +7,9 @@ import { DARK_GROUND } from '../../lib/tokens';
 interface Props {
   quote: string;
   attribution: string;
-  pending?: boolean;
 }
 
-const { quote, attribution, pending = false } = Astro.props;
+const { quote, attribution } = Astro.props;
 ---
 
 <section class:list={[BAND_X, 'w-full bg-verdigris-ink py-14 md:py-20', DARK_GROUND]}>
@@ -23,12 +18,7 @@ const { quote, attribution, pending = false } = Astro.props;
       {site.quote.openingMark}
     </span>
 
-    <blockquote
-      class:list={[
-        'font-serif text-ecru',
-        pending ? 'text-[20px]/[1.5] italic opacity-60' : 'text-quote',
-      ]}
-    >
+    <blockquote class="font-serif text-quote text-ecru">
       {quote}
     </blockquote>
 

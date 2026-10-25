@@ -490,11 +490,6 @@ collections:
                   - label: Attribution
                     name: attribution
                     widget: string
-                  - label: Not yet approved for publication
-                    name: pending
-                    widget: boolean
-                    required: false
-                    hint: 'Marks the quote as awaiting sign-off, and styles it as a placeholder.'
           - label: StatsTable
             name: StatsTable
             widget: object

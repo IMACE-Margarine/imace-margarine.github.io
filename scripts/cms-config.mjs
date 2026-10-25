@@ -215,10 +215,6 @@ const BLOCK_TYPES = [
   blockType('Quote', '{{fields.props.quote}}', [
     text('quote', 'Quote'),
     str('attribution', 'Attribution'),
-    bool('pending', 'Not yet approved for publication', {
-      ...optional,
-      hint: 'Marks the quote as awaiting sign-off, and styles it as a placeholder.',
-    }),
   ]),
 
   blockType('StatsTable', 'Comparison table', [

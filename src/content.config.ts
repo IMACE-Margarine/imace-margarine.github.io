@@ -169,12 +169,10 @@ const carousel = z.object({
   sources,
 });
 
-/* 7. Quote — pull-quote band. `pending` is a real "not yet approved for
-   publish" state, not decoration. */
+/* 7. Quote — pull-quote band. */
 const quote = z.object({
   quote: z.string(),
   attribution: z.string(),
-  pending: z.boolean().default(false),
 });
 
 /* 8. Stats — a labelled comparison table, or a row of big-number tiles.
