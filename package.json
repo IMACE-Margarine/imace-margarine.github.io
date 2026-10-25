@@ -20,10 +20,10 @@
     "shot": "node scripts/shot.mjs"
   },
   "dependencies": {
-    "@astrojs/markdown-remark": "^7.3.1",
+    "@astrojs/markdown-remark": "^7.3.4",
     "@fontsource/inter": "^5.3.0",
     "@fontsource/noto-serif": "^5.3.0",
-    "astro": "^7.3.3"
+    "astro": "^7.4.2"
   },
   "allowScripts": {
     "esbuild": true
@@ -31,7 +31,7 @@
   "devDependencies": {
     "@tailwindcss/vite": "^4.3.3",
     "decap-cms": "3.16.2",
-    "playwright-core": "^1.64.0",
+    "playwright-core": "^1.64.1",
     "tailwindcss": "^4.3.3"
   }
 }
