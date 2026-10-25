@@ -8,6 +8,7 @@
       "component": "Hero",
       "props": {
         "headline": "Margarine",
+        "oversized": true,
         "body": "The simple, delicious and nutritious staple in your fridge.\n\nMany of us have grown up with margarine on our toast. But have you ever wondered what margarine actually is? How is it made? And why is it good for us and the planet?\n\nWell, we’re here to help you understand everything there is to know about margarine.",
         "photoLabel": "nature, field of sunflower or rapeseed",
         "photoSrc": "/images/hero-home.webp",

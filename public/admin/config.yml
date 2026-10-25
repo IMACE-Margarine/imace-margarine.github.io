@@ -71,6 +71,11 @@ collections:
                   - label: Headline
                     name: headline
                     widget: string
+                  - label: Oversized headline
+                    name: oversized
+                    widget: boolean
+                    required: false
+                    hint: 'For a one-word headline, like the Home page''s "Margarine": sets it near the width of the screen. A longer headline would break across lines word by word.'
                   - label: Body
                     name: body
                     widget: markdown

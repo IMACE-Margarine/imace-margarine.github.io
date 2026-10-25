@@ -70,6 +70,10 @@ const hero = z
     headline: z.string(),
     body: z.string(), // markdown
     ...photo,
+    /* A one-word headline at near-wordmark size, as on Home. A setting rather
+       than a rule on the headline's length, so an edit to the wording never
+       changes the layout by surprise. Deviation 51. */
+    oversized: z.boolean().default(false),
   })
   .refine(altRequired, ALT_REQUIRED);
 

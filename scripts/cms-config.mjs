@@ -121,6 +121,10 @@ const BLOCK_TYPES = [
   blockType('Hero', '{{fields.props.headline}}', [
     EYEBROW,
     str('headline', 'Headline'),
+    bool('oversized', 'Oversized headline', {
+      ...optional,
+      hint: 'For a one-word headline, like the Home page\'s "Margarine": sets it near the width of the screen. A longer headline would break across lines word by word.',
+    }),
     md('body', 'Body'),
     ...PHOTO,
   ]),

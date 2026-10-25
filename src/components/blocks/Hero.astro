@@ -27,9 +27,11 @@ interface Props {
   photoLabel?: string;
   photoSrc?: string;
   photoAlt?: string;
+  /** A one-word headline set at near-wordmark size (deviation 51). */
+  oversized?: boolean;
 }
 
-const { level = 1, eyebrow, headline, body, photoLabel, photoSrc, photoAlt } = Astro.props;
+const { level = 1, eyebrow, headline, body, photoLabel, photoSrc, photoAlt, oversized = false } = Astro.props;
 const Heading = level === 1 ? 'h1' : 'h2';
 const opening = level === 1;
 
@@ -68,9 +70,18 @@ const height = hasPhoto ? 'min-h-svh' : 'min-h-[52vh]';
     )
   }
 
-  <div class:list={[BAND_X, 'relative z-2 flex max-w-230 flex-col gap-4.5 pt-14 pb-16']}>
+  {/* An oversized headline runs the width of the band rather than the measure,
+      and its own descenders need the room that its tight leading takes away. */}
+  <div class:list={[BAND_X, 'relative z-2 flex flex-col gap-4.5 pt-14 pb-16', oversized ? 'max-w-none' : 'max-w-230']}>
     {eyebrow && <Eyebrow text={eyebrow} class="text-ecru/90" />}
-    <Heading class="font-serif text-hero text-white">{headline}</Heading>
+    <Heading
+      class:list={[
+        'font-serif text-white',
+        oversized ? 'pb-[.12em] text-[clamp(56px,15vw,240px)] leading-[.9] font-black tracking-[-0.02em]' : 'text-hero',
+      ]}
+    >
+      {headline}
+    </Heading>
     <RichText content={body} under={level} class="max-w-160 text-lead text-paper/92" />
   </div>
 
