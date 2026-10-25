@@ -1,30 +1,58 @@
 ---
 /* 10. CTANext — the band at the foot of every page, linking to the next page in
-   the sequence. On the last page (the Glossary) it points out to imace.org. */
+   the sequence. On the last page (the Glossary) it points out to imace.org.
+
+   It is a doorway (deviation 52): the band shows the next page's own hero
+   photograph, read from the target page, so editors add nothing. It keeps to
+   type alone for an external link, for a target whose hero has no photograph,
+   and straight after a full-bleed Photo, so a page does not end on two
+   photographs in a row. */
+import PhotoSlot from '../ui/PhotoSlot.astro';
+import { pagesInOrder } from '../../lib/collections';
 import { DARK_GROUND } from '../../lib/tokens';
+import { BAND_X } from '../../lib/layout';
 
 interface Props {
   sub: string;
   label: string;
   href: string;
+  /** The block above is a full-bleed photograph. */
+  afterPhoto?: boolean;
 }
 
-const { sub, label, href } = Astro.props;
+const { sub, label, href, afterPhoto = false } = Astro.props;
 const external = href.startsWith('http');
+
+const target = external || afterPhoto ? undefined : (await pagesInOrder()).find((page) => `/${page.data.route}` === href);
+const first = target?.data.blocks[0];
+const photo = first?.component === 'Hero' && first.props.photoSrc ? first.props : undefined;
 ---
 
 <a
   href={href}
-  class:list={['flex w-full items-center justify-center gap-5.5 bg-verdigris-ink px-10 py-13 no-underline', DARK_GROUND]}
+  class:list={[
+    'group relative flex w-full gap-5.5 overflow-hidden bg-verdigris-ink no-underline',
+    DARK_GROUND,
+    photo ? [BAND_X, 'min-h-[72svh] items-end justify-start pt-13 pb-16'] : 'items-center justify-center px-10 py-20',
+  ]}
   {...external ? { rel: 'noopener' } : {}}
 >
-  <span class="flex flex-col items-end gap-1">
-    <span class="text-micro tracking-[.14em] text-ecru/65 uppercase">{sub}</span>
-    <span class="font-serif text-cta text-ecru">{label}</span>
+  {
+    /* Empty alt: the photograph is decoration inside a link whose name is the
+       label beside it. Its own alt text belongs to the page it heads. */
+    photo && (
+      <div class="absolute inset-0 transition-transform duration-700 ease-out group-hover:scale-[1.03] motion-reduce:transition-none">
+        <PhotoSlot variant="bleed" src={photo.photoSrc} alt="" lazy />
+      </div>
+    )
+  }
+  <span class="relative flex flex-col items-start gap-3">
+    <span class="text-eyebrow tracking-[.14em] text-ecru/85 uppercase">{sub}</span>
+    <span class="font-serif text-hero text-white">{label}</span>
   </span>
   <span
     aria-hidden="true"
-    class="flex h-14 w-14 shrink-0 items-center justify-center rounded-full bg-dandelion"
+    class="relative mb-3 flex h-18 w-18 shrink-0 items-center justify-center rounded-full bg-dandelion"
   >
     <svg width="20" height="16" viewBox="0 0 20 16" fill="none">
       <path

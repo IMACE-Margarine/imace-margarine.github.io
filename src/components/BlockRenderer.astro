@@ -73,7 +73,7 @@ const section = (index: number) => (blocks.slice(1, index).some(opensSection) ? 
         {block.component === 'StatsTable' && <StatsTable {...block.props} {...join} />}
         {block.component === 'StatsTiles' && <StatsTiles {...block.props} {...join} />}
         {block.component === 'AudienceChooser' && <AudienceChooser {...block.props} />}
-        {block.component === 'CTANext' && <CTANext {...block.props} />}
+        {block.component === 'CTANext' && <CTANext {...block.props} afterPhoto={blocks[index - 1]?.component === 'Photo'} />}
         {block.component === 'GlossaryList' && <GlossaryList {...block.props} />}
         {block.component === 'Photo' && <Photo {...block.props} />}
         {block.component === 'BulletList' && <BulletList {...block.props} {...join} section={section(index)} />}
