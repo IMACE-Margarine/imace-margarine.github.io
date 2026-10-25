@@ -83,8 +83,8 @@ naming the field:
   `Hero` further down the page is a section heading.
 - A `MediaText` block needs a photograph, a timeline, or both.
 - A `Photo` block needs a photograph (or a photo direction to stand in for one).
-- A `BoxGrid` holds at most three boxes. Longer lists are a `Carousel` (short
-  items) or a `BulletList` (long ones).
+- A `BoxGrid` holds at most four boxes; four are laid out two by two. A longer
+  list is a `Carousel`.
 - A photograph needs alt text.
 
 Headings an editor writes into body copy cannot break the page outline. The

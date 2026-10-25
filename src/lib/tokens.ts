@@ -61,6 +61,6 @@ export const TILE = {
   citrus: { surface: 'bg-verdigris text-ecru', figure: 'text-dandelion' },
 } satisfies Record<Tone, { surface: string; figure: string }>;
 
-/** The most boxes a BoxGrid holds. Boxes are for short lists; anything longer
-    is a Carousel (short, parallel items) or a BulletList (explanatory ones). */
-export const MAX_BOXES = 3;
+/** The most boxes a BoxGrid holds; four are laid out two by two (deviation 56).
+    Boxes are for short lists; anything longer is a Carousel. */
+export const MAX_BOXES = 4;

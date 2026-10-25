@@ -1,11 +1,12 @@
 ---
-/* 5. BoxGrid — a short stack of full-width boxes.
+/* 5. BoxGrid — a short stack of full-width boxes, or four in a square.
 
-   Boxes are for lists of three or fewer: each is a light card on the band, as
-   wide as the band, one above the next. The client did not like boxes of
-   different sizes side by side, nor boxes inside boxes, so there is neither:
-   no wide-and-narrow spans, no grid, no nesting. A longer list is a Carousel or
-   a BulletList, and the schema refuses a fourth box.
+   Boxes are for lists of four or fewer: each is a light card on the band. Up
+   to three are as wide as the band, one above the next; four are an even two
+   by two from `md` up, every box the same height (deviation 56). The client did
+   not like boxes of different sizes side by side, nor boxes inside boxes, so
+   there is neither: no wide-and-narrow spans, no nesting. A longer list is a
+   Carousel, and the schema refuses a fifth box.
 
    The band's own colour comes from `tone`, so a grid can sit on the same ground
    as the section heading above it instead of starting a new stripe. */
@@ -35,7 +36,7 @@ const { tone = 'cream', joined = false, joinedNext = false, section = 1, eyebrow
 <section class:list={[BAND_X, 'w-full', bandY(joined, joinedNext), TONE[tone]]}>
   <SectionHead {eyebrow} {heading} {intro} {section} class="mb-10 max-w-205 gap-3.5" />
 
-  <ul class="flex flex-col gap-4.5">
+  <ul class:list={['gap-4.5', items.length === 4 ? 'grid md:auto-rows-fr md:grid-cols-2' : 'flex flex-col']}>
     {
       items.map((item) => (
         <li class:list={['flex flex-col gap-2.5 rounded-[18px] px-7 py-6.5 text-verdigris-ink', CARD_SURFACE[tone]]}>

@@ -294,8 +294,8 @@ collections:
                         name: body
                         widget: markdown
                     summary: '{{fields.title}}'
-                    max: 3
-                    hint: 'Three at most. For a longer list use a Carousel (short items) or a Bullet list (long ones).'
+                    max: 4
+                    hint: 'Four at most: up to three are stacked, four are laid out two by two. For a longer list use a Carousel.'
                   - label: Sources
                     name: sources
                     widget: list

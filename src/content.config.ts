@@ -121,17 +121,16 @@ const mediaText = z
    Carrying the tone means a grid that belongs to the section above it can share
    that section's background.
 
-   At most three boxes, stacked and full width, and no boxes inside boxes: the
-   client disliked a grid of boxes of different sizes, and a box in a box. A
-   longer list is a Carousel when its items are short and parallel, and a
-   BulletList when each runs to a paragraph. */
+   At most four boxes and no boxes inside boxes: the client disliked a grid of
+   boxes of different sizes, and a box in a box. Up to three stack full width;
+   four make an even two-by-two (deviation 56). A longer list is a Carousel. */
 const boxGrid = z.object({
   tone: tone.default('cream'),
   eyebrow: z.string().optional(),
   heading: z.string().optional(),
   intro: z.string().optional(), // markdown
   items: z.array(titleBody).min(1).max(MAX_BOXES, {
-    message: `A BoxGrid holds at most ${MAX_BOXES} boxes — use a Carousel (short items) or a BulletList (long ones)`,
+    message: `A BoxGrid holds at most ${MAX_BOXES} boxes — use a Carousel for a longer list`,
   }),
   sources,
 });

@@ -174,7 +174,7 @@ const BLOCK_TYPES = [
     list('items', 'Boxes', TITLE_BODY, {
       summary: '{{fields.title}}',
       max: MAX_BOXES,
-      hint: 'Three at most. For a longer list use a Carousel (short items) or a Bullet list (long ones).',
+      hint: 'Four at most: up to three are stacked, four are laid out two by two. For a longer list use a Carousel.',
     }),
     SOURCES,
   ]),
