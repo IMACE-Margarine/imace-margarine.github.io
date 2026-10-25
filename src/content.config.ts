@@ -209,6 +209,17 @@ const statsTiles = z.object({
   sources,
 });
 
+/* 13. PullStat — one sentence with its figures set large. `**bold**` marks
+   the figures, so a sentence with none would render as a plain panel of
+   serif text and nothing to say why. Its own block type rather than a
+   StatsTiles variant, for the reason given above. Deviation 53. */
+const pullStat = z.object({
+  tone: tone.default('cream'),
+  text: z.string().refine((v) => /\*\*.+?\*\*/.test(v), {
+    message: 'A PullStat needs at least one figure in its text, marked **like this**',
+  }),
+});
+
 /* 9. AudienceChooser — a signpost to two audience sections.
 
    The wireframe (MARGARINE - WIREFRAMES.docx, paras 395-398) specifies this as
@@ -284,6 +295,7 @@ const block = z.discriminatedUnion('component', [
   blockOf('GlossaryList', glossaryList),
   blockOf('Photo', photoBox),
   blockOf('BulletList', bulletList),
+  blockOf('PullStat', pullStat),
 ]);
 
 const pages = defineCollection({

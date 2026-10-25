@@ -256,19 +256,10 @@
       }
     },
     {
-      "component": "StatsTiles",
+      "component": "PullStat",
       "props": {
         "tone": "cream",
-        "tiles": [
-          {
-            "value": "7–12%",
-            "label": "LDL cholesterol reduction at a daily intake of 1.5–3g plant sterols"
-          },
-          {
-            "value": "2–3 wks",
-            "label": "Time for the clinically proven effect to take hold"
-          }
-        ]
+        "text": "At this daily intake, plant sterols reduce LDL cholesterol by **7 to 12%** within **2 to 3 weeks**."
       }
     },
     {

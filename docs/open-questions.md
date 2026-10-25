@@ -60,28 +60,7 @@ The pull-quote is set in Noto Serif 400, following the export's preview rather
 than the 700/900 that `components.md` specifies. See
 [the discrepancy note](decisions.md#noto-serif-weight-400--followed-preview-not-componentsmd).
 
-### 5. The `/benefits` stat tiles state the figures twice
-
-The design export gives `benefits:12` two tiles: **7–12%** ("LDL
-cholesterol reduction at a daily intake of 1.5–3g plant sterols") and
-**2–3 wks** ("Time for the clinically proven effect to take hold").
-
-Both figures are lifted out of the middle of one client sentence —
-
-> At this daily intake, plant sterols reduce LDL cholesterol by 7 to 12% within
-> 2 to 3 weeks.
-
-— and both labels are the designer's paraphrase, not the client's words. The
-sentence itself stays exactly where the client put it, in the box below the
-tiles, so nothing is cut: the page states the numbers twice, once as design and
-once as copy. That is the deliberate consequence of restoring the tiles without
-editing copy. Delete the `StatsTiles` block on `/benefits` to drop them again.
-
-Contrast `/planet`, where the client wrote the stats as standalone sentences
-("Less than ⅓ of the carbon footprint.") and a tile can present one whole
-without repeating anything.
-
-### 6. `/mythbusters` is a long run of prose
+### 5. `/mythbusters` is a long run of prose
 
 Eighteen questions, each answered in full, make for twenty-odd text bands in a
 row. Sharing a background now groups each question with its answer
@@ -96,7 +75,7 @@ or from a search engine.
 
 ## Before launch
 
-### 7. Test the CMS in a browser
+### 6. Test the CMS in a browser
 
 Nothing about Decap has been clicked through yet — the model is checked by
 `pnpm verify:cms`, but only against the files, not against Decap itself. Run
@@ -133,12 +112,12 @@ glossary term, and a Heading 1 in a body field.
 Glossary page under Pages (its heading and intro). Renaming the collection to
 "Glossary terms" would stop an editor confusing the two.
 
-### 8. Image transformations on the Netlify plan
+### 7. Image transformations on the Netlify plan
 
 Photographs are resized by the Netlify Image CDN, which is metered: about 150
 unique transformations today. Check that the plan covers it.
 
-### 9. Sign in on the live site
+### 8. Sign in on the live site
 
 Once the OAuth app exists (question 2), log in at `/admin/` on the deployed
 site and save one small edit end to end: commit, deploy, live.

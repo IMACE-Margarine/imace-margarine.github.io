@@ -66,6 +66,7 @@ reversed or superseded decision keeps its row, struck through.
 | 50 | **Parallax on full-bleed photos.** A `Photo` block is a window: the photograph holds still on the screen while the frame scrolls over it. Pure CSS, a view timeline with no script, so it costs nothing where it does not run: under `prefers-reduced-motion`, and in browsers without `animation-timeline: view()`, the photograph is still. The one scroll animation on the site; the convention against them otherwise stands | Designer's feedback, October 2026 |
 | 51 | **An oversized headline on Home.** "Margarine" is set at `clamp(56px, 15vw, 240px)`, nearly the width of the screen. The preview applied this to any headline of 12 characters or fewer; here it is a Hero setting, `oversized`, turned on for Home alone, so rewording a headline never changes the layout by surprise. The CMS hint says it is for one word | Designer's feedback, October 2026 |
 | 52 | **The next-page band is a doorway.** `CTANext` shows the target page's hero photograph behind a large label, read from the target page, so editors add nothing. It falls back to type alone for an external link, for a target whose hero has no photograph, and straight after a `Photo` block, so a page never ends on two photographs in a row; no page currently ends on one (the closing photo on `/ingredients` was removed for this). The photograph has empty alt text: it is decoration inside a link named by its label | Designer's feedback, October 2026 |
+| 53 | **`PullStat`, a 13th block type.** One sentence in a panel, its figures, marked `**bold**` in the CMS, set large in the tile colours. It replaces the `/benefits` sterol tiles, which paraphrased the sentence (see [the settled question](#the-benefits-stat-tiles-stated-the-figures-twice)). The schema rejects text with no figure marked. A block of its own rather than a `StatsTiles` variant for the reason in deviation 14: Decap cannot show a field for one variant only. `StatsTiles` stays for `/planet` | Designer's feedback, October 2026 |
 
 ---
 
@@ -176,6 +177,18 @@ on `verdigris-ink`, but 1.70–2.01:1 on every light ground in the system. Both
 are now `verdigris`, which reads 5.71:1 and 6.44:1 respectively and stays a
 colour rather than going to ink. Deviation 33.
 
+### The `/benefits` stat tiles stated the figures twice
+
+The design export gave Plant Sterols and Stanols two tiles, **7–12%** and
+**2–3 wks**, each with a label that paraphrased one client sentence: "At this
+daily intake, plant sterols reduce LDL cholesterol by 7 to 12% within 2 to 3
+weeks." The sentence stayed in the copy below, so the page stated the figures
+twice, once as design and once as copy.
+
+**Answered by the designer, October 2026:** the tiles are replaced by a
+`PullStat` that sets that sentence whole, figures at figure size (deviation
+53). It also settles "change 'wks' to 'weeks'": the sentence says weeks.
+
 ### Glossary anchors are permanent
 
 Every `/glossary#<slug>` anchor was assigned once, when the content was
@@ -243,8 +256,8 @@ document and the tools that produced the content are all removed
 - **Design intent the export encoded is recovered where the copy allows it.**
   The Planet figures are tiles again: the client set "Less than ⅓" in bold, so
   the split between value and label is the client's own and the sentence still
-  reads whole. The `/benefits` tiles are the case where it does not work — see
-  `open-questions.md`.
+  reads whole. The `/benefits` tiles were the case where it did not work, and
+  are now a pull-stat — see [The `/benefits` stat tiles](#the-benefits-stat-tiles-stated-the-figures-twice).
 
 ---
 

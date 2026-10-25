@@ -242,6 +242,13 @@ const BLOCK_TYPES = [
     SOURCES,
   ]),
 
+  blockType('PullStat', '{{fields.props.text}}', [
+    TONE_OPTIONAL,
+    text('text', 'Text', {
+      hint: 'One sentence, with each figure between two asterisks on each side: "reduce LDL cholesterol by **7 to 12%**". The figures are set large and bold. Text with no figure marked fails the build.',
+    }),
+  ]),
+
   blockType('AudienceChooser', 'Audience pop-up', [
     md('intro', 'Intro', optional),
     str('labelA', 'First button'),

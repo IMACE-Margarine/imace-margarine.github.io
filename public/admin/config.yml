@@ -581,6 +581,36 @@ collections:
                       widget: string
                     required: false
                     hint: Printed small and muted under the block. One line per citation.
+          - label: PullStat
+            name: PullStat
+            widget: object
+            summary: '{{fields.props.text}}'
+            fields:
+              - label: Anchor
+                name: anchor
+                widget: string
+                required: false
+                hint: 'Makes this block the target of an in-page link, as /page#anchor. Set once — changing it breaks any link already pointing at it.'
+              - label: PullStat
+                name: props
+                widget: object
+                fields:
+                  - label: Background
+                    name: tone
+                    widget: select
+                    options:
+                      - cream
+                      - sage
+                      - paper
+                      - dark
+                      - verdigris
+                      - dandelion
+                    required: false
+                    hint: 'Neighbouring blocks with the same background read as one section, with no seam between them. Give two blocks the same one to group them.'
+                  - label: Text
+                    name: text
+                    widget: text
+                    hint: 'One sentence, with each figure between two asterisks on each side: "reduce LDL cholesterol by **7 to 12%**". The figures are set large and bold. Text with no figure marked fails the build.'
           - label: AudienceChooser
             name: AudienceChooser
             widget: object
