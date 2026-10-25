@@ -68,6 +68,11 @@ that holds a question and its full answer, such as a disclosure list with the
 answers open by default, so nothing is hidden from a reader without JavaScript
 or from a search engine.
 
+The October 2026 preview round showed the designer one version of this, an
+index of the questions with each answer laid out as a numbered entry (idea 8,
+deviation 47). It was not adopted, and the designer's feedback did not say
+why, so the question stays open.
+
 ---
 
 ## Before launch
@@ -111,8 +116,8 @@ Glossary page under Pages (its heading and intro). Renaming the collection to
 
 ### 7. Image transformations on the Netlify plan
 
-Photographs are resized by the Netlify Image CDN, which is metered: about 150
-unique transformations today. Check that the plan covers it.
+Photographs are resized by the Netlify Image CDN, which is metered: about 200
+unique transformations today (46 photographs). Check that the plan covers it.
 
 ### 8. Sign in on the live site
 
