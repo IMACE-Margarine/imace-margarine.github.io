@@ -192,8 +192,10 @@ for (const file of pages) {
   }
 
   /* Anything interactive needs a name, and anything pictorial needs alt. */
+  /* A bare `alt` is how Astro writes alt="": a decorative image, deliberately
+     silent, which is not the same as one with no alt at all. */
   for (const [tag] of html.matchAll(/<img\b[^>]*>/g)) {
-    if (attr(tag, 'alt') === undefined) problems.push(`${where}  <img> without alt: ${tag.slice(0, 70)}`);
+    if (!/\salt(?=[\s=/>])/.test(tag)) problems.push(`${where}  <img> without alt: ${tag.slice(0, 70)}`);
   }
 
   for (const match of html.matchAll(/<(a|button)\b([^>]*)>([\s\S]*?)<\/\1>/g)) {
