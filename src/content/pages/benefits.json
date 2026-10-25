@@ -135,7 +135,7 @@
     {
       "component": "BulletList",
       "props": {
-        "tone": "cream",
+        "tone": "citrus",
         "heading": "What Science and Dietary Guidelines Say",
         "intro": "The nutritional case for margarine, specifically for replacing saturated animal fats with unsaturated plant-based fats, is strongly backed up by nutritional science.",
         "items": [

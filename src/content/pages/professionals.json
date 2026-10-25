@@ -57,7 +57,7 @@
     {
       "component": "Carousel",
       "props": {
-        "tone": "paper",
+        "tone": "citrus",
         "heading": "What Makes Industrial Margarine Work",
         "intro": "Understanding why margarine performs so well as an industrial ingredient requires a look at its physical properties. These are not accidental. They are the result of precise formulation, controlled crystallisation and decades of food science expertise.",
         "items": [

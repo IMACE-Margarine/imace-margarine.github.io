@@ -42,7 +42,7 @@
       "component": "Prose",
       "props": {
         "variant": "section",
-        "tone": "sage",
+        "tone": "citrus",
         "heading": "Margarine versus butter",
         "body": "So how does margarine compare to butter? Well, the most comprehensive, peer-reviewed comparative life cycle assessment (LCA) found striking differences between margarine and butter consumed in the UK, Germany and France:"
       }
@@ -50,7 +50,7 @@
     {
       "component": "StatsTiles",
       "props": {
-        "tone": "sage",
+        "tone": "citrus",
         "tiles": [
           {
             "value": "Less than 1/3",
@@ -78,7 +78,7 @@
         "sources": [
           "Sources: Mekonnen MM and Hoekstra AY. A global assessment of the water footprint of farm animal products. Ecosystems. 2012;15(3):401-415. And Nilsson et al 2010, Corrado et al., 2019; De Laurentiis et al., 2019."
         ],
-        "tone": "sage"
+        "tone": "citrus"
       }
     },
     {
