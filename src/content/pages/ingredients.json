@@ -123,15 +123,21 @@
         "items": [
           {
             "title": "Crop rotation",
-            "body": "Rapeseed is grown in rotation with cereals such as wheat and barley, where it breaks pest and disease cycles, improves soil structure, and reduces the need for pesticides in subsequent crops. Sunflower is an excellent break crop in cereal rotations, helping to manage weeds, pests and diseases. Its deep taproot improves soil structure, and it leaves the ground in good condition for the following cereal crop."
+            "body": "Rapeseed is grown in rotation with cereals such as wheat and barley, where it breaks pest and disease cycles, improves soil structure, and reduces the need for pesticides in subsequent crops. Sunflower is an excellent break crop in cereal rotations, helping to manage weeds, pests and diseases. Its deep taproot improves soil structure, and it leaves the ground in good condition for the following cereal crop.",
+            "photoSrc": "/images/box-crop-rotation.webp",
+            "photoAlt": "A field divided between young green crops and golden stubble"
           },
           {
             "title": "Pollinator habitat",
-            "body": "As a flowering crop, producing iconic yellow fields in spring, rapeseed provides essential forage and habitat for bees and other pollinators. Sunflower too is a major flowering crop and an important source of nectar and pollen for pollinators during summer when many other forage sources are less abundant."
+            "body": "As a flowering crop, producing iconic yellow fields in spring, rapeseed provides essential forage and habitat for bees and other pollinators. Sunflower too is a major flowering crop and an important source of nectar and pollen for pollinators during summer when many other forage sources are less abundant.",
+            "photoSrc": "/images/box-pollinator.webp",
+            "photoAlt": "A bee on a yellow rapeseed flower"
           },
           {
             "title": "European supply chain",
-            "body": "With rapeseed widely grown across Europe, margarines containing rapeseed oil can be produced with a short and traceable supply chain. This matters for food security and supply chain resilience. The disruption caused to global sunflower oil supply by the conflict in Ukraine from 2022 highlighted the strategic importance of European sunflower production. Expanding cultivation across southern and eastern EU member states contributes to reducing dependence on imports and strengthening the EU's edible oil supply chain resilience."
+            "body": "With rapeseed widely grown across Europe, margarines containing rapeseed oil can be produced with a short and traceable supply chain. This matters for food security and supply chain resilience. The disruption caused to global sunflower oil supply by the conflict in Ukraine from 2022 highlighted the strategic importance of European sunflower production. Expanding cultivation across southern and eastern EU member states contributes to reducing dependence on imports and strengthening the EU's edible oil supply chain resilience.",
+            "photoSrc": "/images/box-supply-chain.webp",
+            "photoAlt": "A harvester and tractor at work beside a field of sunflowers"
           }
         ],
         "tone": "verdigris"
@@ -205,7 +211,7 @@
       }
     },
     {
-      "component": "BulletList",
+      "component": "Carousel",
       "props": {
         "tone": "verdigris",
         "eyebrow": "A Common Misconception",
@@ -233,13 +239,6 @@
             "body": "The act of processing in many foods doesn’t reduce the nutritional quality, in fact in some cases it even enhances it. For example, margarine high in unsaturated fat and omega-3 and omega-6 content is classified as ultra-processed by the NOVA classification, while this fits into a healthy diet. Moreover, a plant sterol-enriched margarine is also classified as ultra-processed, yet it is backed by an EU authorised health claim linked to reducing LDL cholesterol. Butter, whether it’s unprocessed or minimally processed as many of its products on the market are, has no comparable cardiovascular benefit. Therefore, the more processed product is in fact better for you."
           }
         ]
-      }
-    },
-    {
-      "component": "Photo",
-      "props": {
-        "photoSrc": "/images/box-picnic.webp",
-        "photoAlt": "A couple sitting on a rug eating breakfast from a tray"
       }
     },
     {
