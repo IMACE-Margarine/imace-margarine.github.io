@@ -22,7 +22,9 @@ are in [`decisions.md`](decisions.md); this is the house style they add up to.
   it is rendered at.
 - **No gratuitous motion.** Interaction transitions (hover, the nav panel) are
   fine, each with `motion-reduce:transition-none`. Scroll or entrance
-  animations are not.
+  animations are not, with one exception the designer asked for: the parallax
+  on a full-bleed `Photo` (deviation 50), which is `motion-safe:` and still
+  wherever scroll-driven animation is unsupported.
 
 ## Content and the CMS
 

@@ -5,7 +5,13 @@
    there to give the eye a rest. `PHOTO_BOX_RATIO` sets the shape and
    `object-cover` crops whatever is uploaded to it, so any photograph can go in
    any slot. Not in the design export; asked for in the designer's round of
-   corrections ("a template for a full photo bleed to break up sections"). */
+   corrections ("a template for a full photo bleed to break up sections").
+
+   It is also a window (deviation 50): the photograph is held still on the
+   screen and the frame passes over it, driven by the scroll position itself
+   (a CSS view timeline, no script). Browsers without scroll-driven
+   animations, and anyone who asks for reduced motion, see the still
+   photograph. */
 import PhotoSlot from '../ui/PhotoSlot.astro';
 import { PHOTO_BOX_RATIO } from '../../lib/layout';
 
@@ -18,6 +24,19 @@ interface Props {
 const { photoLabel, photoSrc, photoAlt } = Astro.props;
 ---
 
-<div class:list={['relative w-full overflow-hidden', PHOTO_BOX_RATIO]}>
+<div
+  class:list={[
+    'relative w-full overflow-hidden',
+    PHOTO_BOX_RATIO,
+    /* The timeline is the frame's, named and handed down: the frame clips, and
+       a clipping box is a scroll container, so the image's own view() would
+       measure it against a box that never scrolls. */
+    '[view-timeline-name:--photo]',
+    'motion-safe:supports-[animation-timeline:view()]:[container-type:size]',
+    'motion-safe:supports-[animation-timeline:view()]:[&_img]:h-screen',
+    'motion-safe:supports-[animation-timeline:view()]:[&_img]:animate-window',
+    'motion-safe:supports-[animation-timeline:view()]:[&_img]:[animation-timeline:--photo]',
+  ]}
+>
   <PhotoSlot variant="bleed" label={photoLabel} src={photoSrc} alt={photoAlt} scrim={false} lazy />
 </div>

@@ -172,4 +172,19 @@
      only: on verdigris even 10% drops light type to 4.4:1, and above about
      25% body copy in the bright corner falls below 4.5:1 here too. */
   --lustre: radial-gradient(130% 90% at 0% 0%, color-mix(in oklab, var(--color-ecru) 13%, transparent), transparent 62%);
+
+  /* -------------------------------------------------------------------------
+     Motion.
+     ------------------------------------------------------------------------- */
+
+  /* Parallax on a full-bleed Photo (deviation 50): the photograph stays put on
+     the screen while its frame slides over it, like a window onto it. The
+     image is a screen tall and travels from a screen above the frame to the
+     frame's own height below it (100cqh, the frame being a size container),
+     which is exactly the distance the frame scrolls across the screen. */
+  --animate-window: window linear both;
+  @keyframes window {
+    from { transform: translateY(-100vh); }
+    to { transform: translateY(100cqh); }
+  }
 }
