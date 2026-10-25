@@ -4,6 +4,13 @@
    from fragments at runtime: Tailwind's scanner reads source text, so a
    constructed name like `bg-${tone}` would compile to nothing. */
 
+/** Texture for a ground that carries light type: the grain (deviation 48),
+    multiplied into the colour beneath it so it only ever darkens. */
+export const BOLD_GROUND = 'bg-(image:--grain) bg-blend-multiply';
+/** The darkest ground: verdigris-ink, under the dark bands, the quote, the
+    next-page band and the flat hero. */
+export const DARK_GROUND = BOLD_GROUND;
+
 /** Band tone -> background and foreground pair.
 
     The client likes solid, bold grounds with light type on them, so `dark`,
@@ -18,8 +25,8 @@ export const TONE = {
   cream: 'bg-ecru text-verdigris-ink',
   sage: 'bg-sage-tint text-verdigris-ink',
   paper: 'bg-paper text-verdigris-ink',
-  dark: 'bg-verdigris-ink text-ecru',
-  verdigris: 'bg-verdigris text-ecru',
+  dark: `bg-verdigris-ink text-ecru ${DARK_GROUND}`,
+  verdigris: `bg-verdigris text-ecru ${BOLD_GROUND}`,
   dandelion: 'bg-dandelion text-verdigris-ink',
 } satisfies Record<Tone, string>;
 

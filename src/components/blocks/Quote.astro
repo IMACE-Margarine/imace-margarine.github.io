@@ -6,6 +6,7 @@
    it cannot be mistaken for signed-off copy. Used once, on /benefits. */
 import { site } from '../../lib/site';
 import { BAND_X } from '../../lib/layout';
+import { DARK_GROUND } from '../../lib/tokens';
 
 interface Props {
   quote: string;
@@ -16,7 +17,7 @@ interface Props {
 const { quote, attribution, pending = false } = Astro.props;
 ---
 
-<section class:list={[BAND_X, 'w-full bg-verdigris-ink py-14 md:py-20']}>
+<section class:list={[BAND_X, 'w-full bg-verdigris-ink py-14 md:py-20', DARK_GROUND]}>
   <figure class="flex max-w-205 flex-col items-start gap-5.5">
     <span aria-hidden="true" class="font-serif text-[72px]/none font-black text-dandelion">
       {site.quote.openingMark}

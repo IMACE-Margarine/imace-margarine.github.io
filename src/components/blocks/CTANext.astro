@@ -1,6 +1,8 @@
 ---
 /* 10. CTANext — the band at the foot of every page, linking to the next page in
    the sequence. On the last page (the Glossary) it points out to imace.org. */
+import { DARK_GROUND } from '../../lib/tokens';
+
 interface Props {
   sub: string;
   label: string;
@@ -13,7 +15,7 @@ const external = href.startsWith('http');
 
 <a
   href={href}
-  class="flex w-full items-center justify-center gap-5.5 bg-verdigris-ink px-10 py-13 no-underline"
+  class:list={['flex w-full items-center justify-center gap-5.5 bg-verdigris-ink px-10 py-13 no-underline', DARK_GROUND]}
   {...external ? { rel: 'noopener' } : {}}
 >
   <span class="flex flex-col items-end gap-1">

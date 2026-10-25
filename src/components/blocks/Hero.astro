@@ -17,6 +17,7 @@ import PhotoSlot from '../ui/PhotoSlot.astro';
 import RichText from '../ui/RichText.astro';
 import { site } from '../../lib/site';
 import { BAND_X } from '../../lib/layout';
+import { DARK_GROUND } from '../../lib/tokens';
 
 interface Props {
   level?: 1 | 2;
@@ -50,7 +51,7 @@ const height = hasPhoto ? 'min-h-svh' : 'min-h-[52vh]';
   class:list={[
     'relative flex w-full flex-col justify-end overflow-hidden',
     height,
-    !hasPhoto && 'bg-verdigris-ink',
+    !hasPhoto && ['bg-verdigris-ink', DARK_GROUND],
   ]}
 >
   {hasPhoto && <PhotoSlot variant="bleed" label={photoLabel} src={photoSrc} alt={photoAlt} />}

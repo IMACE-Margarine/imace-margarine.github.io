@@ -152,4 +152,17 @@
   --text-micro--line-height: 1;
   --text-micro--font-weight: 600;
   --text-micro--letter-spacing: 0.08em;
+
+  /* -------------------------------------------------------------------------
+     Textures — images laid over a band's colour (deviation 48).
+     ------------------------------------------------------------------------- */
+
+  /* Grain: fractal noise compressed to about 76–100% grey, multiplied over a
+     ground so it only ever darkens it. Used only under light type (verdigris
+     and the dark grounds), where darker means more contrast. Never on
+     dandelion or citrus: their dark type would lose contrast, and the 80%
+     source notes would fall to 4.3:1 on the darkest speck. Strength .6
+     (the .6 rows and the .58 offset, 1 − .7 × strength), fineness .7 (the
+     base frequency). */
+  --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.7' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='.6 0 0 0 .58 .6 0 0 0 .58 .6 0 0 0 .58 0 0 0 0 1'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
