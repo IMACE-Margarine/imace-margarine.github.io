@@ -131,10 +131,12 @@ const srcset =
     )
   }
   {
-    /* Legibility scrim under the hero's headline block. Stays when a real photo
-       replaces the placeholder — the type needs it either way. */
+    /* Legibility scrim under the hero's copy. Stays when a real photo replaces
+       the placeholder — the type needs it either way. It covers the whole
+       photograph, not just the foot: a hero's copy can rise past halfway on a
+       phone, and the wordmark sits at the very top (deviation 57). */
     scrim && (
-      <div class="pointer-events-none absolute inset-x-0 bottom-0 h-[65%] bg-[linear-gradient(to_top,rgba(20,24,12,.82),rgba(20,24,12,0))]" />
+      <div class="pointer-events-none absolute inset-0 bg-[linear-gradient(to_top,rgba(20,24,12,.88),rgba(20,24,12,.65)_45%,rgba(20,24,12,.32))]" />
     )
   }
 </div>
