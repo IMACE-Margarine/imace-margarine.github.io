@@ -47,7 +47,8 @@
 
   /* -------------------------------------------------------------------------
      Breakpoints.
-     The design uses 640 / 1024 / 1440 for the carousel's 1/2/3/4-up steps and
+     The design uses 640 / 1024 / 1440 for the carousel's 1/2/3/4-up steps
+     (1/1/2/3 for long cards, deviation 55) and
      760 for the BoxGrid single-column reflow. 640 and 1024 are already
      Tailwind's `sm` and `lg` exactly. 1440 is added as `wide` — named rather
      than numbered, because calling it `3xl` would sort it below the default
