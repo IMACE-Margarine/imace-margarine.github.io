@@ -16,10 +16,12 @@ export const DARK_GROUND = 'bg-[image:var(--lustre),var(--grain)] [background-bl
 
     The client likes solid, bold grounds with light type on them, so `dark`,
     `verdigris` and `dandelion` are the ones the site leans on; the three
-    neutrals are the rests between them. Verdigris takes light type at 5.4:1.
+    neutrals are the rests between them. `citrus` is a second, saturated yellow
+    for whole sections (deviation 54): dandelion stays the callouts' own. Both
+    yellows take dark type. Verdigris takes light type at 5.4:1.
     The palette's other primary, shadow, takes none that passes (3:1), which is
     why it is not a band tone, nor in the theme at all. */
-export const TONES = ['cream', 'sage', 'paper', 'dark', 'verdigris', 'dandelion'] as const;
+export const TONES = ['cream', 'sage', 'paper', 'dark', 'verdigris', 'dandelion', 'citrus'] as const;
 export type Tone = (typeof TONES)[number];
 
 export const TONE = {
@@ -29,6 +31,7 @@ export const TONE = {
   dark: `bg-verdigris-ink text-ecru ${DARK_GROUND}`,
   verdigris: `bg-verdigris text-ecru ${BOLD_GROUND}`,
   dandelion: 'bg-dandelion text-verdigris-ink',
+  citrus: 'bg-citrus text-verdigris-ink',
 } satisfies Record<Tone, string>;
 
 /** The surface a card sits on, by the band beneath it. Cards are always light
@@ -41,6 +44,7 @@ export const CARD_SURFACE = {
   dark: 'bg-paper',
   verdigris: 'bg-paper',
   dandelion: 'bg-paper',
+  citrus: 'bg-paper',
 } satisfies Record<Tone, string>;
 
 /** A key-figure tile: the one place a strong colour block is still used, so
@@ -54,6 +58,7 @@ export const TILE = {
   dark: { surface: 'bg-verdigris text-ecru', figure: 'text-dandelion' },
   verdigris: { surface: 'bg-dandelion text-verdigris-ink', figure: 'text-verdigris-ink' },
   dandelion: { surface: 'bg-verdigris text-ecru', figure: 'text-dandelion' },
+  citrus: { surface: 'bg-verdigris text-ecru', figure: 'text-dandelion' },
 } satisfies Record<Tone, { surface: string; figure: string }>;
 
 /** The most boxes a BoxGrid holds. Boxes are for short lists; anything longer

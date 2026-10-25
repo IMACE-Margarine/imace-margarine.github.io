@@ -99,7 +99,8 @@ explains the rule. See `decisions.md`.
 ## Backgrounds and grouping
 
 Every band block has a **Background**: pale (`cream`, `sage`, `paper`), bold
-(`verdigris`, `dark`) or `dandelion`, which is for callouts. Two neighbouring
+(`verdigris`, `dark`), `dandelion`, which is for callouts, or `citrus`, a deeper
+yellow for whole sections. Two neighbouring
 blocks with the **same** background read as one section, with no seam between
 them, so that is how a case study is built: give its blocks one background.
 Give them different ones and they are separate sections.

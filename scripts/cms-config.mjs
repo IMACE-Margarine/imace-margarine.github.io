@@ -68,7 +68,7 @@ const SOURCES = stringList('sources', 'Sources', 'Citation line', {
 /* The list comes from src/lib/tokens.ts, the one place it is written down, so
    a tone added there appears in the dropdown without a second edit here. */
 const TONE_HINT =
-  'Neighbouring blocks with the same background read as one section, with no seam between them. Give two blocks the same one to group them.';
+  'Neighbouring blocks with the same background read as one section, with no seam between them. Give two blocks the same one to group them. Dandelion is for callouts ("Did you know?"); citrus, the deeper yellow, is for whole sections.';
 const TONE = select('tone', 'Background', TONES, { hint: TONE_HINT });
 const TONE_OPTIONAL = select('tone', 'Background', TONES, { ...optional, hint: TONE_HINT });
 

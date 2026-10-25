@@ -125,7 +125,8 @@ collections:
                       - dark
                       - verdigris
                       - dandelion
-                    hint: 'Neighbouring blocks with the same background read as one section, with no seam between them. Give two blocks the same one to group them.'
+                      - citrus
+                    hint: 'Neighbouring blocks with the same background read as one section, with no seam between them. Give two blocks the same one to group them. Dandelion is for callouts ("Did you know?"); citrus, the deeper yellow, is for whole sections.'
                   - label: Panel colour
                     name: accent
                     widget: select
@@ -136,6 +137,7 @@ collections:
                       - dark
                       - verdigris
                       - dandelion
+                      - citrus
                     required: false
                     hint: 'Callout only. Shows it as a panel of this colour inside its Background, instead of a band of its own. Give it the same Background as the blocks around it and it becomes part of their section.'
                   - label: Eyebrow
@@ -188,8 +190,9 @@ collections:
                       - dark
                       - verdigris
                       - dandelion
+                      - citrus
                     required: false
-                    hint: 'Neighbouring blocks with the same background read as one section, with no seam between them. Give two blocks the same one to group them.'
+                    hint: 'Neighbouring blocks with the same background read as one section, with no seam between them. Give two blocks the same one to group them. Dandelion is for callouts ("Did you know?"); citrus, the deeper yellow, is for whole sections.'
                   - label: Eyebrow
                     name: eyebrow
                     widget: string
@@ -264,8 +267,9 @@ collections:
                       - dark
                       - verdigris
                       - dandelion
+                      - citrus
                     required: false
-                    hint: 'Neighbouring blocks with the same background read as one section, with no seam between them. Give two blocks the same one to group them.'
+                    hint: 'Neighbouring blocks with the same background read as one section, with no seam between them. Give two blocks the same one to group them. Dandelion is for callouts ("Did you know?"); citrus, the deeper yellow, is for whole sections.'
                   - label: Eyebrow
                     name: eyebrow
                     widget: string
@@ -325,8 +329,9 @@ collections:
                       - dark
                       - verdigris
                       - dandelion
+                      - citrus
                     required: false
-                    hint: 'Neighbouring blocks with the same background read as one section, with no seam between them. Give two blocks the same one to group them.'
+                    hint: 'Neighbouring blocks with the same background read as one section, with no seam between them. Give two blocks the same one to group them. Dandelion is for callouts ("Did you know?"); citrus, the deeper yellow, is for whole sections.'
                   - label: Eyebrow
                     name: eyebrow
                     widget: string
@@ -384,8 +389,9 @@ collections:
                       - dark
                       - verdigris
                       - dandelion
+                      - citrus
                     required: false
-                    hint: 'Neighbouring blocks with the same background read as one section, with no seam between them. Give two blocks the same one to group them.'
+                    hint: 'Neighbouring blocks with the same background read as one section, with no seam between them. Give two blocks the same one to group them. Dandelion is for callouts ("Did you know?"); citrus, the deeper yellow, is for whole sections.'
                   - label: Eyebrow
                     name: eyebrow
                     widget: string
@@ -550,8 +556,9 @@ collections:
                       - dark
                       - verdigris
                       - dandelion
+                      - citrus
                     required: false
-                    hint: 'Neighbouring blocks with the same background read as one section, with no seam between them. Give two blocks the same one to group them.'
+                    hint: 'Neighbouring blocks with the same background read as one section, with no seam between them. Give two blocks the same one to group them. Dandelion is for callouts ("Did you know?"); citrus, the deeper yellow, is for whole sections.'
                   - label: Eyebrow
                     name: eyebrow
                     widget: string
@@ -605,8 +612,9 @@ collections:
                       - dark
                       - verdigris
                       - dandelion
+                      - citrus
                     required: false
-                    hint: 'Neighbouring blocks with the same background read as one section, with no seam between them. Give two blocks the same one to group them.'
+                    hint: 'Neighbouring blocks with the same background read as one section, with no seam between them. Give two blocks the same one to group them. Dandelion is for callouts ("Did you know?"); citrus, the deeper yellow, is for whole sections.'
                   - label: Text
                     name: text
                     widget: text

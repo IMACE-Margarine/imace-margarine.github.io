@@ -38,6 +38,8 @@
   --color-verdigris: #576238;     /* primary */
   --color-verdigris-ink: #2c331d; /* body text, dark backgrounds */
   --color-dandelion: #ffd95e;     /* accent — the "mark" colour */
+  --color-citrus: #f5bc2f;        /* a saturated yellow ground, after the brand
+                                     guide's "Sun-kissed Citrus" (deviation 54) */
   --color-gold-deep: #e8ab2e;     /* derived accent, highlights */
   --color-ecru: #f0eadc;          /* secondary bg, light text on dark */
   --color-sage-tint: #eef1e2;     /* derived bg */

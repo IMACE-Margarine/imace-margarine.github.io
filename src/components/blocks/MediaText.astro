@@ -36,7 +36,7 @@ const both = hasPhoto && Boolean(timelineItems);
 /* The timeline's year and rail take the colour the ground allows. */
 const onBold = tone === 'dark' || tone === 'verdigris';
 const year = onBold ? 'text-dandelion' : 'text-verdigris';
-const dot = tone === 'dandelion' ? 'bg-verdigris-ink' : 'bg-dandelion';
+const dot = tone === 'dandelion' || tone === 'citrus' ? 'bg-verdigris-ink' : 'bg-dandelion';
 ---
 
 <section class:list={[BAND_X, 'w-full', bandY(joined, joinedNext), TONE[tone]]}>
