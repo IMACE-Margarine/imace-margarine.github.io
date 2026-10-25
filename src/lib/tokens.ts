@@ -8,8 +8,9 @@
     multiplied into the colour beneath it so it only ever darkens. */
 export const BOLD_GROUND = 'bg-(image:--grain) bg-blend-multiply';
 /** The darkest ground: verdigris-ink, under the dark bands, the quote, the
-    next-page band and the flat hero. */
-export const DARK_GROUND = BOLD_GROUND;
+    next-page band and the flat hero. It takes the lustre as well, laid over
+    the grain (deviation 49). */
+export const DARK_GROUND = 'bg-[image:var(--lustre),var(--grain)] [background-blend-mode:normal,multiply]';
 
 /** Band tone -> background and foreground pair.
 

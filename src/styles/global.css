@@ -99,10 +99,11 @@
   --text-h2--line-height: 1.2;
   --text-h2--font-weight: 900;
 
-  /* blockquote — note weight 400, see docs/decisions.md.
+  /* blockquote — note weight 400, see docs/decisions.md. Larger than the
+     export's 26px/1.5 (deviation 49): the quote is its band's only content.
      The `pending` state overrides size and adds italic. */
-  --text-quote: 26px;
-  --text-quote--line-height: 1.5;
+  --text-quote: clamp(28px, 3.2vw, 44px);
+  --text-quote--line-height: 1.35;
   --text-quote--font-weight: 400;
 
   /* .lbl — CTANext's next-page label */
@@ -165,4 +166,10 @@
      (the .6 rows and the .58 offset, 1 − .7 × strength), fineness .7 (the
      base frequency). */
   --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.7' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='.6 0 0 0 .58 .6 0 0 0 .58 .6 0 0 0 .58 0 0 0 0 1'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+
+  /* Lustre: margarine is named for the pearl. Ecru at 13% from the top-left
+     corner, fading out by 62% of the way across (deviation 49). Dark ground
+     only: on verdigris even 10% drops light type to 4.4:1, and above about
+     25% body copy in the bright corner falls below 4.5:1 here too. */
+  --lustre: radial-gradient(130% 90% at 0% 0%, color-mix(in oklab, var(--color-ecru) 13%, transparent), transparent 62%);
 }
