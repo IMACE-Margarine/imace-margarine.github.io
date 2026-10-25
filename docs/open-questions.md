@@ -26,9 +26,6 @@ Authentication), which should wait for the client's agreement.
 Both legal links point at the imace.org home page; the client agreed to link
 their existing legal pages, but the actual URLs are still needed.
 
-On `/benefits`, the "Nordic countries" box has a title and no text. Intended,
-or is copy missing?
-
 None of the following comes from the design export. It exists because the
 Glossary page was added after the design was handed over, and because the site
 gained a footer. All of it is editable in Decap; it is seeded so the pages

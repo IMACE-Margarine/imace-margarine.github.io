@@ -45,7 +45,7 @@
       }
     },
     {
-      "component": "BulletList",
+      "component": "BoxGrid",
       "props": {
         "tone": "paper",
         "heading": "The four types of fat",
@@ -140,28 +140,24 @@
         "intro": "The nutritional case for margarine, specifically for replacing saturated animal fats with unsaturated plant-based fats, is strongly backed up by nutritional science.",
         "items": [
           {
-            "title": "International and European authorities",
+            "title": "World Health Organization",
             "body": "\"Reduce the intake of total fats... replace saturated fats and trans fats with unsaturated fats... Replace butter, lard and ghee with oils rich in polyunsaturated fat.\""
           },
           {
-            "title": "World Health Organization",
+            "title": "European Food Safety Authority",
             "body": "\"Saturated fatty acid and trans fatty acid intakes should be as low as is possible within the context of a nutritionally adequate diet.\""
           },
           {
-            "title": "European Food Safety Authority",
+            "title": "Netherlands (Voedingscentrum)",
             "body": "\"Replace butter, hard margarines, and cooking fats by soft margarines, liquid cooking fats, and vegetable oils.\""
           },
           {
-            "title": "Netherlands (Voedingscentrum)",
+            "title": "United Kingdom (NHS / British Dietetic Association)",
             "body": "\"Use a small amount of vegetable or olive oil, or a reduced-fat spread, instead of butter or lard.\""
           },
           {
-            "title": "United Kingdom (NHS / British Dietetic Association)",
-            "body": "“Vegetable oil-based fat spreads that provide essential and unsaturated fatty acids should be prioritised. Animal products high in fat contribute saturated fatty acids and should be limited.”"
-          },
-          {
             "title": "Nordic countries",
-            "body": ""
+            "body": "“Vegetable oil-based fat spreads that provide essential and unsaturated fatty acids should be prioritised. Animal products high in fat contribute saturated fatty acids and should be limited.”"
           }
         ],
         "sources": [
@@ -218,12 +214,13 @@
       }
     },
     {
-      "component": "Prose",
+      "component": "MediaText",
       "props": {
-        "variant": "section",
         "tone": "verdigris",
         "heading": "What clinical studies show",
-        "body": "Clinical studies have shown through randomised controlled trials that switching from butter to margarine reduces LDL cholesterol by around 5 to 11%, without worsening HDL or triglycerides. These dietary fat replacement trials also consistently show lower rates of coronary heart disease when saturated fat is replaced with polyunsaturated fat.\n\nBeyond its health benefits, margarine offers consumers choice through the range of products available. Whether you are looking for a product that actively lowers cholesterol, or something that adds indulgence to a cake or pastry, there is a margarine product out there for you."
+        "body": "Clinical studies have shown through randomised controlled trials that switching from butter to margarine reduces LDL cholesterol by around 5 to 11%, without worsening HDL or triglycerides. These dietary fat replacement trials also consistently show lower rates of coronary heart disease when saturated fat is replaced with polyunsaturated fat.\n\nBeyond its health benefits, margarine offers consumers choice through the range of products available. Whether you are looking for a product that actively lowers cholesterol, or something that adds indulgence to a cake or pastry, there is a margarine product out there for you.",
+        "photoSrc": "/images/clinical-meadow-walk.webp",
+        "photoAlt": "An older couple walking through a meadow of wild flowers"
       }
     },
     {
@@ -320,20 +317,13 @@
       }
     },
     {
-      "component": "Quote",
+      "component": "MediaText",
       "props": {
-        "quote": "Box out quote TBC",
-        "attribution": "Quote to be confirmed",
-        "pending": true
-      }
-    },
-    {
-      "component": "Prose",
-      "props": {
-        "variant": "section",
         "tone": "verdigris",
         "heading": "Let's Talk About Taste",
-        "body": "Taste matters. So let’s have an honest conversation about it.\n\nModern soft margarines made from high-quality plant oils have a mild and pleasant flavour. If you love butter's flavour and are comparing it directly to unflavoured margarine, you may notice a difference. That is simply the truth, and we are not going to pretend otherwise.\n\nThat said, there are margarine products on the market that people genuinely can’t tell the difference between it and butter. And so a cake made with soft margarine tastes like a cake. A bechamel made with margarine tastes like a bechamel. A roast vegetable finished with margarine tastes like a roast vegetable. In fact, the flavour of margarine is mild enough that it allows the other ingredients in a dish to shine."
+        "body": "Taste matters. So let’s have an honest conversation about it.\n\nModern soft margarines made from high-quality plant oils have a mild and pleasant flavour. If you love butter's flavour and are comparing it directly to unflavoured margarine, you may notice a difference. That is simply the truth, and we are not going to pretend otherwise.\n\nThat said, there are margarine products on the market that people genuinely can’t tell the difference between it and butter. And so a cake made with soft margarine tastes like a cake. A bechamel made with margarine tastes like a bechamel. A roast vegetable finished with margarine tastes like a roast vegetable. In fact, the flavour of margarine is mild enough that it allows the other ingredients in a dish to shine.",
+        "photoSrc": "/images/taste-spreading.webp",
+        "photoAlt": "Hands spreading margarine on a slice of crusty bread"
       }
     },
     {

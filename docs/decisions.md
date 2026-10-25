@@ -192,6 +192,18 @@ twice, once as design and once as copy.
 `PullStat` that sets that sentence whole, figures at figure size (deviation
 53). It also settles "change 'wks' to 'weeks'": the sentence says weeks.
 
+### The "Nordic countries" guideline had no text
+
+Under What Science and Dietary Guidelines Say on `/benefits`, "Nordic
+countries" had a title and nothing under it. **Answered by the designer,
+October 2026: the quotes were mis-paired.** A title, "International and
+European authorities", had been added above the first quote, which pushed
+every quote under the authority before its own. That title is gone and each
+quote is back under its source, which is how the wireframe sets them, each
+quote followed by its source; the Nordic recommendations quote the last one.
+The quotation marks are as the client typed them, straight on the first four
+and curly on the last.
+
 ### Glossary anchors are permanent
 
 Every `/glossary#<slug>` anchor was assigned once, when the content was
