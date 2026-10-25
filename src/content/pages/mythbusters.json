@@ -66,20 +66,15 @@
       }
     },
     {
-      "component": "BoxGrid",
+      "component": "Prose",
       "props": {
+        "variant": "section",
+        "tone": "verdigris",
         "heading": "Margarine contains palm oil, but isn’t it bad for the planet?",
-        "intro": "Some margarine does contain palm oil. It is used because it gives margarine its spreadable texture at room temperature.\n\nThe concern about deforestation is legitimate and is taken very seriously. The European margarine sector's position is clear: the answer to unsustainable palm oil is not less palm oil, it is certified sustainable palm oil. That is why the sector is committed to sourcing through the Round Table on Sustainable Palm Oil (RSPO), which sets strict requirements for:\n\nNo new deforestation — protecting High Conservation Value and High Carbon Stock areas.\n\nNo burning of land for clearance.\n\nFair treatment of workers and local communities.\n\nFull supply chain traceability.\n\nOngoing monitoring and certification renewal.",
-        "items": [
-          {
-            "title": "No new development on peatland",
-            "body": "This is important, because the bigger picture is far more complex than the media suggests.\n\nPalm oil is the most land-efficient oil crop in the world, producing more oil per hectare than any alternative. If all palm oil used in food production were replaced with sunflower, rapeseed or soybean oil, the total agricultural land required would be significantly higher. Eliminating palm oil does not automatically improve the environmental outcome. It depends entirely on what replaces it and how that is produced.\n\nCertified sustainable palm oil production, when genuinely implemented, protects biodiversity, supports local livelihoods and ensures traceability from plantation to product. The sector continues to work towards increasing the share of RSPO-certified palm oil in European margarines.\n\nBy the end of 2026, EU Regulation 2023/1115 comes into full force. It will require mandatory proof that all palm oil and soy entering the EU supply chain is free from deforestation, with full plot-level traceability from origin to product."
-          }
-        ],
+        "body": "Some margarine does contain palm oil. It is used because it gives margarine its spreadable texture at room temperature.\n\nThe concern about deforestation is legitimate and is taken very seriously. The European margarine sector's position is clear: the answer to unsustainable palm oil is not less palm oil, it is certified sustainable palm oil. That is why the sector is committed to sourcing through the Round Table on Sustainable Palm Oil (RSPO), which sets strict requirements for:\n\n- No new deforestation — protecting High Conservation Value and High Carbon Stock areas.\n- No burning of land for clearance.\n- Fair treatment of workers and local communities.\n- Full supply chain traceability.\n- Ongoing monitoring and certification renewal.\n- No new development on peatland\n\nThis is important, because the bigger picture is far more complex than the media suggests.\n\nPalm oil is the most land-efficient oil crop in the world, producing more oil per hectare than any alternative. If all palm oil used in food production were replaced with sunflower, rapeseed or soybean oil, the total agricultural land required would be significantly higher. Eliminating palm oil does not automatically improve the environmental outcome. It depends entirely on what replaces it and how that is produced.\n\nCertified sustainable palm oil production, when genuinely implemented, protects biodiversity, supports local livelihoods and ensures traceability from plantation to product. The sector continues to work towards increasing the share of RSPO-certified palm oil in European margarines.\n\nBy the end of 2026, EU Regulation 2023/1115 comes into full force. It will require mandatory proof that all palm oil and soy entering the EU supply chain is free from deforestation, with full plot-level traceability from origin to product.",
         "sources": [
           "Sources: IMACE/Spread the Word 'Nieuwe teksten' | Round Table on Sustainable Palm Oil: www.rspo.org | Nilsson K et al. LCA 2010 (land use comparison) | IMACE/Spread the Word 'margarine is everyday green'"
-        ],
-        "tone": "verdigris"
+        ]
       }
     },
     {
@@ -220,7 +215,6 @@
         "variant": "callout",
         "tone": "paper",
         "accent": "dandelion",
-        "eyebrow": "For website visitors:",
         "body": "Look for the EFSA-authorised claim on pack when choosing a plant sterol-enriched spread. The claim, the required daily amount (1.5-3g plant sterols) and the target group (people who want to lower their blood cholesterol) must all appear on the label. See Pillar 3 (Everyday Healthy) for full guidance on how to use these products effectively.",
         "sources": [
           "Regulatory basis: EU Regulation (EC) 1924/2006 on nutrition and health claims (Annex: nutrition claims; Article 14: disease risk reduction claims). | Regulation (EC) 983/2009 and Regulation (EU) 686/2014: plant sterol/stanol health claim conditions. | EFSA NDA Panel opinions on plant sterols, omega-3 and unsaturated fat claims."
