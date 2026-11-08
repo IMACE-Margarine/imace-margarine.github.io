@@ -73,11 +73,40 @@ index of the questions with each answer laid out as a numbered entry (idea 8,
 deviation 47). It was not adopted, and the designer's feedback did not say
 why, so the question stays open.
 
+### 6. The sterols answer on `/mythbusters` still cites "(IMACE, 2026)"
+
+This round removed IMACE sources everywhere else ("Remove IMACE source",
+"Remove all other sources"). The source line under "Are plant-sterol enriched
+margarines bad for you?" was not marked and still begins "'Margarine, NOVA and
+the Butter Comparison' (IMACE, 2026)". Should it go too?
+
+### 7. "See Pillar 3 (Everyday Healthy)"
+
+The "Does margarine really lower cholesterol?" callout on `/mythbusters` points
+readers to "Pillar 3 (Everyday Healthy)", a name the site does not use. The
+section is "Everyday healthy" on `/benefits`. Should it read differently, or
+link there?
+
+### 8. "Mythbusters" or "myth busters"
+
+The nav and the Home card say "Margarine mythbusters"; the page's own headline
+now says "Margarine myth busters", as the designer wrote it. Which one?
+
+### 9. The asterisk in the comparison table
+
+The butter trans fat cell now ends in "*", but the footnote under the table
+(Murray Skeaff) does not start with one. Should it?
+
+### 10. The same photograph twice
+
+The new Home photograph (hands spreading margarine on bread) is the one already
+beside "Let's talk about taste" on `/benefits`. Intended?
+
 ---
 
 ## Before launch
 
-### 6. Test the CMS in a browser
+### 11. Test the CMS in a browser
 
 Nothing about Decap has been clicked through yet — the model is checked by
 `pnpm verify:cms`, but only against the files, not against Decap itself. Run
@@ -114,12 +143,12 @@ glossary term, and a Heading 1 in a body field.
 Glossary page under Pages (its heading and intro). Renaming the collection to
 "Glossary terms" would stop an editor confusing the two.
 
-### 7. Image transformations on the Netlify plan
+### 12. Image transformations on the Netlify plan
 
 Photographs are resized by the Netlify Image CDN, which is metered: about 200
 unique transformations today (46 photographs). Check that the plan covers it.
 
-### 8. Sign in on the live site
+### 13. Sign in on the live site
 
 Once the OAuth app exists (question 2), log in at `/admin/` on the deployed
 site and save one small edit end to end: commit, deploy, live.
