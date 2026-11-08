@@ -30,7 +30,7 @@ collections:
       - label: Title
         name: title
         widget: string
-        hint: Shown in the nav and in the browser tab.
+        hint: 'Shown in the nav and in the browser tab. Sentence case: capitalise only the first word and proper nouns. No full stop at the end; a question mark is fine.'
       - label: URL path
         name: route
         widget: string
@@ -67,10 +67,11 @@ collections:
                     name: eyebrow
                     widget: string
                     required: false
-                    hint: 'Small label above the heading, with the yellow mark before it.'
+                    hint: 'Small label above the heading, with the yellow mark before it. Write it in sentence case; it is shown in capitals.'
                   - label: Headline
                     name: headline
                     widget: string
+                    hint: 'Sentence case: capitalise only the first word and proper nouns. No full stop at the end; a question mark is fine.'
                   - label: Oversized headline
                     name: oversized
                     widget: boolean
@@ -144,11 +145,12 @@ collections:
                     name: eyebrow
                     widget: string
                     required: false
-                    hint: 'Small label above the heading, with the yellow mark before it.'
+                    hint: 'Small label above the heading, with the yellow mark before it. Write it in sentence case; it is shown in capitals.'
                   - label: Heading
                     name: heading
                     widget: string
                     required: false
+                    hint: 'Sentence case: capitalise only the first word and proper nouns. No full stop at the end; a question mark is fine.'
                   - label: Body
                     name: body
                     widget: markdown
@@ -197,10 +199,11 @@ collections:
                     name: eyebrow
                     widget: string
                     required: false
-                    hint: 'Small label above the heading, with the yellow mark before it.'
+                    hint: 'Small label above the heading, with the yellow mark before it. Write it in sentence case; it is shown in capitals.'
                   - label: Heading
                     name: heading
                     widget: string
+                    hint: 'Sentence case: capitalise only the first word and proper nouns. No full stop at the end; a question mark is fine.'
                   - label: Body
                     name: body
                     widget: markdown
@@ -274,11 +277,12 @@ collections:
                     name: eyebrow
                     widget: string
                     required: false
-                    hint: 'Small label above the heading, with the yellow mark before it.'
+                    hint: 'Small label above the heading, with the yellow mark before it. Write it in sentence case; it is shown in capitals.'
                   - label: Heading
                     name: heading
                     widget: string
                     required: false
+                    hint: 'Sentence case: capitalise only the first word and proper nouns. No full stop at the end; a question mark is fine.'
                   - label: Intro
                     name: intro
                     widget: markdown
@@ -291,7 +295,7 @@ collections:
                         name: title
                         widget: string
                         required: false
-                        hint: Optional. Leave empty for a box of text alone.
+                        hint: 'Optional. Leave empty for a box of text alone. Sentence case: capitalise only the first word and proper nouns. No full stop at the end; a question mark is fine.'
                       - label: Body
                         name: body
                         widget: markdown
@@ -353,11 +357,12 @@ collections:
                     name: eyebrow
                     widget: string
                     required: false
-                    hint: 'Small label above the heading, with the yellow mark before it.'
+                    hint: 'Small label above the heading, with the yellow mark before it. Write it in sentence case; it is shown in capitals.'
                   - label: Heading
                     name: heading
                     widget: string
                     required: false
+                    hint: 'Sentence case: capitalise only the first word and proper nouns. No full stop at the end; a question mark is fine.'
                   - label: Intro
                     name: intro
                     widget: markdown
@@ -380,6 +385,7 @@ collections:
                       - label: Title
                         name: title
                         widget: string
+                        hint: 'Sentence case: capitalise only the first word and proper nouns. No full stop at the end; a question mark is fine.'
                       - label: Body
                         name: body
                         widget: markdown
@@ -450,11 +456,12 @@ collections:
                     name: eyebrow
                     widget: string
                     required: false
-                    hint: 'Small label above the heading, with the yellow mark before it.'
+                    hint: 'Small label above the heading, with the yellow mark before it. Write it in sentence case; it is shown in capitals.'
                   - label: Heading
                     name: heading
                     widget: string
                     required: false
+                    hint: 'Sentence case: capitalise only the first word and proper nouns. No full stop at the end; a question mark is fine.'
                   - label: First column
                     name: colA
                     widget: string
@@ -515,11 +522,12 @@ collections:
                     name: eyebrow
                     widget: string
                     required: false
-                    hint: 'Small label above the heading, with the yellow mark before it.'
+                    hint: 'Small label above the heading, with the yellow mark before it. Write it in sentence case; it is shown in capitals.'
                   - label: Heading
                     name: heading
                     widget: string
                     required: false
+                    hint: 'Sentence case: capitalise only the first word and proper nouns. No full stop at the end; a question mark is fine.'
                   - label: Tiles
                     name: tiles
                     widget: list

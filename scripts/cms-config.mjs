@@ -56,11 +56,15 @@ const optional = { required: false };
 
 /* Repeated across blocks. Keeping them as one definition each means a widget
    choice is made once, not eleven times. */
+/* The heading rule (deviation 62) lives in the hints, not in a build check: a
+   check would fail the client's own deploys. */
+const CASE_HINT =
+  'Sentence case: capitalise only the first word and proper nouns. No full stop at the end; a question mark is fine.';
 const EYEBROW = str('eyebrow', 'Eyebrow', {
   ...optional,
-  hint: 'Small label above the heading, with the yellow mark before it.',
+  hint: 'Small label above the heading, with the yellow mark before it. Write it in sentence case; it is shown in capitals.',
 });
-const HEADING = str('heading', 'Heading', optional);
+const HEADING = str('heading', 'Heading', { ...optional, hint: CASE_HINT });
 const SOURCES = stringList('sources', 'Sources', 'Citation line', {
   ...optional,
   hint: 'Printed small and muted under the block. One line per citation.',
@@ -72,7 +76,7 @@ const TONE_HINT =
 const TONE = select('tone', 'Background', TONES, { hint: TONE_HINT });
 const TONE_OPTIONAL = select('tone', 'Background', TONES, { ...optional, hint: TONE_HINT });
 
-const TITLE_BODY = [str('title', 'Title'), md('body', 'Body')];
+const TITLE_BODY = [str('title', 'Title', { hint: CASE_HINT }), md('body', 'Body')];
 
 /* A photograph. Every block or item that takes one takes all three fields, so
    the widget choices are made once.
@@ -120,7 +124,7 @@ const blockType = (name, summary, fields, note) => ({
 const BLOCK_TYPES = [
   blockType('Hero', '{{fields.props.headline}}', [
     EYEBROW,
-    str('headline', 'Headline'),
+    str('headline', 'Headline', { hint: CASE_HINT }),
     bool('oversized', 'Oversized headline', {
       ...optional,
       hint: 'For a one-word headline, like the Home page\'s "Margarine": sets it near the width of the screen. A longer headline would break across lines word by word.',
@@ -150,7 +154,7 @@ const BLOCK_TYPES = [
     [
       TONE_OPTIONAL,
       EYEBROW,
-      str('heading', 'Heading'),
+      str('heading', 'Heading', { hint: CASE_HINT }),
       md('body', 'Body'),
       ...PHOTO,
       list('timelineItems', 'Timeline', [str('year', 'Year'), text('text', 'Text')], optional),
@@ -175,7 +179,7 @@ const BLOCK_TYPES = [
       'items',
       'Boxes',
       [
-        str('title', 'Title', { ...optional, hint: 'Optional. Leave empty for a box of text alone.' }),
+        str('title', 'Title', { ...optional, hint: `Optional. Leave empty for a box of text alone. ${CASE_HINT}` }),
         md('body', 'Body'),
         ...PHOTO,
       ],
@@ -296,7 +300,7 @@ const PAGES = {
   delete: false,
   identifier_field: 'title',
   fields: [
-    str('title', 'Title', { hint: 'Shown in the nav and in the browser tab.' }),
+    str('title', 'Title', { hint: `Shown in the nav and in the browser tab. ${CASE_HINT}` }),
     str('route', 'URL path', {
       hint: 'Without slashes; empty for the home page. Changing it breaks every link to this page, inbound and internal.',
     }),
