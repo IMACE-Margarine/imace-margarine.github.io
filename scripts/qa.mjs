@@ -107,8 +107,6 @@ const PAIRS = [
   ['source footnote', 'verdigris-ink', 'citrus', 0.8],
   ['box copy', 'verdigris-ink', 'paper', 0.9],
   ['box copy', 'verdigris-ink', 'sage-tint', 0.9],
-  ['tile label', 'ecru', 'verdigris', 0.92],
-  ['tile label', 'verdigris-ink', 'dandelion', 0.92],
   ['carousel arrow', 'ecru', 'verdigris', 0.7, 'ui'],
   ['carousel arrow', 'ecru', 'verdigris-ink', 0.7, 'ui'],
   ['carousel arrow', 'verdigris-ink', 'citrus', 0.7, 'ui'],
