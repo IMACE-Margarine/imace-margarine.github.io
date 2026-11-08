@@ -1,5 +1,5 @@
 {
-  "title": "Margarine for the Planet",
+  "title": "Margarine and the planet",
   "route": "planet",
   "order": 3,
   "description": "The food we eat shapes not only our own health but the health of the planet.",
@@ -7,7 +7,7 @@
     {
       "component": "Hero",
       "props": {
-        "headline": "Margarine for the Planet",
+        "headline": "Margarine and the planet",
         "body": "The food we eat shapes not only our own health but the health of the planet. Feeding a growing world sustainably is one of the defining challenges of our time.",
         "photoLabel": "thriving nature",
         "photoSrc": "/images/hero-planet.webp",
@@ -20,17 +20,17 @@
         "variant": "section",
         "tone": "dark",
         "heading": "And margarine is part of the answer",
-        "body": "As a predominantly plant-based food, margarine has a significantly lower environmental footprint than animal-based fats across almost every dimension: lower greenhouse gas emissions, far reduced land use, less water consumption, and fewer animal welfare concerns. Its ingredients are grown in fields, not raised in barns. And because margarine is accessible and affordable for households across all income levels, it makes sustainable nutrition available to everyone, not just those who can afford premium alternatives.\n\nChoosing margarine is a small, everyday act with a genuinely positive impact on your plate, your budget, and the planet we share."
+        "body": "As a predominantly plant-based food, margarine has a significantly lower environmental footprint than animal-based fats across almost every dimension: lower greenhouse gas emissions, far reduced land use and less water consumption. Its ingredients are grown in fields, not raised in barns. And because margarine is accessible and affordable for households across all income levels, it makes sustainable nutrition available to everyone.\n\nChoosing margarine is a small, everyday act with a genuinely positive impact on your plate, your budget, and the planet we share."
       }
     },
     {
       "component": "BoxGrid",
       "props": {
-        "heading": "Plant-rich Means a Lower Footprint",
+        "heading": "Everyday green",
         "intro": "Arguably, the single most impactful act an individual can make towards a more sustainable diet is to eat less animal products and more plants. Margarine, which is made primarily from plant oils, is one of the easiest swaps you can make.\n\nMargarine is not the only answer to sustainable eating, but it is a genuinely accessible, evidence-backed one. Switching from butter to soft margarine costs nothing in convenience or taste, and delivers a real reduction in dietary environmental impact. A lifecycle analysis on butter and margarine revealed the emissions related to margarine range between 0.98 to 6.93 kg CO₂eq while dairy butter ranges from 8.08 to 16.93 kg CO₂eq.",
         "items": [
           {
-            "title": "It’s kinder to animals",
+            "title": "It’s plant-rich",
             "body": "While some margarines contain a small amount of dairy to give the mouthfeel of butter, many do not. As a result no animals are involved in its production. This is becoming more and more important to consumers who are increasingly concerned about the welfare conditions of dairy cattle in intensive farming systems.\n\nUnlike dairy production, which requires continuous lactation cycles and the associated management of dairy herds, margarine production raises next to no animal welfare questions. For consumers who wish to reduce their connection to intensive animal agriculture, margarine offers a straightforward and nutritionally complete alternative."
           }
         ],
@@ -38,13 +38,6 @@
           "Sources: Liao et al., 2020"
         ],
         "tone": "verdigris"
-      }
-    },
-    {
-      "component": "Quote",
-      "props": {
-        "quote": "\"Shifting from animal-based to plant-based fats is one of the dietary transitions with the clearest environmental benefits. Plant-based spreads and oils are part of the sustainable food system we need to build — and they have the advantage of already being widely available, affordable and nutritionally well-established.\" [Adapt based on approved quote.",
-        "attribution": "Marco Springmann, University of Oxford"
       }
     },
     {
@@ -101,8 +94,8 @@
       "component": "Carousel",
       "props": {
         "tone": "verdigris",
-        "eyebrow": "Our Commitment",
-        "heading": "Sustainable Sourcing: Our Commitment to the Planet",
+        "eyebrow": "Our commitment",
+        "heading": "Sustainable sourcing: Our commitment to the planet",
         "intro": "The oils used in margarine are grown and traded across the globe and that reach comes with responsibility. The European margarine sector has and always will be committed to sourcing its raw ingredients in a way that protects the planet's ecosystems, supports fair treatment of workers and farming communities, and ensures the security of supply.",
         "items": [
           {
@@ -121,9 +114,6 @@
             "title": "A sector-wide commitment",
             "body": "Beyond individual certification schemes, the European margarine sector supports full supply chain traceability, firm no-deforestation commitments, and continuous improvement in environmental performance. Sustainability is not a checkbox, it is an ongoing process of accountability and progress."
           }
-        ],
-        "sources": [
-          "Source: Nilsson K et al. Comparative Life Cycle Assessment of margarine and butter consumed in the UK, Germany and France. International Journal of Life Cycle Assessment. 2010;15:916-926."
         ]
       }
     },
@@ -131,22 +121,25 @@
       "component": "MediaText",
       "props": {
         "tone": "paper",
-        "eyebrow": "An Honest Conversation",
+        "eyebrow": "An honest conversation",
         "heading": "Let’s talk about palm oil",
-        "body": "Margarine does contain palm oil. It is used because it gives margarine its spreadable texture at room temperature without the need for partial hydrogenation.\n\nThe concern about deforestation is legitimate and is taken very seriously. The European margarine sector's position is clear: the answer to unsustainable palm oil is not less palm oil, it is certified sustainable palm oil. That is why the sector is committed to sourcing through the Round Table on Sustainable Palm Oil (RSPO), which sets strict requirements for:\n\n- No new deforestation — protecting High Conservation Value and High Carbon Stock areas.\n- No burning of land for clearance.\n- Fair treatment of workers and local communities.\n- Full supply chain traceability.\n- Ongoing monitoring and certification renewal.\n- No new development on peatland",
+        "body": "Many margarines do contain palm oil. It is used because it gives margarine its spreadable texture at room temperature without the need for partial hydrogenation.\n\nThe concern about deforestation is legitimate and is taken very seriously. The European margarine sector's position is clear: the answer to unsustainable palm oil is not less palm oil, it is certified sustainable palm oil. That is why the sector is committed to sourcing through the Round Table on Sustainable Palm Oil (RSPO), which sets strict requirements for:\n\n- No new deforestation — protecting High Conservation Value and High Carbon Stock areas.\n- No burning of land for clearance.\n- Fair treatment of workers and local communities.\n- Full supply chain traceability.\n- Ongoing monitoring and certification renewal.\n- No new development on peatland",
         "photoLabel": "palm oil forest (no burning or cutting down of palm)",
         "photoSrc": "/images/palm-oil-trees.webp",
         "photoAlt": "Palm trees against a blue sky, one carrying bunches of red fruit"
       }
     },
     {
-      "component": "Prose",
+      "component": "BoxGrid",
       "props": {
-        "variant": "section",
         "tone": "paper",
-        "body": "This is important, because the bigger picture is far more complex than the media suggests.\n\nPalm oil is the most land-efficient oil crop in the world, producing more oil per hectare than any alternative. If all palm oil used in food production were replaced with sunflower, rapeseed or soybean oil, the total agricultural land required would be significantly higher. Eliminating palm oil does not automatically improve the environmental outcome. It depends entirely on what replaces it and how that is produced.\n\nCertified sustainable palm oil production, when genuinely implemented, protects biodiversity, supports local livelihoods and ensures traceability from plantation to product. The sector continues to work towards increasing the share of RSPO-certified palm oil in European margarines.\n\nBy the end of 2026, EU Regulation 2023/1115 comes into full force. It will require mandatory proof that all palm oil and soy entering the EU supply chain is free from deforestation, with full plot-level traceability from origin to product.",
+        "items": [
+          {
+            "body": "This is important, because the bigger picture is far more complex than the media suggests.\n\nPalm oil is the most land-efficient oil crop in the world, producing more oil per hectare than any alternative. If all palm oil used in food production were replaced with sunflower, rapeseed or soybean oil, the total agricultural land required would be significantly higher. Eliminating palm oil does not automatically improve the environmental outcome. It depends entirely on what replaces it and how that is produced.\n\nCertified sustainable palm oil production, when genuinely implemented, protects biodiversity, supports local livelihoods and ensures traceability from plantation to product. The sector continues to work towards increasing the share of RSPO-certified palm oil in European margarines.\n\nBy the end of 2026, EU Regulation 2023/1115 comes into full force. It will require mandatory proof that all palm oil and soy entering the EU supply chain is free from deforestation, with full plot-level traceability from origin to product."
+          }
+        ],
         "sources": [
-          "Sources: IMACE/Spread the Word 'Nieuwe teksten' | Round Table on Sustainable Palm Oil: www.rspo.org | Nilsson K et al. LCA 2010 (land use comparison) | IMACE/Spread the Word 'margarine is everyday green'"
+          "Sources: Round Table on Sustainable Palm Oil: www.rspo.org"
         ]
       }
     },
@@ -155,7 +148,7 @@
       "props": {
         "variant": "section",
         "tone": "verdigris",
-        "heading": "Reducing Waste at Every Step",
+        "heading": "Reducing waste at every step",
         "body": "A product's environmental story does not end when it leaves the factory. Packaging, distribution and end-of-life waste are all part of the full picture, and the European margarine sector is committed to continuous improvement."
       }
     },
@@ -191,8 +184,8 @@
             "body": "Margarine has relatively long shelf life and consistent quality resulting in less food waste compared to more perishable fat products. Margarine's shelf life is typically several months from production, reducing the risk of spoilage at retail and at home."
           },
           {
-            "title": "Efficient distribution",
-            "body": "Dairy fat production requires intensive refrigeration from farm to retail, whereas margarine does not have the same energy requirements. This contributes to a lower overall carbon footprint across the distribution chain."
+            "title": "Climate-friendly investment",
+            "body": "Margarine companies are actively investing in clean energy for plants and transportation as a means to lower overall carbon footprint across the distribution chain."
           }
         ]
       }
@@ -210,7 +203,7 @@
       "component": "CTANext",
       "props": {
         "sub": "Next page",
-        "label": "Margarine for Professionals",
+        "label": "Margarine for professionals",
         "href": "/professionals"
       }
     }
