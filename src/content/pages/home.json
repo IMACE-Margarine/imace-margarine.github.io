@@ -19,36 +19,36 @@
       "component": "Carousel",
       "props": {
         "tone": "verdigris",
-        "eyebrow": "The Journey",
-        "heading": "This is the story of how margarine travels from farm to fork.",
+        "eyebrow": "The journey",
+        "heading": "This is the story of how margarine travels from field to plate",
         "intro": "Every tub, bottle and block begins its journey in a field; sunflowers turning towards the sun across European plains, rapeseed blooming golden-yellow in spring, soy growing across Eastern Europe and the Americas. From these crops, plant oils are pressed, refined and blended with care to create the kitchen staple you know and love.",
         "items": [
           {
-            "title": "The Field",
+            "title": "The field",
             "body": "Seeds are sown and crops are grown. The European margarine sector is committed to sourcing ingredients in a way that protects ecosystems and supports fair treatment of farming communities.",
             "photoSrc": "/images/journey-field.webp",
             "photoAlt": "Rapeseed plants in flower in a field under a pale sky"
           },
           {
-            "title": "The Press",
+            "title": "The press",
             "body": "Plant oils are extracted from the seeds then refined. The result? Pure, high-quality plant oils, ready for blending.",
             "photoSrc": "/images/journey-press.webp",
             "photoAlt": "A glass bottle of golden oil on a wooden board among seeds on a rustic table"
           },
           {
-            "title": "The Blend",
+            "title": "The blend",
             "body": "This is where the expertise of the margarine maker comes in to create the perfect mix! A variety of oils are carefully blended to create the right nutritional profile, taste, and function.",
             "photoSrc": "/images/journey-blend.webp",
             "photoAlt": "Golden oil pouring from spoon to spoon against a green background"
           },
           {
-            "title": "The Magic",
-            "body": "The oil blend is mixed with water, emulsifiers and fortified with vitamins A and D, then cooled and shaped into your preferred margarine, whether that be a creamy tub, a liquid bottle, or a specialist lamination block for the professional baker.",
+            "title": "The magic",
+            "body": "The oil blend is mixed with water and emulsifiers, and can be fortified with vitamins A and D, then cooled and shaped into your preferred margarine, whether that be a creamy tub, a liquid bottle, or a specialist lamination block for the professional baker.",
             "photoSrc": "/images/journey-magic.webp",
             "photoAlt": "A whisk lifting soft, creamy margarine from a metal bowl"
           },
           {
-            "title": "The Table",
+            "title": "The table",
             "body": "Margarine arrives in your kitchen, ready to spread, cook, bake and enjoy. Always nutritious, versatile and delicious.",
             "photoSrc": "/images/journey-table.webp",
             "photoAlt": "A knife holding a curl of margarine beside a loaf of bread"
@@ -94,7 +94,7 @@
           },
           {
             "year": "Today",
-            "text": "Modern margarine is a nutritious, plant-rich food with a documented role in healthy and sustainable diets. Rich in unsaturated fats, fortified with vitamins, free from trans fats derived from partial hydrogenation, available with clinically proven plant sterol benefits, and continuously improving."
+            "text": "Modern margarine is a nutritious, plant-rich food with a documented role in healthy and sustainable diets. Rich in unsaturated fats, often fortified with vitamins, free from trans fats derived from partial hydrogenation, available with clinically proven plant sterol benefits, and continuously improving."
           }
         ],
         "photoSrc": "/images/history-toast.webp",
@@ -104,8 +104,8 @@
     {
       "component": "Photo",
       "props": {
-        "photoSrc": "/images/box-friends-table.webp",
-        "photoAlt": "Friends sharing a meal around a table, passing food between them"
+        "photoSrc": "/images/taste-spreading.webp",
+        "photoAlt": "Hands spreading margarine on a slice of crusty bread"
       }
     },
     {
@@ -130,7 +130,7 @@
             "photoAlt": "Two women sharing breakfast at a table"
           },
           {
-            "title": "Margarine for the planet",
+            "title": "Margarine and the planet",
             "body": "The food we choose every day shapes both our health but that of the planet.\n\nLearn more about why margarine is part of the answer.",
             "href": "/planet",
             "photoSrc": "/images/start-planet.webp",
@@ -158,7 +158,7 @@
       "component": "CTANext",
       "props": {
         "sub": "Next page",
-        "label": "What's in Margarine",
+        "label": "What's in margarine",
         "href": "/ingredients"
       }
     }
