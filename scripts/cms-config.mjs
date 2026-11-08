@@ -171,11 +171,20 @@ const BLOCK_TYPES = [
     EYEBROW,
     HEADING,
     md('intro', 'Intro', optional),
-    list('items', 'Boxes', [...TITLE_BODY, ...PHOTO], {
-      summary: '{{fields.title}}',
-      max: MAX_BOXES,
-      hint: 'Four at most: up to three are stacked, four are laid out two by two. For a longer list use a Carousel.',
-    }),
+    list(
+      'items',
+      'Boxes',
+      [
+        str('title', 'Title', { ...optional, hint: 'Optional. Leave empty for a box of text alone.' }),
+        md('body', 'Body'),
+        ...PHOTO,
+      ],
+      {
+        summary: '{{fields.title}}',
+        max: MAX_BOXES,
+        hint: 'Four at most: up to three are stacked, four are laid out two by two. For a longer list use a Carousel.',
+      }
+    ),
     SOURCES,
   ]),
 

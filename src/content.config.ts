@@ -130,9 +130,18 @@ const boxGrid = z.object({
   heading: z.string().optional(),
   intro: z.string().optional(), // markdown
   /* A box's photograph sits beside its text; see BoxGrid.astro. */
-  items: z.array(titleBody.extend(photo).refine(altRequired, ALT_REQUIRED)).min(1).max(MAX_BOXES, {
-    message: `A BoxGrid holds at most ${MAX_BOXES} boxes — use a Carousel for a longer list`,
-  }),
+  items: z
+    .array(
+      /* The title is optional here alone: a box of text with no title
+         (deviation 60). A carousel card keeps its required title. */
+      titleBody
+        .extend({ title: z.string().optional(), ...photo })
+        .refine(altRequired, ALT_REQUIRED)
+    )
+    .min(1)
+    .max(MAX_BOXES, {
+      message: `A BoxGrid holds at most ${MAX_BOXES} boxes — use a Carousel for a longer list`,
+    }),
   sources,
 });
 

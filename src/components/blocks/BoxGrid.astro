@@ -12,6 +12,9 @@
    a frame of one fixed ratio whatever the copy's length, and above it on a
    phone. A box without one is the plain card.
 
+   A box may also have no title (deviation 60): a box of text alone, with no
+   <h3>, for a paragraph that belongs in a card on its section's ground.
+
    The band's own colour comes from `tone`, so a grid can sit on the same ground
    as the section heading above it instead of starting a new stripe. */
 import PhotoSlot from '../ui/PhotoSlot.astro';
@@ -31,7 +34,7 @@ interface Props {
   eyebrow?: string;
   heading?: string;
   intro?: string;
-  items: { title: string; body: string; photoLabel?: string; photoSrc?: string; photoAlt?: string }[];
+  items: { title?: string; body: string; photoLabel?: string; photoSrc?: string; photoAlt?: string }[];
   sources?: string[];
 }
 
@@ -59,7 +62,7 @@ const { tone = 'cream', joined = false, joinedNext = false, section = 1, eyebrow
             </div>
           )}
           <div class="flex flex-col gap-2.5 px-7 py-6.5">
-            <h3 class="font-serif text-card">{item.title}</h3>
+            {item.title && <h3 class="font-serif text-card">{item.title}</h3>}
             <RichText content={item.body} under={3} class="max-w-205 text-note opacity-90" />
           </div>
         </li>
