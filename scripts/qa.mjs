@@ -94,6 +94,7 @@ const PAIRS = [
   // The bold grounds: verdigris, dandelion and citrus bands, and the cards that sit on them.
   ['body copy', 'ecru', 'verdigris', 0.92],
   ['body copy', 'ecru', 'verdigris-ink', 0.92],
+  ['quote', 'ecru', 'verdigris-ink', 1],
   ['body copy', 'verdigris-ink', 'dandelion', 0.92],
   ['body copy', 'verdigris-ink', 'citrus', 0.92],
   ['eyebrow', 'ecru', 'verdigris', 1],
@@ -122,7 +123,6 @@ const PAIRS = [
   ['heading', 'verdigris-ink', 'paper', 1, 'large'],
   ['heading', 'verdigris-ink', 'sage-tint', 1, 'large'],
   ['heading', 'verdigris-ink', 'ecru', 1, 'large'],
-  ['quote', 'ecru', 'verdigris-ink', 1, 'large'],
 ];
 
 for (const [what, fg, bg, alpha, kind] of PAIRS) {

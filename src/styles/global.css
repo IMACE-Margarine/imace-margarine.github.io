@@ -102,10 +102,11 @@
   --text-h2--line-height: 1.2;
   --text-h2--font-weight: 900;
 
-  /* blockquote — note weight 400, see docs/decisions.md. Larger than the
-     export's 26px/1.5 (deviation 49): the quote is its band's only content. */
-  --text-quote: clamp(28px, 3.2vw, 44px);
-  --text-quote--line-height: 1.35;
+  /* blockquote — note weight 400, see docs/decisions.md. The export's 26px/1.5
+     at desktop width, smaller on a phone: the larger quote of deviation 49 was
+     reversed by deviation 58. */
+  --text-quote: clamp(20px, 2vw, 26px);
+  --text-quote--line-height: 1.5;
   --text-quote--font-weight: 400;
 
   /* .lbl — CTANext's next-page label */
