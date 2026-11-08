@@ -1,5 +1,5 @@
 {
-  "title": "What's in Margarine",
+  "title": "What's in margarine",
   "route": "ingredients",
   "order": 1,
   "description": "When it comes to margarine, there is nothing to hide.",
@@ -7,8 +7,8 @@
     {
       "component": "Hero",
       "props": {
-        "headline": "What’s in Margarine",
-        "body": "When it comes to margarine, there is nothing to hide. Every ingredient in margarine is there for a reason: for taste, nutrition and function. Each ingredient is approved under EU food safety regulation and assessed for safety by EFSA before use.\n\nHere is everything you’ll find in your margarine.",
+        "headline": "What’s in margarine",
+        "body": "Here is everything you’ll find in your margarine.",
         "photoLabel": "nature, field of sunflower or rapeseed",
         "photoSrc": "/images/hero-ingredients.webp",
         "photoAlt": "Yellow rapeseed flowers against dark green leaves"
@@ -18,8 +18,8 @@
       "component": "Carousel",
       "props": {
         "tone": "verdigris",
-        "eyebrow": "No Secrets",
-        "heading": "Ten things in every tub",
+        "heading": "Common ingredients",
+        "intro": "Here are the ingredients typically used to make margarine. It is important to note that not all margarines are made the same and many recipes exist to offer consumers choice, such as palm-oil free margarines.",
         "items": [
           {
             "title": "Plant oils",
@@ -68,8 +68,8 @@
       "component": "Carousel",
       "props": {
         "tone": "paper",
-        "eyebrow": "Five Core Oils",
-        "heading": "The Oils That Make Margarine",
+        "eyebrow": "Five core oils",
+        "heading": "The oils that make margarine",
         "intro": "As we know, margarine is made from a carefully selected blend of plant oils. By blending these oils with precision, margarine makers create the perfect combination of taste, texture, functionality and nutritional quality.",
         "items": [
           {
@@ -153,15 +153,15 @@
     {
       "component": "Quote",
       "props": {
-        "quote": "Modern margarine production is a remarkable example of food technology working in service of public health. The controlled crystallisation process, the precision blending, the reformulation away from trans fats — these are all outcomes of rigorous food science applied to a real-world nutritional challenge. The product that reaches the consumer today is safe, nutritious and the result of decades of continuous improvement.",
+        "quote": "Modern margarine production is a remarkable example of food technology working in service of public health. The controlled crystallisation process, the precision blending, the reformulation away from trans fats, these are all outcomes of rigorous food science applied to a real-world nutritional challenge. The product that reaches the consumer today is safe, nutritious and the result of decades of continuous improvement.",
         "attribution": "Prof. Koen Dewettinck, Food Technology at Ghent University"
       }
     },
     {
       "component": "BoxGrid",
       "props": {
-        "eyebrow": "A Turning Point",
-        "heading": "The Industry That Reinvented Itself",
+        "eyebrow": "A turning point",
+        "heading": "The industry that reinvented itself",
         "intro": "This is a story of how the industry listened to science and stepped up to solve its biggest problem. Yes, once upon a time, margarine contained industrial trans fats. The margarine sector is proud of how they stepped up proactively, driven by science and commitment to consumers.\n\nThere are three acts in this story.",
         "items": [
           {
@@ -170,10 +170,10 @@
           },
           {
             "title": "Act two: Technology is the solution",
-            "body": "Margarine makers invested in new technology: full hydrogenation combined with interesterification and fractionation. Simply put, these new techniques created the same margarine we know and love, without the industrial trans fats from partial hydrogenation. This was genuine food innovation in the service of public health. To find out more about this process click here."
+            "body": "Margarine makers invested in new technology: full hydrogenation combined with interesterification and fractionation. Simply put, these new techniques created the same margarine we know and love, without the industrial trans fats from partial hydrogenation. This was genuine food innovation in the service of public health. To find out more about this process [click here](/mythbusters#what-technology-is-used-to-make-margarine)."
           },
           {
-            "title": "Act three: The problem solved, and then regulated.",
+            "title": "Act three: The problem solved, and then regulated",
             "body": "A decade later, EU Regulation 2019/649 set a legal maximum on trans fats. The margarine sector already met the regulatory standard before it even existed. In short, EU regulation locked in what voluntary action had already achieved."
           }
         ],
@@ -184,8 +184,8 @@
       "component": "Carousel",
       "props": {
         "tone": "citrus",
-        "heading": "Processing for Good",
-        "intro": "The story of modern margarine is, above all, a story of responsible innovation.\n\nToday, European margarine is produced in clean facilities, from European plant oils, using processes that are transparent, regulated at every step, and continuously being improved upon. The result is a safe and nutritious product with a fatty acid profile that is rich in unsaturated plant fats, low in saturated fat, virtually free from industrial trans fats, and fortified with vitamins.",
+        "heading": "Processing for good",
+        "intro": "The story of modern margarine is, above all, a story of responsible innovation.\n\nToday, European margarine is produced in clean facilities, from European plant oils, using processes that are transparent, regulated at every step, and continuously being improved upon. The result is a safe and nutritious product with a fatty acid profile that is rich in unsaturated plant fats, low in saturated fat, free from industrial trans fats from partial hydrogenation, and fortified with vitamins.",
         "items": [
           {
             "title": "Why processing matters",
@@ -214,8 +214,8 @@
       "component": "Carousel",
       "props": {
         "tone": "verdigris",
-        "eyebrow": "A Common Misconception",
-        "heading": "Is Natural Always Better?",
+        "eyebrow": "A common misconception",
+        "heading": "Is natural always better?",
         "intro": "It’s understandable to think that natural automatically equals good, and that processed equals bad. However, it is important to remember that this is not always the case, as supported by scientific evidence. In fact, the comparison between margarine and butter is a good example of this!",
         "items": [
           {
@@ -235,7 +235,7 @@
             "body": "Tinned sardines, mackerel and tuna are widely recommended by dietitians and health authorities as excellent sources of omega-3 fatty acids (EPA and DHA). But, unaware to many, they are also classified as processed because they are cleaned, cooked, sealed and heat-sterilised in cans. The processing does not destroy the omega-3, instead it preserves the fish and provides a highly nutritious food available conveniently and affordably all year-round. The act of processing in many foods doesn’t reduce the nutritional quality, in fact in some cases it can even enhance it."
           },
           {
-            "title": "Not all ultra-processed are unhealthy",
+            "title": "Processed does not equal unhealthy",
             "body": "The act of processing in many foods doesn’t reduce the nutritional quality, in fact in some cases it even enhances it. For example, margarine high in unsaturated fat and omega-3 and omega-6 content is classified as ultra-processed by the NOVA classification, while this fits into a healthy diet. Moreover, a plant sterol-enriched margarine is also classified as ultra-processed, yet it is backed by an EU authorised health claim linked to reducing LDL cholesterol. Butter, whether it’s unprocessed or minimally processed as many of its products on the market are, has no comparable cardiovascular benefit. Therefore, the more processed product is in fact better for you."
           }
         ]
@@ -245,7 +245,7 @@
       "component": "CTANext",
       "props": {
         "sub": "Next page",
-        "label": "Why Choose Margarine",
+        "label": "Why choose margarine",
         "href": "/benefits"
       }
     }
