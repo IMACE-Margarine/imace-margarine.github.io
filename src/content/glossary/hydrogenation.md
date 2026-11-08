@@ -5,7 +5,7 @@ slug: "hydrogenation"
 
 Hydrogenation is a chemical process in which hydrogen atoms are added to the carbon-carbon double bonds found in unsaturated fatty acids within an oil or fat. This addition of hydrogen reduces the number of double bonds present, making the fat more saturated. Because saturated fats have a higher melting point than unsaturated ones, hydrogenation has the effect of turning liquid oils into solid or semi-solid fats.
 
-The process typically involves exposing the oil to hydrogen gas under pressure, in the presence of a metal catalyst (commonly nickel), which facilitates the reaction. The degree to which hydrogenation is carried out — full or partial — determines the properties of the resulting fat:
+The process typically involves exposing the oil to hydrogen gas under pressure, in the presence of a metal catalyst (commonly nickel), which facilitates the reaction. The degree to which hydrogenation is carried out, full or partial, determines the properties of the resulting fat:
 
 **Full hydrogenation** converts nearly all of the double bonds, producing a fully saturated, very hard fat with minimal trans fat formation.
 

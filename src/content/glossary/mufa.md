@@ -1,5 +1,5 @@
 ---
-term: "MUFA (Monounsaturated fatty acids)"
+term: "MUFA (monounsaturated fatty acids)"
 slug: "mufa"
 ---
 

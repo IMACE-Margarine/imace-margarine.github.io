@@ -7,7 +7,7 @@
     {
       "component": "Hero",
       "props": {
-        "headline": "Glossary of Terms",
+        "headline": "Glossary of terms",
         "body": "A plain-language guide to the terms you are most likely to encounter when reading about margarine."
       }
     },

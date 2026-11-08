@@ -1,5 +1,5 @@
 ---
-term: "PUFA (Polyunsaturated fatty acids)"
+term: "PUFA (polyunsaturated fatty acids)"
 slug: "pufa"
 ---
 
