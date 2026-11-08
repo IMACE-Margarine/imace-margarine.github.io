@@ -31,7 +31,6 @@ import AudienceChooser from './blocks/AudienceChooser.astro';
 import CTANext from './blocks/CTANext.astro';
 import GlossaryList from './blocks/GlossaryList.astro';
 import Photo from './blocks/Photo.astro';
-import BulletList from './blocks/BulletList.astro';
 import PullStat from './blocks/PullStat.astro';
 
 interface Props {
@@ -77,7 +76,6 @@ const section = (index: number) => (blocks.slice(1, index).some(opensSection) ? 
         {block.component === 'CTANext' && <CTANext {...block.props} afterPhoto={blocks[index - 1]?.component === 'Photo'} />}
         {block.component === 'GlossaryList' && <GlossaryList {...block.props} />}
         {block.component === 'Photo' && <Photo {...block.props} />}
-        {block.component === 'BulletList' && <BulletList {...block.props} {...join} section={section(index)} />}
         {block.component === 'PullStat' && <PullStat {...block.props} {...join} />}
       </>
     );

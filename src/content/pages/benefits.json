@@ -133,33 +133,12 @@
       }
     },
     {
-      "component": "BulletList",
+      "component": "Prose",
       "props": {
+        "variant": "section",
         "tone": "citrus",
         "heading": "What Science and Dietary Guidelines Say",
-        "intro": "The nutritional case for margarine, specifically for replacing saturated animal fats with unsaturated plant-based fats, is strongly backed up by nutritional science.",
-        "items": [
-          {
-            "title": "World Health Organization",
-            "body": "\"Reduce the intake of total fats... replace saturated fats and trans fats with unsaturated fats... Replace butter, lard and ghee with oils rich in polyunsaturated fat.\""
-          },
-          {
-            "title": "European Food Safety Authority",
-            "body": "\"Saturated fatty acid and trans fatty acid intakes should be as low as is possible within the context of a nutritionally adequate diet.\""
-          },
-          {
-            "title": "Netherlands (Voedingscentrum)",
-            "body": "\"Replace butter, hard margarines, and cooking fats by soft margarines, liquid cooking fats, and vegetable oils.\""
-          },
-          {
-            "title": "United Kingdom (NHS / British Dietetic Association)",
-            "body": "\"Use a small amount of vegetable or olive oil, or a reduced-fat spread, instead of butter or lard.\""
-          },
-          {
-            "title": "Nordic countries",
-            "body": "“Vegetable oil-based fat spreads that provide essential and unsaturated fatty acids should be prioritised. Animal products high in fat contribute saturated fatty acids and should be limited.”"
-          }
-        ],
+        "body": "The nutritional case for margarine, specifically for replacing saturated animal fats with unsaturated plant-based fats, is strongly backed up by nutritional science.\n\n### World Health Organization\n\n\"Reduce the intake of total fats... replace saturated fats and trans fats with unsaturated fats... Replace butter, lard and ghee with oils rich in polyunsaturated fat.\"\n\n### European Food Safety Authority\n\n\"Saturated fatty acid and trans fatty acid intakes should be as low as is possible within the context of a nutritionally adequate diet.\"\n\n### Netherlands (Voedingscentrum)\n\n\"Replace butter, hard margarines, and cooking fats by soft margarines, liquid cooking fats, and vegetable oils.\"\n\n### United Kingdom (NHS / British Dietetic Association)\n\n\"Use a small amount of vegetable or olive oil, or a reduced-fat spread, instead of butter or lard.\"\n\n### Nordic countries\n\n“Vegetable oil-based fat spreads that provide essential and unsaturated fatty acids should be prioritised. Animal products high in fat contribute saturated fatty acids and should be limited.”",
         "sources": [
           "Sources: IMACE/IFMA 'Nutritional recommendations' factsheet | WHO Healthy Diet fact sheet | EFSA NDA Panel | Voedingscentrum (NL) | NHS Eatwell Guide (UK) | Canada's Food Guide | Nordic Nutrition Recommendations"
         ]

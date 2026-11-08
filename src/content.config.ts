@@ -145,17 +145,6 @@ const boxGrid = z.object({
   sources,
 });
 
-/* 12. BulletList — explanatory points as plain text on the band. The same
-   fields as a BoxGrid, without its limit: a list of any length reads as a list. */
-const bulletList = z.object({
-  tone: tone.default('cream'),
-  eyebrow: z.string().optional(),
-  heading: z.string().optional(),
-  intro: z.string().optional(), // markdown
-  items: z.array(titleBody).min(1),
-  sources,
-});
-
 /* 6. Carousel — horizontal scroll-snap row of cards.
    An item with an `href` is a link: the Home page's cards are the site's own
    navigation, and a card that describes a page should go to it. */
@@ -301,7 +290,6 @@ const block = z.discriminatedUnion('component', [
   blockOf('CTANext', ctaNext),
   blockOf('GlossaryList', glossaryList),
   blockOf('Photo', photoBox),
-  blockOf('BulletList', bulletList),
   blockOf('PullStat', pullStat),
 ]);
 

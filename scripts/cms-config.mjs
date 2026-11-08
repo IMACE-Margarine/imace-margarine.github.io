@@ -188,15 +188,6 @@ const BLOCK_TYPES = [
     SOURCES,
   ]),
 
-  blockType('BulletList', '{{fields.props.heading}}', [
-    TONE_OPTIONAL,
-    EYEBROW,
-    HEADING,
-    md('intro', 'Intro', optional),
-    list('items', 'Points', TITLE_BODY, { summary: '{{fields.title}}' }),
-    SOURCES,
-  ]),
-
   blockType('Carousel', '{{fields.props.heading}}', [
     TONE_OPTIONAL,
     EYEBROW,
