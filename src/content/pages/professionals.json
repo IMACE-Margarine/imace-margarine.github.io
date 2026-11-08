@@ -1,5 +1,5 @@
 {
-  "title": "Margarine for Professionals",
+  "title": "Margarine for professionals",
   "route": "professionals",
   "order": 4,
   "description": "Margarine is not just a household product.",
@@ -28,7 +28,7 @@
       "component": "Carousel",
       "props": {
         "tone": "verdigris",
-        "heading": "Margarine as a Food Ingredient",
+        "heading": "Margarine as a food ingredient",
         "intro": "Margarine fats are used across a wide range of industrial food categories. In each case, the fat is not just a nutritional component, it is a functional one, shaping the texture, structure, appearance and shelf life of the finished product.",
         "items": [
           {
@@ -68,7 +68,7 @@
       "component": "Carousel",
       "props": {
         "tone": "citrus",
-        "heading": "What Makes Industrial Margarine Work",
+        "heading": "What makes industrial margarine work",
         "intro": "Understanding why margarine performs so well as an industrial ingredient requires a look at its physical properties. These are not accidental. They are the result of precise formulation, controlled crystallisation and decades of food science expertise.",
         "items": [
           {
@@ -114,24 +114,21 @@
       "props": {
         "variant": "section",
         "tone": "paper",
-        "eyebrow": "How It's Made",
+        "eyebrow": "How it's made",
         "heading": "The technology behind the performance",
-        "body": "Modern industrial margarine achieves its functional properties through two key processing technologies, both of which produce fats with excellent technical performance and no industrial trans fats:\n\n### Interesterification (fat rearrangement)\n\nA controlled process that reorganises the arrangement of fatty acids within the fat molecule without changing the fatty acids themselves. This modifies the melting behaviour and crystal structure of the fat, producing solid or semi-solid fats from liquid plant oils without the trans fats associated with partial hydrogenation.\n\n### Fractionation\n\nA process that separates a fat into solid and liquid fractions by controlled cooling and filtration. Palm oil fractionation, for example, yields a solid stearin fraction with the high melting point needed for lamination, and a liquid olein fraction used in cooking oils. Combined with interesterification, fractionation gives formulators precise control over the fat system.",
-        "sources": [
-          "Sources: Alfa Laval 'Margarine Plant Systems' | IMACE/IFMA 'What are trans fatty acids?' | IMACE/Spread the Word 'Nieuwe teksten' — fat rearrangement and fractionation definitions"
-        ]
+        "body": "Modern industrial margarine achieves its functional properties through two key processing technologies, both of which produce fats with excellent technical performance and no industrial trans fats:\n\n### Interesterification (fatty acids rearrangement)\n\nA controlled process that reorganises the arrangement of fatty acids within the fat molecule without changing the fatty acids themselves. This modifies the melting behaviour and crystal structure of the fat, producing solid or semi-solid fats from liquid plant oils without the trans fats associated with partial hydrogenation.\n\n### Fractionation\n\nA process that separates a fat into solid and liquid fractions by controlled cooling and filtration. Palm oil fractionation, for example, yields a solid stearin fraction with the high melting point needed for lamination, and a liquid olein fraction used in cooking oils. Combined with interesterification, fractionation gives formulators precise control over the fat system."
       }
     },
     {
       "component": "Carousel",
       "props": {
         "tone": "verdigris",
-        "heading": "Improving Your Products for Today's Market",
+        "heading": "Improving your products for today's market",
         "intro": "For food manufacturers across Europe, there is increasing pressure from regulation, retailers, consumers and their own sustainability commitments to reduce the environmental impact and improve the nutritional profile of their products, eliminate industrial trans fats, and develop credible plant-based offerings. Industrial margarine suppliers are a key partner in all three.",
         "items": [
           {
             "title": "Eliminating partially hydrogenated oils (PHO)",
-            "body": "The regulatory phase-out of partially hydrogenated oils has required many food manufacturers to reformulate products containing fats. Margarine manufacturers were ahead of this curve, having already transitioned their own production away from PHO years before the regulatory deadline.\n\nThe technologies used to achieve this (interesterification and fractionation) are now mature and trusted at industrial scale. Margarine suppliers can offer food manufacturers replacement fats that deliver equivalent or superior functional performance, with zero industrial trans fats and a verified supply chain."
+            "body": "The regulatory phase-out of partially hydrogenated oils has required many food manufacturers to reformulate products containing fats. Margarine manufacturers were ahead of this curve, having already transitioned their own production away from PHO years before the regulatory deadline.\n\nThe technologies used to achieve this (interesterification and fractionation) are now mature and trusted at industrial scale. Margarine suppliers can offer food manufacturers replacement fats that deliver equivalent or superior functional performance, with close to zero industrial trans fats and a verified supply chain."
           },
           {
             "title": "Reducing saturated fat",
@@ -139,7 +136,7 @@
           },
           {
             "title": "Developing plant-based product ranges",
-            "body": "The growth of vegan and plant-based categories is creating sustained demand for fats that contain no animal-derived ingredients. Industrial margarines are a natural foundation for plant-based product development. They can support vegan certification, plant-based claims on pack, and the development of dairy-free alternatives across bakery, confectionery and savoury categories.\n\nThe technical functionality of plant-based margarine fats has advanced significantly. Modern lamination margarines can now match or exceed butter and lard in functional performance, while carrying a clean plant-based profile."
+            "body": "The growth of vegan and plant-based categories is creating sustained demand for fats that contain no animal-derived ingredients. Industrial margarines are a natural foundation for plant-based product development. They can support vegan certification, plant-based claims on pack, and the development of dairy-free alternatives across bakery, confectionery and savoury categories.\n\nThe technical functionality of plant-based margarine fats has advanced significantly. Modern lamination margarines can now match or exceed butter in functional performance, while carrying a clean plant-based profile."
           },
           {
             "title": "Halal and kosher compliance",
@@ -153,15 +150,15 @@
       "props": {
         "variant": "callout",
         "tone": "dandelion",
-        "eyebrow": "Want to Work With Us?",
-        "body": "IMACE member companies include Europe's leading suppliers of industrial fats and margarines. Their technical and application teams work directly with food manufacturers on reformulation projects — from initial fat selection through to production trials and finished product optimisation. [Link to IMACE member companies via www.imace.org\n\nFor product-specific information, contact your supplier or visit the IMACE member company websites for detailed product specifications, technical data sheets and application guidance. [Link to IMACE member pages"
+        "eyebrow": "Want to work with us?",
+        "body": "[IMACE member companies](https://www.imace.org) include Europe's leading suppliers of industrial fats and margarines. Their technical and application teams work directly with food manufacturers on reformulation projects, from initial fat selection through to production trials and finished product optimisation.\n\nFor product-specific information, contact your supplier or visit the [IMACE member company websites](https://www.imace.org/members) for detailed product specifications, technical data sheets and application guidance."
       }
     },
     {
       "anchor": "margarine-in-professional-kitchens",
       "component": "Hero",
       "props": {
-        "headline": "Margarine in Professional Kitchens",
+        "headline": "Margarine in professional kitchens",
         "body": "Behind every great dish in a restaurant, hotel or catering kitchen is a chef who knows their ingredients inside out. Margarine is a trusted tool in that kitchen: consistent, versatile, functional and increasingly aligned with the demand for plant-based, lower saturated fat options.\n\nThis section is for foodservice professionals, HoReCa operators, catering managers and culinary teams who want to understand what margarine can do in a professional setting.",
         "photoLabel": "cooks in professional kitchen",
         "photoSrc": "/images/hero-professionals-kitchens.webp",
@@ -201,7 +198,7 @@
         "variant": "callout",
         "tone": "dandelion",
         "eyebrow": "Chef’s note",
-        "body": "The most important difference between butter and professional margarine in the kitchen is consistency. Butter varies — in fat content, in water content, in flavour — depending on source, season and handling. Professional margarine is engineered to be the same every time. In a high-volume kitchen, that reliability has real operational value."
+        "body": "The most important difference between butter and professional margarine in the kitchen is consistency. Butter varies, in fat content, in water content, in flavour, depending on source, season and handling. Professional margarine is engineered to be the same every time. In a high-volume kitchen, that reliability has real operational value."
       }
     },
     {
@@ -215,7 +212,7 @@
       "component": "Carousel",
       "props": {
         "tone": "paper",
-        "heading": "Functional Advantages for the Professional Kitchen",
+        "heading": "Functional advantages for the professional kitchen",
         "intro": "Beyond its culinary performance, professional margarine offers a range of practical and operational advantages that are particularly relevant in a foodservice context.",
         "items": [
           {
@@ -236,7 +233,7 @@
           },
           {
             "title": "Plant-based menu development",
-            "body": "The growth of vegan, vegetarian and flexitarian dining is reshaping menus across the HoReCa sector. Margarine that is 100% plant-based serves as a natural fit for this shift. It allows kitchens to:\n\nDevelop vegan-certified dishes without compromise on texture or richness.\n\nReplace butter in existing recipes and maintain a vegan or dairy-free claim.\n\nOffer plant-based pastry, sauces and desserts alongside mainstream menu items.\n\nCater confidently to dairy-intolerant guests — margarine contains no milk fat."
+            "body": "The growth of vegan, vegetarian and flexitarian dining is reshaping menus across the HoReCa sector. Margarine that is 100% plant-based serves as a natural fit for this shift. It allows kitchens to:\n\n- Develop vegan-certified dishes without compromise on texture or richness.\n- Replace butter in existing recipes and maintain a vegan or dairy-free claim.\n- Offer plant-based pastry, sauces and desserts alongside mainstream menu items.\n- Cater confidently to dairy-intolerant guests — margarine contains no milk fat."
           },
           {
             "title": "Lower saturated fat",
@@ -257,7 +254,7 @@
       "component": "CTANext",
       "props": {
         "sub": "Next page",
-        "label": "Margarine Mythbusters",
+        "label": "Margarine mythbusters",
         "href": "/mythbusters"
       }
     }
