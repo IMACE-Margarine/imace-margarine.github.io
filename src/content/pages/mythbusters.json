@@ -1,5 +1,5 @@
 {
-  "title": "Margarine Mythbusters",
+  "title": "Margarine mythbusters",
   "route": "mythbusters",
   "order": 5,
   "description": "You may still have some questions about margarine.",
@@ -7,7 +7,7 @@
     {
       "component": "Hero",
       "props": {
-        "headline": "Margarine Myth Busters",
+        "headline": "Margarine myth busters",
         "body": "You may still have some questions about margarine. After all, margarine has been the subject of misconceptions for decades. Some are based on outdated science, and don’t reflect the changes the margarine sector made to improve its product. Others reflect valid complexity that deserves honest answers. Some are purely myths, invented on social media.\n\nHere is the truth to these questions and concerns, all backed up with science and clear sources.",
         "photoLabel": "Margarine on toast, or margarine in use",
         "photoSrc": "/images/hero-mythbusters.webp",
@@ -19,8 +19,8 @@
       "props": {
         "variant": "section",
         "tone": "verdigris",
-        "heading": "Is Margarine Ultra-Processed?",
-        "body": "Margarine is often perceived as ultra-processed. One of the classification systems, called NOVA, classifies margarine as ultra-processed foods. This is because it is produced using innovative techniques that can be hard to replicate in a domestic kitchen. Butter, by contrast, is churned dairy fat with minimal processing and is a Group 2 processed culinary ingredient. On the face of it, butter looks the better choice. However, it is important to note that NOVA only measures processing level, not health impact. When you compare butter to margarine on all metrics of cardiovascular health, the answer is clear: margarine is much better for you.\n\nModern soft tub margarine made from plant oils contains 30% or less saturated fat. Butter contains roughly 63%. Every major dietary authority, including WHO, EFSA, the Netherlands, the UK, Canada*, recommends replacing saturated animal fats with unsaturated plant-based fats. Soft margarine is one of the most practical ways to act on that recommendation.\n\nClinical trials confirm the direction: switching from butter to soft margarine typically reduces LDL ('bad') cholesterol by 5-11%, without worsening HDL or triglycerides. A 2025 analysis of three large US cohorts found a 17% lower total mortality risk associated with replacing 10g per day of butter with plant-based oils.\n\nThe UK Scientific Advisory Committee on Nutrition (SACN) noted in its review of ultra-processed foods that NOVA can place nutritionally discordant foods in the same broad category and that some UPF-classified foods may still be nutrient-dense or health-promoting compared to less-processed alternatives. Margarine is a clear example of this.\n\nThe conclusion is not to ignore processing, but rather to not let a processing categorisation override clinical evidence on the health benefits of a food.\n\n\\* These are the EU countries recommending soft margarines in some form: Netherlands, Norway, Finland, Germany, Sweden, the United Kingdom, Ireland, Slovakia, Cyprus, Belgium, Poland and Bulgaria."
+        "heading": "Is margarine ultra-processed?",
+        "body": "One of the classification systems, called NOVA, classifies margarine as ultra-processed foods. This is because it is produced using innovative techniques that can be hard to replicate in a domestic kitchen. Butter, by contrast, is churned dairy fat with minimal processing and is a Group 2 processed culinary ingredient. On the face of it, butter looks the better choice. However, it is important to note that NOVA only measures processing level, not health impact. When you compare butter to margarine on all metrics of cardiovascular health, the answer is clear: margarine is much better for you.\n\nModern soft tub margarine made from plant oils contains 25% or less saturated fat (of total fat). Butter contains roughly 63% (of total fat). Every major dietary authority, including WHO, EFSA, the Netherlands, the UK, Canada*, recommends replacing saturated animal fats with unsaturated plant-based fats. Soft margarine is one of the most practical ways to act on that recommendation.\n\nClinical trials confirm the direction: switching from butter to soft margarine typically reduces LDL ('bad') cholesterol by 5-11%, without worsening HDL or triglycerides. A 2025 analysis of three large US cohorts found a 17% lower total mortality risk associated with replacing 10g per day of butter with plant-based oils.\n\nThe UK Scientific Advisory Committee on Nutrition (SACN) noted in its review of ultra-processed foods that NOVA can place nutritionally discordant foods in the same broad category and that some UPF-classified foods may still be nutrient-dense or health-promoting compared to less-processed alternatives. Margarine is a clear example of this.\n\nThe conclusion is not to ignore processing, but rather to not let a processing categorisation override clinical evidence on the health benefits of a food.\n\n\\* These are the EU countries recommending soft margarines in some form: Netherlands, Norway, Finland, Germany, Sweden, the United Kingdom, Ireland, Slovakia, Cyprus, Belgium, Poland and Bulgaria."
       }
     },
     {
@@ -29,7 +29,7 @@
         "variant": "section",
         "tone": "paper",
         "heading": "Are plant-sterol enriched margarines bad for you?",
-        "body": "No, in fact they are very good for you. Despite being classified as NOVA Group 4 (ultra-processed), they carry an EU-authorised health claim under EFSA Regulation (EC) 983/2009, stating that plant sterols reduce blood LDL cholesterol by 7-12% at intakes of 1.5-3g per day. No unprocessed food carries an equivalent evidence-based cholesterol lowering claim.",
+        "body": "No, in fact they are very good for you. They carry an EU-authorised health claim under EFSA Regulation (EC) 983/2009, stating that plant sterols reduce blood LDL cholesterol by 7-12% at intakes of 1.5-3g per day. No unprocessed food carries an equivalent evidence-based cholesterol lowering claim.",
         "sources": [
           "Sources: 'Margarine, NOVA and the Butter Comparison' (IMACE, 2026) | UK SACN UPF review | WHO Healthy Diet fact sheet | Guasch-Ferre et al. (2025) JAMA Internal Medicine | EFSA Regulation (EC) 983/2009 on plant sterols and LDL cholesterol"
         ]
@@ -41,7 +41,7 @@
         "variant": "section",
         "tone": "verdigris",
         "heading": "Does margarine contain industrial trans fats?",
-        "body": "European margarine is virtually trans fat free and fully in line with new regulation.\n\nWhile it used to contain trans fats, the sector was quick to accept the science and adapted the formulation of margarine to eliminate trans fats. This was before EUT regulation (2021) and driven by a commitment to public health.\n\nThe myth that margarine is full of trans fats and is bad for your heart couldn’t be further from the truth. In fact, science proves that soft and liquid margarines are rich in unsaturated fats and plant-sterol enriched margarines are actually good for heart health."
+        "body": "European margarine is virtually trans fat free and fully in line with new regulation.\n\nWhile it used to contain trans fats, the sector was quick to accept the science and adapted the formulation of margarine to eliminate trans fats. This was before Commission Regulation (EU) 2019/649 limiting the industrial trans fat to a maximum of 2% of total fat basis.\n\nThe myth that margarine is full of trans fats and is bad for your heart couldn’t be further from the truth. In fact, science proves that soft and liquid margarines are rich in unsaturated fats and plant-sterol enriched margarines are actually good for heart health."
       }
     },
     {
@@ -52,11 +52,12 @@
         "eyebrow": "Did you know?",
         "body": "Trans fat is found naturally in meat and dairy products due to partial hydrogenation in the stomachs of ruminant animals (cattle, sheep). TFA ranges between 2.6 % to 6.8 % of total fatty acids, varying with season and country of origin. EFSA has concluded that ruminant trans fats carry the same cardiovascular risk as industrial trans fats and yet there is no legal maximum for ruminant trans fat in meat and dairy products or an obligation to declare trans fat content on their labels.",
         "sources": [
-          "Sources: IMACE/IFMA Factsheet 'What are trans fatty acids?' | EU Regulation 2019/649 | EFSA NDA Panel opinion on trans fats | WHO REPLACE framework | 'Margarine, NOVA and the Butter Comparison' (IMACE, 2026)"
+          "Sources: EFSA NDA Panel opinion on trans fats | WHO REPLACE framework"
         ]
       }
     },
     {
+      "anchor": "what-technology-is-used-to-make-margarine",
       "component": "Prose",
       "props": {
         "variant": "section",
@@ -73,7 +74,7 @@
         "heading": "Margarine contains palm oil, but isn’t it bad for the planet?",
         "body": "Some margarine does contain palm oil. It is used because it gives margarine its spreadable texture at room temperature.\n\nThe concern about deforestation is legitimate and is taken very seriously. The European margarine sector's position is clear: the answer to unsustainable palm oil is not less palm oil, it is certified sustainable palm oil. That is why the sector is committed to sourcing through the Round Table on Sustainable Palm Oil (RSPO), which sets strict requirements for:\n\n- No new deforestation — protecting High Conservation Value and High Carbon Stock areas.\n- No burning of land for clearance.\n- Fair treatment of workers and local communities.\n- Full supply chain traceability.\n- Ongoing monitoring and certification renewal.\n- No new development on peatland\n\nThis is important, because the bigger picture is far more complex than the media suggests.\n\nPalm oil is the most land-efficient oil crop in the world, producing more oil per hectare than any alternative. If all palm oil used in food production were replaced with sunflower, rapeseed or soybean oil, the total agricultural land required would be significantly higher. Eliminating palm oil does not automatically improve the environmental outcome. It depends entirely on what replaces it and how that is produced.\n\nCertified sustainable palm oil production, when genuinely implemented, protects biodiversity, supports local livelihoods and ensures traceability from plantation to product. The sector continues to work towards increasing the share of RSPO-certified palm oil in European margarines.\n\nBy the end of 2026, EU Regulation 2023/1115 comes into full force. It will require mandatory proof that all palm oil and soy entering the EU supply chain is free from deforestation, with full plot-level traceability from origin to product.",
         "sources": [
-          "Sources: IMACE/Spread the Word 'Nieuwe teksten' | Round Table on Sustainable Palm Oil: www.rspo.org | Nilsson K et al. LCA 2010 (land use comparison) | IMACE/Spread the Word 'margarine is everyday green'"
+          "Sources: Round Table on Sustainable Palm Oil: www.rspo.org | Nilsson K et al. LCA 2010 (land use comparison)"
         ]
       }
     },
@@ -82,7 +83,7 @@
       "props": {
         "variant": "section",
         "tone": "paper",
-        "heading": "Are Seed Oils Bad for You?",
+        "heading": "Are seed oils bad for you?",
         "body": "Claims that seed oils, such as sunflower and rapeseed, are toxic, inflammatory and the real cause of modern chronic disease are not supported by trusted, mainstream scientific and medical evidence.\n\nIn fact, the seed oils used to make margarine are among the most studied fats in the human diet and the evidence consistently shows that they support cardiovascular and metabolic health. Furthermore, it is these exact oils that regulatory bodies and dietitians recommend as the healthy replacement for saturated animal fats."
       }
     },
@@ -110,9 +111,9 @@
         "variant": "callout",
         "tone": "dandelion",
         "eyebrow": "What the science tells us",
-        "body": "### Positive cardiovascular outcomes.\n\nMultiple large prospective cohort studies show that higher intake of polyunsaturated fats from plant oils is associated with lower cardiovascular disease risk and all-cause mortality.\n\n### Reduced mortality.\n\nA 2025 analysis of three large US cohort studies (Guasch-Ferre et al., JAMA Internal Medicine) found that replacing 10g per day of butter with plant-based oils, including margarine, was associated with a 17% reduction in total mortality.\n\n### Healthy dietary patterns.\n\nThe Mediterranean and Nordic dietary patterns, among the most robustly evidence-based healthy eating patterns in the world, are rich in rapeseed and sunflower oil.\n\n### The benefits of unsaturated fats.\n\nA 2020 Cochrane Review (Hooper et al.) found that reducing saturated fat and replacing it with unsaturated fat — which includes seed oils — reduced cardiovascular events by around 21%. This is one of the most thoroughly reviewed questions in nutrition science.",
+        "body": "### Positive cardiovascular outcomes\n\nMultiple large prospective cohort studies show that higher intake of polyunsaturated fats from plant oils is associated with lower cardiovascular disease risk and all-cause mortality.\n\n### Reduced mortality\n\nA 2025 analysis of three large US cohort studies (Guasch-Ferre et al., JAMA Internal Medicine) found that replacing 10g per day of butter with plant-based oils, including margarine, was associated with a 17% reduction in total mortality.\n\n### Healthy dietary patterns\n\nThe Mediterranean and Nordic dietary patterns, among the most robustly evidence-based healthy eating patterns in the world, are rich in rapeseed and sunflower oil.\n\n### The benefits of unsaturated fats\n\nA 2020 Cochrane Review (Hooper et al.) found that reducing saturated fat and replacing it with unsaturated fat — which includes seed oils — reduced cardiovascular events by around 21%. This is one of the most thoroughly reviewed questions in nutrition science.",
         "sources": [
-          "Sources: EFSA NDA Panel opinions on dietary fats and linoleic acid | American Heart Association: Dietary Fats and Cardiovascular Disease advisory (2017) | Hooper L et al. (2020) Cochrane Review — saturated fat and cardiovascular disease | Guasch-Ferre M et al. (2025) JAMA Internal Medicine | WHO Healthy Diet fact sheet | 'Margarine, NOVA and the Butter Comparison' (IMACE, 2026) | IMACE/IFMA Factsheet: Facts on Fats"
+          "Sources: EFSA NDA Panel opinions on dietary fats and linoleic acid | American Heart Association: Dietary Fats and Cardiovascular Disease advisory (2017) | Hooper L et al. (2020) Cochrane Review — saturated fat and cardiovascular disease | Guasch-Ferre M et al. (2025) JAMA Internal Medicine | WHO Healthy Diet fact sheet"
         ]
       }
     },
@@ -122,7 +123,7 @@
         "variant": "section",
         "tone": "verdigris",
         "heading": "Is margarine suitable for vegans and vegetarians?",
-        "body": "Whilst there are vegan friendly margarines on the market, it is important to read the label first as many margarines contain dairy."
+        "body": "Whilst there are vegan friendly margarines on the market, it is important to read the label first as some margarines contain dairy."
       }
     },
     {
@@ -185,7 +186,7 @@
         "variant": "section",
         "tone": "paper",
         "heading": "Does margarine really lower cholesterol?",
-        "body": "Yes, in plant sterol enriched margarines and a n EU-authorised health claim is available under a stricter evidentiary standard — Article 14 of Regulation (EC) 1924/2006, which covers claims on disease risk reduction. This is the most demanding category of claim in EU food law, reserved for products with robust clinical evidence:"
+        "body": "Yes, in plant sterol enriched margarines and an EU-authorised health claim is available under a stricter evidentiary standard, Article 14 of Regulation (EC) 1924/2006, which covers claims on disease risk reduction. This is the most demanding category of claim in EU food law, reserved for products with robust clinical evidence:"
       }
     },
     {
@@ -194,7 +195,7 @@
         "variant": "callout",
         "tone": "paper",
         "accent": "dandelion",
-        "eyebrow": "AUTHORISED CLAIM",
+        "eyebrow": "Authorised claim",
         "body": "\"Plant sterols have been shown to lower/reduce blood cholesterol. High cholesterol is a risk factor in the development of coronary heart disease.\"",
         "sources": [
           "Regulation (EC) 983/2009 and Regulation (EU) 686/2014 — Article 14 disease risk reduction claim. Assessed and authorised by EFSA. | Condition: the food must provide a daily intake of 1.5-3g plant sterols/stanols. The claim must be accompanied by a statement that the beneficial effect is obtained with a daily intake of 1.5-3g plant sterols, and that the product is intended for people who want to lower their blood cholesterol."
