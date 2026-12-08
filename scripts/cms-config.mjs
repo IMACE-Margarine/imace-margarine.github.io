@@ -306,7 +306,10 @@ const PAGES = {
       hint: 'Without slashes; empty for the home page. Changing it breaks every link to this page, inbound and internal.',
     }),
     { label: 'Order', name: 'order', widget: 'number', value_type: 'int', hint: 'Position in the nav and in the "next page" chain.' },
-    text('description', 'Meta description', optional),
+    text('description', 'Meta description', {
+      ...optional,
+      hint: 'The summary under the title in search results and in a shared link’s preview. About 120 to 160 characters.',
+    }),
     {
       label: 'Blocks',
       name: 'blocks',
@@ -349,6 +352,7 @@ const SITE = {
       file: 'src/content/site.json',
       fields: [
         object('meta', 'Page titles', [
+          str('siteName', 'Site name', { hint: 'Shown beside the page’s title when a link to the site is shared.' }),
           str('title', 'Title pattern', {
             hint: 'The title in the browser tab and in search results. Use {page} for the page’s own title.',
           }),

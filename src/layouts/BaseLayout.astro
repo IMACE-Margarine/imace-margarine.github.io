@@ -3,17 +3,38 @@ import { Font } from 'astro:assets';
 import Nav from '../components/Nav.astro';
 import Footer from '../components/Footer.astro';
 import { site } from '../lib/site';
+import { heroPhoto, pagesInOrder } from '../lib/collections';
 import '../styles/global.css';
 
 interface Props {
   /** The page's own title. Omitted on the home page, which has its own. */
   title?: string;
   description?: string;
+  /** The picture a shared link shows: the page's hero photograph. */
+  image?: { src: string; alt?: string };
 }
 
-const { title, description } = Astro.props;
+const { title, description, image } = Astro.props;
 const documentTitle = title ? site.meta.title.replace('{page}', title) : site.meta.homeTitle;
 const canonical = new URL(Astro.url.pathname, Astro.site);
+
+/* The preview a link to the page shows on LinkedIn, WhatsApp, Slack and the
+   rest. A page without a hero photograph (the Glossary) borrows Home's.
+
+   1200×630 is the shape all of them crop to, so the Netlify Image CDN crops
+   to it here rather than leaving each platform to crop differently. `fm=jpg`
+   because the CDN otherwise picks the format from the Accept header, and not
+   every link-preview crawler can read the AVIF it would choose. Off Netlify
+   the original file is used, as in PhotoSlot. */
+const home = (await pagesInOrder()).find((page) => page.data.route === '');
+const share = image ?? (home && heroPhoto(home));
+const cropped = Boolean(process.env.NETLIFY);
+const shareUrl =
+  share &&
+  new URL(
+    cropped ? `/.netlify/images?url=${encodeURIComponent(share.src)}&w=1200&h=630&fit=cover&fm=jpg` : share.src,
+    Astro.site
+  );
 ---
 
 <html lang="en" class="motion-safe:scroll-smooth">
@@ -29,6 +50,24 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
 
     <title>{documentTitle}</title>
     {description && <meta name="description" content={description} />}
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={site.meta.siteName} />
+    <meta property="og:title" content={title ?? site.meta.homeTitle} />
+    {description && <meta property="og:description" content={description} />}
+    <meta property="og:url" content={canonical} />
+    {
+      shareUrl && (
+        <>
+          <meta property="og:image" content={shareUrl} />
+          {cropped && <meta property="og:image:width" content="1200" />}
+          {cropped && <meta property="og:image:height" content="630" />}
+          {share.alt && <meta property="og:image:alt" content={share.alt} />}
+        </>
+      )
+    }
+    {/* X reads the og: tags above; this only asks for the large picture. */}
+    <meta name="twitter:card" content="summary_large_image" />
 
     {/* Preload only the faces that render above the fold on every page (the
         Hero's headline, intro copy and eyebrow). The remaining weights load on

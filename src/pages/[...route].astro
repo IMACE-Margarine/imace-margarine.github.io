@@ -6,6 +6,7 @@ import type { GetStaticPaths } from 'astro';
 import { getCollection } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import BlockRenderer from '../components/BlockRenderer.astro';
+import { heroPhoto } from '../lib/collections';
 
 export const getStaticPaths = (async () => {
   const pages = await getCollection('pages');
@@ -18,6 +19,10 @@ export const getStaticPaths = (async () => {
 const { page } = Astro.props;
 ---
 
-<BaseLayout title={page.data.route ? page.data.title : undefined} description={page.data.description}>
+<BaseLayout
+  title={page.data.route ? page.data.title : undefined}
+  description={page.data.description}
+  image={heroPhoto(page)}
+>
   <BlockRenderer blocks={page.data.blocks} />
 </BaseLayout>

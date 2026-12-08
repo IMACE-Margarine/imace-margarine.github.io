@@ -44,6 +44,7 @@ collections:
         name: description
         widget: text
         required: false
+        hint: 'The summary under the title in search results and in a shared link’s preview. About 120 to 160 characters.'
       - label: Blocks
         name: blocks
         widget: list
@@ -711,6 +712,10 @@ collections:
             name: meta
             widget: object
             fields:
+              - label: Site name
+                name: siteName
+                widget: string
+                hint: 'Shown beside the page’s title when a link to the site is shared.'
               - label: Title pattern
                 name: title
                 widget: string
