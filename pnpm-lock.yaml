@@ -27,9 +27,6 @@ importers:
       decap-cms:
         specifier: 3.19.0
         version: 3.19.0(@types/hoist-non-react-statics@3.3.7(@types/react@19.3.3))(@types/node@26.6.11)(@types/react@19.3.3)(common-tags@1.8.2)(decap-cms-lib-util@3.10.0(common-tags@1.8.2)(immutable@4.3.9)(lodash@4.18.1))(graphql@15.11.0)(immer@10.2.0)(immutable@4.3.9)(lodash@4.18.1)(react-dom@19.3.0(react@19.3.0))(react@19.3.0)(scheduler@0.28.0)(use-sync-external-store@1.4.0(react@19.3.0))(webpack@5.111.1)
-      playwright-core:
-        specifier: ^1.65.2
-        version: 1.65.2
       tailwindcss:
         specifier: ^4.3.5
         version: 4.3.5
@@ -3131,11 +3128,6 @@ packages:
     peerDependencies:
       react: '>=18.0.0'
       react-dom: '>=18.0.0'
-
-  playwright-core@1.65.2:
-    resolution: {integrity: sha512-aHu9F46Mx5ha9iiB+VLZMUUtex3PBw4am9MHptc0IXaJhz++6YXsH96eEyThwCwMkIUiB8TdZcwXqnb3xKDzmA==}
-    engines: {node: '>=20'}
-    hasBin: true
 
   postcss@8.5.34:
     resolution: {integrity: sha512-P1Qzj0XXZjMda74C7qiVnBG90UKNbyNUAOeQRBW8X63RsIMV57gevRqjnkELdwtZ/S2/uQFksJhmwuN8xShLPw==}
@@ -8119,8 +8111,6 @@ snapshots:
       - react-native
       - scheduler
       - use-sync-external-store
-
-  playwright-core@1.65.2: {}
 
   postcss@8.5.34:
     dependencies:
