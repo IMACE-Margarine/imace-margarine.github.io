@@ -41,7 +41,7 @@ const factsheets = site.footer.factsheets.files.map((sheet) => ({
     <div class="flex flex-col gap-3 md:max-w-80">
       <span class="text-eyebrow uppercase">{site.footer.identity}</span>
       <p class="text-note text-ecru/70">{site.footer.blurb}</p>
-      <p class="mt-3 text-note text-ecru/70">{site.footer.factsheets.intro}</p>
+      <p class="mt-5 text-note">{site.footer.factsheets.intro}</p>
       <ul class="flex flex-col gap-2">
         {
           factsheets.map((sheet) => (
