@@ -78,9 +78,9 @@ const shareUrl =
     <Font cssVariable="--font-inter" preload={[{ weight: 400 }, { weight: 600 }]} />
     <Font cssVariable="--font-noto-serif" preload={[{ weight: 900 }]} />
 
-    <!-- Analytics placeholder. No provider is wired up in this phase; a script
-         tag goes here (or is passed into the "analytics" slot) when one is
-         chosen. Kept empty deliberately — see the requirements. -->
+    {/* No analytics, by decision. A provider's script goes in this slot. A
+        cookie-free one keeps the site without a consent banner, which is also
+        why the fonts are self-hosted. */}
     <slot name="analytics" />
   </head>
 

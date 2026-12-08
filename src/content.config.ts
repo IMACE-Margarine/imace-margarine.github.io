@@ -6,7 +6,8 @@ import { MAX_BOXES, TONES } from './lib/tokens';
 /* ---------------------------------------------------------------------------
    Content schemas.
 
-   These mirror the prop contracts in requirements/design-export/components.md.
+   These mirror the prop contracts in the design export's components.md,
+   which is not in this repository.
    Where the export's own data contradicts that document, the data wins and the
    difference is recorded in docs/decisions.md.
 

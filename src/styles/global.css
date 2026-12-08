@@ -13,9 +13,9 @@
 /* ===========================================================================
    Design tokens — the single source of truth for the whole site.
 
-   Transcribed from requirements/design-export/ and expressed as Tailwind v4
-   theme variables, so every token is reachable as a utility class and the
-   project needs no hand-written CSS rules.
+   Transcribed from the design export, which is not in this repository, and
+   expressed as Tailwind v4 theme variables, so every token is reachable as a
+   utility class and the project needs no hand-written CSS rules.
 
    Each --text-* token carries its size, line-height, weight and (where the
    design has one) letter-spacing, so a single `text-eyebrow` sets all four

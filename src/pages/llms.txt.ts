@@ -31,7 +31,7 @@ const summarise = (markdown: string) => {
 
 export const GET: APIRoute = async (context) => {
   /* Absolute, because the file is read away from the site it describes.
-     `site` comes from astro.config.mjs — still a placeholder domain there. */
+     `site` comes from astro.config.mjs. */
   const base = context.site ?? new URL('http://localhost/');
   const url = (path: string) => new URL(path, base).href;
 
