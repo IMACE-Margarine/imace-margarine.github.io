@@ -8,7 +8,7 @@
    and straight after a full-bleed Photo, so a page does not end on two
    photographs in a row. */
 import PhotoSlot from '../ui/PhotoSlot.astro';
-import { pagesInOrder } from '../../lib/collections';
+import { heroPhoto, pagesInOrder } from '../../lib/collections';
 import { DARK_GROUND } from '../../lib/tokens';
 import { BAND_X } from '../../lib/layout';
 
@@ -24,8 +24,7 @@ const { sub, label, href, afterPhoto = false } = Astro.props;
 const external = href.startsWith('http');
 
 const target = external || afterPhoto ? undefined : (await pagesInOrder()).find((page) => `/${page.data.route}` === href);
-const first = target?.data.blocks[0];
-const photo = first?.component === 'Hero' && first.props.photoSrc ? first.props : undefined;
+const photo = target && heroPhoto(target);
 ---
 
 <a
@@ -42,7 +41,7 @@ const photo = first?.component === 'Hero' && first.props.photoSrc ? first.props 
        label beside it. Its own alt text belongs to the page it heads. */
     photo && (
       <div class="absolute inset-0 transition-transform duration-700 ease-out group-hover:scale-[1.03] motion-reduce:transition-none">
-        <PhotoSlot variant="bleed" src={photo.photoSrc} alt="" lazy />
+        <PhotoSlot variant="bleed" src={photo.src} alt="" lazy />
       </div>
     )
   }
