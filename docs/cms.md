@@ -133,6 +133,15 @@ Both are cropped to fill (a hero to the screen, a box to 16:9), and a portrait
 file shows only a strip of itself. The designer’s placeholders include some
 portrait ones, which crop hard.
 
+## The factsheets
+
+The footer links the two margarine guides, PDFs in `public/files/`. They are
+under **Site chrome → Footer → Factsheets**: the line above the links, each
+link's text, and the PDF. To replace a guide, upload the new file there. It is
+committed as uploaded (the WebP conversion only touches images), and its file
+name is what a reader's download is saved as. The size shown beside the link
+is read from the file, so there is nothing to update.
+
 ## Things that are deliberately not editable
 
 - **Which pages exist.** The `pages` collection is `create: false, delete: false`:
