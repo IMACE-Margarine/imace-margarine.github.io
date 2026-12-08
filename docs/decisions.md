@@ -77,6 +77,9 @@ reversed or superseded decision keeps its row, struck through.
 | 61 | **`BulletList` is removed.** The designer asked for the guidelines list on `/benefits` without bullets. It was the block's only use, and a `Prose` section with `###` sub-headings renders the same thing without markers, because `RichText` sets its `h3` in the card type. The list became a `Prose` section and the block type, its component, schema entry and CMS model went with it | Designer's feedback, November 2026 |
 | 62 | **The heading rule.** Titles and headings are in sentence case with no punctuation at the end, except a closing `?`: only the first word and proper nouns and acronyms (EFSA, RSPO, IMACE, Europe) are capitalised, and a colon stays where the wireframe has it, with the wireframe's capitalisation after it. It covers page titles, hero headlines, section headings, eyebrows, callout, card, box and table-row titles, `###` sub-headings, next-page labels and glossary terms. Eyebrows are written in sentence case in the content and shown in capitals by CSS (the project owner's call). The rule is carried in the CMS hints (`scripts/cms-config.mjs`), not a build check, because a check would fail the client's own deploys | Designer's feedback, November 2026 |
 | 63 | **The footer links the two margarine guides as downloads.** The request was one line, "Download our factsheets for all the information you need on margarine", downloading both PDFs. One link cannot start two downloads without script, and browsers ask before a page may start several, so the line is text and each guide has its own link with `download`, its label and its type and size, e.g. "(PDF, 2.8 MB)". The size is read from the file at build time. The PDFs live in `public/files`, an upload folder of their own on the CMS field, not among the photographs; the build fails, naming the field, if one is missing | Project owner, December 2026 |
+| 64 | **Page titles come from `site.json`.** The tab title, which is also a search result's headline, is the pattern "{page} — Margarine", and Home has a title of its own, "Margarine — an IMACE site" (the nav footline's wording), because "Home — Margarine" says nothing in a search result. Both are under Site chrome → Page titles | Project owner, December 2026 |
+| 65 | **A shared link shows the page's hero photograph.** Every page carries Open Graph tags and `twitter:card`; the picture is its hero photograph, cropped to 1200×630 by the Netlify Image CDN and forced to JPEG, because the CDN would otherwise serve AVIF to a crawler that cannot read it. The Glossary, which has no hero photograph, borrows Home's. This replaced asking the designer for one share image: every page gets its own picture, and a new hero photograph updates it | Project owner, December 2026 |
+| 66 | **A 404 page**, built without a mock-up from blocks the site already has: a flat Hero like the Glossary's, and the next-page band pointing home. Its words are under Site chrome → Page not found (404), seeded like the footer's. It is `noindex`, with no canonical URL or share tags | Project owner, December 2026 |
 
 ---
 
@@ -123,10 +126,10 @@ photographs go through `pnpm photo` instead (see `docs/cms.md`).
 **The cost is that optimisation is host-coupled.** `PhotoSlot` reads
 `process.env.NETLIFY` and emits the plain `src` everywhere else — in `astro
 dev`, in `astro preview`, and on any other host the photograph is unoptimised
-rather than missing. It is the only place in the site that knows where it is
-hosted. Transformations are metered on Netlify plans. The site has 46
-photographs at four to five widths each — about 200 unique transformations —
-which should be well inside a quota, but check the plan before launch.
+rather than missing. It and the share image's crop (deviation 65) are the only
+places in the site that know where it is hosted. On Netlify's credit
+plans transformations are not metered on their own: the bytes served count as
+bandwidth, like any other file.
 
 **`astro:assets` was the alternative and was not taken.** It gives the same
 formats at build time, hermetically and without the host coupling — the honest

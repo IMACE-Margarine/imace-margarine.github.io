@@ -56,8 +56,9 @@ const framed = variant === 'framed';
 
    NETLIFY is set during a Netlify build and nowhere else, so `astro dev`,
    `astro preview` and any other host fall through to the plain `src` — the
-   picture is unoptimised there, not missing. This is the one place the site
-   knows where it is hosted; see docs/decisions.md.
+   picture is unoptimised there, not missing. This and the share image in
+   BaseLayout are the only places the site knows where it is hosted; see
+   docs/decisions.md.
 
    astro:assets was the other way to do this and is written up in the same
    place: it would have meant rebuilding the block schemas around the `image()`
