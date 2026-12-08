@@ -320,9 +320,13 @@ const PAGES = {
   ],
 };
 
+/* "Glossary terms", not "Glossary": the Glossary page, its heading and intro,
+   is under Pages, and two sidebar entries with one name send an editor to the
+   wrong one. */
 const GLOSSARY = {
   name: 'glossary',
-  label: 'Glossary',
+  label: 'Glossary terms',
+  label_singular: 'Glossary term',
   folder: 'src/content/glossary',
   extension: 'md',
   create: true,

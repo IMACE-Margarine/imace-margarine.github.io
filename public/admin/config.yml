@@ -681,7 +681,8 @@ collections:
                 required: false
                 hint: 'Makes this block the target of an in-page link, as /page#anchor. Set once — changing it breaks any link already pointing at it.'
   - name: glossary
-    label: Glossary
+    label: Glossary terms
+    label_singular: Glossary term
     folder: src/content/glossary
     extension: md
     create: true
