@@ -55,8 +55,8 @@ const local = fontProviders.local();
 
 /* `astro dev` serves a file in public/ only at its exact path, so the CMS at
    public/admin/index.html answered /admin/index.html and 404'd on /admin and
-   /admin/. Netlify and `astro preview` resolve the directory themselves; this
-   gives the dev server the same URLs. Dev only: a build never sees it. */
+   /admin/. GitHub Pages and `astro preview` resolve the directory themselves;
+   this gives the dev server the same URLs. Dev only: a build never sees it. */
 /** @type {import('vite').Plugin} */
 const adminIndex = {
   name: 'admin-index',

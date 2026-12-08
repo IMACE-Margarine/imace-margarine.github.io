@@ -1,0 +1,60 @@
+# Builds the site and publishes it to GitHub Pages, on every push to main:
+# a save in the CMS is a commit to main, so it is also a deploy.
+#
+# The build runs `pnpm check`, the same gates as a local check: the schemas,
+# verify:cms and qa. If one fails, nothing is published, the live site stays
+# as it was, and GitHub emails the person whose commit it was, which for a CMS
+# save is the editor who made it.
+
+name: Deploy
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+# One deploy at a time. A run waiting behind another is replaced by a newer
+# one, which carries its changes anyway; a run already deploying is never
+# cut off.
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      # The pnpm version comes from `packageManager` in package.json.
+      - uses: pnpm/action-setup@v6
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      # The photograph copies (scripts/photo-variants.mjs), so a deploy only
+      # encodes the photographs that changed.
+      - uses: actions/cache@v6
+        with:
+          path: node_modules/.cache/photo-variants
+          key: photo-variants-${{ hashFiles('public/images/**') }}
+          restore-keys: photo-variants-
+      - run: pnpm check
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: dist
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v5
