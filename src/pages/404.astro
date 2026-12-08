@@ -1,0 +1,19 @@
+---
+/* The page for an address the site does not have. The host serves the built
+   404.html, with a 404 status, for any path it cannot find.
+
+   Made of blocks the site already has: a flat Hero like the Glossary's, and
+   the next-page band pointing home, which shows Home's photograph. The words
+   are under Site chrome in the CMS, like the footer's. */
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Hero from '../components/blocks/Hero.astro';
+import CTANext from '../components/blocks/CTANext.astro';
+import { site } from '../lib/site';
+
+const { title, headline, body, linkSub, linkLabel } = site.notFound;
+---
+
+<BaseLayout title={title} indexable={false}>
+  <Hero headline={headline} body={body} />
+  <CTANext sub={linkSub} label={linkLabel} href="/" />
+</BaseLayout>

@@ -12,9 +12,11 @@ interface Props {
   description?: string;
   /** The picture a shared link shows: the page's hero photograph. */
   image?: { src: string; alt?: string };
+  /** False on the 404 page, which has no address of its own to give. */
+  indexable?: boolean;
 }
 
-const { title, description, image } = Astro.props;
+const { title, description, image, indexable = true } = Astro.props;
 const documentTitle = title ? site.meta.title.replace('{page}', title) : site.meta.homeTitle;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 
@@ -45,29 +47,29 @@ const shareUrl =
     <link rel="icon" href="/favicon.ico" sizes="32x32" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-    <link rel="canonical" href={canonical} />
+    {indexable ? <link rel="canonical" href={canonical} /> : <meta name="robots" content="noindex" />}
     <meta name="generator" content={Astro.generator} />
 
     <title>{documentTitle}</title>
     {description && <meta name="description" content={description} />}
 
-    <meta property="og:type" content="website" />
-    <meta property="og:site_name" content={site.meta.siteName} />
-    <meta property="og:title" content={title ?? site.meta.homeTitle} />
-    {description && <meta property="og:description" content={description} />}
-    <meta property="og:url" content={canonical} />
     {
-      shareUrl && (
+      indexable && (
         <>
-          <meta property="og:image" content={shareUrl} />
-          {cropped && <meta property="og:image:width" content="1200" />}
-          {cropped && <meta property="og:image:height" content="630" />}
-          {share.alt && <meta property="og:image:alt" content={share.alt} />}
+          <meta property="og:type" content="website" />
+          <meta property="og:site_name" content={site.meta.siteName} />
+          <meta property="og:title" content={title ?? site.meta.homeTitle} />
+          {description && <meta property="og:description" content={description} />}
+          <meta property="og:url" content={canonical} />
+          {shareUrl && <meta property="og:image" content={shareUrl} />}
+          {shareUrl && cropped && <meta property="og:image:width" content="1200" />}
+          {shareUrl && cropped && <meta property="og:image:height" content="630" />}
+          {share?.alt && <meta property="og:image:alt" content={share.alt} />}
+          {/* X reads the og: tags above; this only asks for the large picture. */}
+          <meta name="twitter:card" content="summary_large_image" />
         </>
       )
     }
-    {/* X reads the og: tags above; this only asks for the large picture. */}
-    <meta name="twitter:card" content="summary_large_image" />
 
     {/* Preload only the faces that render above the fold on every page (the
         Hero's headline, intro copy and eyebrow). The remaining weights load on

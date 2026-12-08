@@ -785,6 +785,28 @@ collections:
               - label: Skip link
                 name: skipToContent
                 widget: string
+          - label: 'Page not found (404)'
+            name: notFound
+            widget: object
+            fields:
+              - label: Title
+                name: title
+                widget: string
+                hint: 'In the browser tab, through the title pattern.'
+              - label: Headline
+                name: headline
+                widget: string
+                hint: 'Sentence case: capitalise only the first word and proper nouns. No full stop at the end; a question mark is fine.'
+              - label: Body
+                name: body
+                widget: markdown
+              - label: Line above the link home
+                name: linkSub
+                widget: string
+              - label: Link home
+                name: linkLabel
+                widget: string
+            hint: The page a visitor sees at an address the site does not have.
           - label: '/llms.txt'
             name: llms
             widget: object

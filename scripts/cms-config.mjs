@@ -382,6 +382,13 @@ const SITE = {
           str('openingMark', 'Opening mark', { hint: 'The large decorative quotation mark. Locale-specific — German sets „ and French «.' }),
         ]),
         object('a11y', 'Accessibility', [str('skipToContent', 'Skip link')]),
+        object('notFound', 'Page not found (404)', [
+          str('title', 'Title', { hint: 'In the browser tab, through the title pattern.' }),
+          str('headline', 'Headline', { hint: CASE_HINT }),
+          md('body', 'Body'),
+          str('linkSub', 'Line above the link home'),
+          str('linkLabel', 'Link home'),
+        ], { hint: 'The page a visitor sees at an address the site does not have.' }),
         object('llms', '/llms.txt', [
           str('title', 'Title'),
           text('summary', 'Summary'),

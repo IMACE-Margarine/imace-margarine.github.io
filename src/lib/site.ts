@@ -63,6 +63,14 @@ const siteSchema = z.object({
   a11y: z.object({
     skipToContent: z.string(),
   }),
+  /* The 404 page: a flat hero and the next-page band pointing home. */
+  notFound: z.object({
+    title: z.string(),
+    headline: z.string(),
+    body: z.string(),
+    linkSub: z.string(),
+    linkLabel: z.string(),
+  }),
   /* The prose of /llms.txt, which is generated from the content collections.
      Here rather than in the endpoint for the same reason as everything else in
      this file: it is copy, and a second language would need its own. */

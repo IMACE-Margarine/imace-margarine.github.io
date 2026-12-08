@@ -28,6 +28,13 @@
   "a11y": {
     "skipToContent": "Skip to content"
   },
+  "notFound": {
+    "title": "Page not found",
+    "headline": "Page not found",
+    "body": "There is no page at this address. It may have moved, or the link may have a typo in it.",
+    "linkSub": "Start again",
+    "linkLabel": "Home page"
+  },
   "llms": {
     "title": "Margarine — an IMACE site",
     "summary": "Plain-language information about margarine: what it is made of, how it is made, what it contributes to a healthy diet, its environmental footprint, and how it is used in professional kitchens. Published by IMACE, the European Margarine Association.",
