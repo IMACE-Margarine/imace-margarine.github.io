@@ -73,9 +73,9 @@ const adminIndex = {
 
 // https://astro.build/config
 export default defineConfig({
-  // TODO: confirm the production domain with the client. Used for canonical
-  // URLs and the absolute links in /llms.txt.
-  site: 'https://margarine.imace.org',
+  // Used for canonical URLs and the absolute links in /llms.txt. www is the
+  // primary domain; see decisions.md, "The production domain".
+  site: 'https://www.margarines.org',
 
   fonts: [
     {
