@@ -85,10 +85,13 @@ const height = hasPhoto ? 'min-h-svh' : 'min-h-[52vh]';
     <RichText content={body} under={level} class="max-w-160 text-lead text-paper/92" />
   </div>
 
+  {/* Not on a phone: there the copy runs nearly the width of the screen and
+      the cue sat on its last lines, and nobody on a phone needs telling to
+      scroll. */}
   {
     opening && (
       <div
-        class="absolute right-9 bottom-[26px] z-3 flex flex-col items-center gap-2 text-paper/75"
+        class="absolute right-9 bottom-[26px] z-3 hidden flex-col items-center gap-2 text-paper/75 md:flex"
         aria-hidden="true"
       >
         <svg width="14" height="20" viewBox="0 0 14 20" fill="none">
