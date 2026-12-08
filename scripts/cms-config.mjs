@@ -472,9 +472,8 @@ export const config = {
      No `width`. It reads as a cap but is not one: Decap's getTargetDimensions
      applies it unconditionally, so a 900px photograph would be drawn onto a
      2400px canvas — larger in git and blurrier on the page than the original.
-     Format and quality do the useful work, and PhotoSlot serves whatever is
-     committed through the Netlify Image CDN, which resizes per viewport at
-     request time. */
+     Format and quality do the useful work, and the build makes the smaller
+     copies a page offers from whatever is committed (src/lib/photos.ts). */
   media_processing: {
     enabled: true,
     format: { enabled: true, default: 'webp' },

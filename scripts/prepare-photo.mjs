@@ -10,8 +10,8 @@
  * CMS's own upload converts to WebP but cannot cap the size, so a camera
  * original uploaded there lands in git at full resolution, for good.
  *
- *   - long edge capped at 2560px (the widest size PhotoSlot ever asks the
- *     image CDN for) and never enlarged
+ *   - long edge capped at 2560px (the widest copy PhotoSlot ever offers) and
+ *     never enlarged
  *   - WebP, quality 80; 85 with --hero, because a full-bleed sky or a blurred
  *     background shows banding first
  *   - EXIF and colour profiles stripped, orientation applied

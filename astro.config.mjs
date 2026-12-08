@@ -1,6 +1,7 @@
 // @ts-check
 import { defineConfig, fontProviders } from 'astro/config';
 import tailwindcss from '@tailwindcss/vite';
+import { photoVariants } from './scripts/photo-variants.mjs';
 
 /* ---------------------------------------------------------------------------
    Fonts — self-hosted and fully hermetic.
@@ -100,6 +101,9 @@ export default defineConfig({
       },
     },
   ],
+
+  /* Writes the photograph copies the built pages ask for; see src/lib/photos.ts. */
+  integrations: [photoVariants()],
 
   vite: {
     plugins: [tailwindcss(), adminIndex],

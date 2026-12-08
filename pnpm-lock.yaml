@@ -20,13 +20,16 @@ importers:
       astro:
         specifier: ^7.4.14
         version: 7.4.14(@astrojs/markdown-remark@7.3.10)(@types/node@26.6.11)(jiti@2.7.0)(terser@5.51.4)(yaml@2.9.1)
+      sharp:
+        specifier: 0.35.6
+        version: 0.35.6(@types/node@26.6.11)
     devDependencies:
       '@tailwindcss/vite':
         specifier: ^4.3.5
         version: 4.3.5(vite@8.4.1(@types/node@26.6.11)(jiti@2.7.0)(terser@5.51.4)(yaml@2.9.1))
       decap-cms:
         specifier: 3.19.0
-        version: 3.19.0(@types/hoist-non-react-statics@3.3.7(@types/react@19.3.3))(@types/node@26.6.11)(@types/react@19.3.3)(common-tags@1.8.2)(decap-cms-lib-util@3.10.0(common-tags@1.8.2)(immutable@4.3.9)(lodash@4.18.1))(graphql@15.11.0)(immer@10.2.0)(immutable@4.3.9)(lodash@4.18.1)(react-dom@19.3.0(react@19.3.0))(react@19.3.0)(scheduler@0.28.0)(use-sync-external-store@1.4.0(react@19.3.0))(webpack@5.111.1)
+        version: 3.19.0(@types/hoist-non-react-statics@3.3.7(@types/react@19.3.3))(@types/node@26.6.11)(@types/react@19.3.3)(common-tags@1.8.2)(decap-cms-lib-util@3.10.0(common-tags@1.8.2)(immutable@4.3.9)(lodash@4.18.1))(graphql@15.11.0)(immer@10.2.0)(immutable@4.3.9)(lodash@4.18.1)(react-dom@19.3.0(react@19.3.0))(react@19.3.0)(scheduler@0.28.0)(use-sync-external-store@1.4.0(react@19.3.0))(webpack@5.111.1(sharp@0.35.6(@types/node@26.6.11)))
       tailwindcss:
         specifier: ^4.3.5
         version: 4.3.5
@@ -4694,8 +4697,7 @@ snapshots:
     dependencies:
       react: 19.3.0
 
-  '@img/colour@1.1.0':
-    optional: true
+  '@img/colour@1.1.0': {}
 
   '@img/sharp-darwin-arm64@0.35.6':
     optionalDependencies:
@@ -6482,7 +6484,7 @@ snapshots:
       prop-types: 15.8.1
       react: 19.3.0
 
-  decap-cms@3.19.0(@types/hoist-non-react-statics@3.3.7(@types/react@19.3.3))(@types/node@26.6.11)(@types/react@19.3.3)(common-tags@1.8.2)(decap-cms-lib-util@3.10.0(common-tags@1.8.2)(immutable@4.3.9)(lodash@4.18.1))(graphql@15.11.0)(immer@10.2.0)(immutable@4.3.9)(lodash@4.18.1)(react-dom@19.3.0(react@19.3.0))(react@19.3.0)(scheduler@0.28.0)(use-sync-external-store@1.4.0(react@19.3.0))(webpack@5.111.1):
+  decap-cms@3.19.0(@types/hoist-non-react-statics@3.3.7(@types/react@19.3.3))(@types/node@26.6.11)(@types/react@19.3.3)(common-tags@1.8.2)(decap-cms-lib-util@3.10.0(common-tags@1.8.2)(immutable@4.3.9)(lodash@4.18.1))(graphql@15.11.0)(immer@10.2.0)(immutable@4.3.9)(lodash@4.18.1)(react-dom@19.3.0(react@19.3.0))(react@19.3.0)(scheduler@0.28.0)(use-sync-external-store@1.4.0(react@19.3.0))(webpack@5.111.1(sharp@0.35.6(@types/node@26.6.11))):
     dependencies:
       codemirror: 5.65.21
       create-react-class: 15.7.0
@@ -6490,7 +6492,7 @@ snapshots:
       decap-cms-media-library-cloudinary: 3.2.0(decap-cms-lib-util@3.10.0(common-tags@1.8.2)(immutable@4.3.9)(lodash@4.18.1))(lodash@4.18.1)
       decap-cms-media-library-s3: 0.4.0(@types/react@19.3.3)(decap-cms-lib-util@3.10.0(common-tags@1.8.2)(immutable@4.3.9)(lodash@4.18.1))(react-dom@19.3.0(react@19.3.0))(react@19.3.0)
       decap-cms-media-library-uploadcare: 3.3.0(immutable@4.3.9)
-      file-loader: 6.2.0(webpack@5.111.1)
+      file-loader: 6.2.0(webpack@5.111.1(sharp@0.35.6(@types/node@26.6.11)))
       svgo-loader: 3.0.3
     transitivePeerDependencies:
       - '@types/hoist-non-react-statics'
@@ -6729,11 +6731,11 @@ snapshots:
     optionalDependencies:
       picomatch: 4.0.7
 
-  file-loader@6.2.0(webpack@5.111.1):
+  file-loader@6.2.0(webpack@5.111.1(sharp@0.35.6(@types/node@26.6.11))):
     dependencies:
       loader-utils: 2.0.4
       schema-utils: 3.3.0
-      webpack: 5.111.1
+      webpack: 5.111.1(sharp@0.35.6(@types/node@26.6.11))
 
   find-root@1.1.0: {}
 
@@ -7910,12 +7912,14 @@ snapshots:
 
   minimist@1.2.8: {}
 
-  minimizer-webpack-plugin@5.15.0(webpack@5.111.1):
+  minimizer-webpack-plugin@5.15.0(sharp@0.35.6(@types/node@26.6.11))(webpack@5.111.1(sharp@0.35.6(@types/node@26.6.11))):
     dependencies:
       jest-worker: 27.5.1
-      schema-utils: 4.8.6(webpack@5.111.1)
+      schema-utils: 4.8.6(webpack@5.111.1(sharp@0.35.6(@types/node@26.6.11)))
       terser: 5.51.4
-      webpack: 5.111.1
+      webpack: 5.111.1(sharp@0.35.6(@types/node@26.6.11))
+    optionalDependencies:
+      sharp: 0.35.6(@types/node@26.6.11)
 
   mri@1.2.0: {}
 
@@ -8712,14 +8716,14 @@ snapshots:
       ajv: 6.15.0
       ajv-keywords: 3.5.2(ajv@6.15.0)
 
-  schema-utils@4.8.6(webpack@5.111.1):
+  schema-utils@4.8.6(webpack@5.111.1(sharp@0.35.6(@types/node@26.6.11))):
     dependencies:
       '@types/json-schema': 7.0.15
       ajv: 8.20.0
       ajv-formats: 3.0.1(ajv@8.20.0)
       ajv-keywords: 5.1.0(ajv@8.20.0)
     optionalDependencies:
-      webpack: 5.111.1
+      webpack: 5.111.1(sharp@0.35.6(@types/node@26.6.11))
 
   scroll-into-view-if-needed@3.2.1:
     dependencies:
@@ -8732,8 +8736,7 @@ snapshots:
 
   semaphore@1.1.0: {}
 
-  semver@7.8.6:
-    optional: true
+  semver@7.8.6: {}
 
   set-function-length@1.2.2:
     dependencies:
@@ -8776,7 +8779,6 @@ snapshots:
       '@img/sharp-win32-ia32': 0.35.6
       '@img/sharp-win32-x64': 0.35.6
       '@types/node': 26.6.11
-    optional: true
 
   shiki@4.6.1:
     dependencies:
@@ -9341,7 +9343,7 @@ snapshots:
 
   webpack-sources@3.7.1: {}
 
-  webpack@5.111.1:
+  webpack@5.111.1(sharp@0.35.6(@types/node@26.6.11)):
     dependencies:
       '@types/estree': 1.0.11
       '@types/json-schema': 7.0.15
@@ -9355,8 +9357,8 @@ snapshots:
       events: 3.3.0
       graceful-fs: 4.2.12
       mime-db: 1.54.0
-      minimizer-webpack-plugin: 5.15.0(webpack@5.111.1)
-      schema-utils: 4.8.6(webpack@5.111.1)
+      minimizer-webpack-plugin: 5.15.0(sharp@0.35.6(@types/node@26.6.11))(webpack@5.111.1(sharp@0.35.6(@types/node@26.6.11)))
+      schema-utils: 4.8.6(webpack@5.111.1(sharp@0.35.6(@types/node@26.6.11)))
       tapable: 2.3.6
       watchpack: 2.6.4
       webpack-sources: 3.7.1
