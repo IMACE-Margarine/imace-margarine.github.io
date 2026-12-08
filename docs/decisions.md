@@ -47,8 +47,8 @@ reversed or superseded decision keeps its row, struck through.
 | 31 | The pull quote's large decorative quotation mark moved from the template into `site.json`. It is `aria-hidden`, but quotation marks are locale-specific — German sets „ and French « — so it falls under the no-hardcoded-strings rule like any other string | Proposed by the build, flagged |
 | 32 | The carousel arrows are `hidden` until the script removes the attribute. The track scroll-snaps natively, so without JavaScript the carousel still works — it has no arrows rather than two dead ones | Proposed by the build, flagged |
 | 33 | The `/planet` and `/benefits` tile figures and the Home timeline years are `verdigris`, not the export's `gold-deep`. As text on a pale band `gold-deep` reads 1.78:1 and 2.01:1, against the 3:1 that large text needs — the tile figure is a 44px numeral carrying the tile's whole meaning. `verdigris` reads 5.71:1 and 6.44:1. `gold-deep` keeps every other job it has, all of them on dark grounds or as a background | Project owner, this build |
-| 34 | **The CMS backend is `github`, not `git-gateway`.** The requirements chose Netlify specifically for Git Gateway, which would have let editors sign in with an email address and never touch GitHub. Netlify has since deprecated it — "new Git Gateway configurations are not recommended… we will no longer fix bugs" — and this site would have been a new one. Decap's `github` backend, authenticated through Netlify's OAuth provider service, is supported. **The client has to agree to the consequence: an editor now needs a GitHub account with push access to the repository.** | Project owner, this build — **client sign-off outstanding** |
-| 35 | Photographs are served through the Netlify Image CDN rather than `astro:assets`, which couples `PhotoSlot` to the host in exchange for not rebuilding the block schemas around the `image()` helper. Off Netlify the photograph is unoptimised, not missing. See [Images are served through the Netlify Image CDN](#images-are-served-through-the-netlify-image-cdn) | Project owner, this build |
+| 34 | **The CMS backend is `github`, not `git-gateway`.** The requirements chose Netlify specifically for Git Gateway, which would have let editors sign in with an email address and never touch GitHub. Netlify has since deprecated it — "new Git Gateway configurations are not recommended… we will no longer fix bugs" — and this site would have been a new one. Decap's `github` backend, authenticated through Netlify's OAuth provider service, is supported. **The client has to agree to the consequence: an editor now needs a GitHub account with push access to the repository.** Sign-in has since moved from Netlify's OAuth service to a Cloudflare Worker (67) | Project owner, this build — **client sign-off outstanding** |
+| 35 | ~~Photographs are served through the Netlify Image CDN rather than `astro:assets`, which couples `PhotoSlot` to the host in exchange for not rebuilding the block schemas around the `image()` helper~~ **Superseded by 67: the build makes the copies. See [Photographs are resized by the build](#photographs-are-resized-by-the-build).** | Project owner, this build |
 | 36 | **The design round.** The designer’s corrections and the client’s verbal ones (solid bold backgrounds with light type; fewer and calmer boxes; more side-scroll; one left margin; heroes at least a screen tall; a modal for the professionals question; stronger "Did you know?") are implemented as deviations 37–44. The seed was not updated for them: `src/content/` has been the source of truth since the CMS shipped. The seed has since been removed (deviation 45) | Project owner, this build |
 | 37 | **Boxes are stacked and limited to ~~three~~.** A `BoxGrid` is up to ~~three~~ light, full-width boxes, one above the next; ~~the schema rejects a fourth~~. No grid of mixed widths, no boxes inside boxes, no four-colour cycle. Longer lists are a `Carousel` when every item is short (about 330 characters or fewer — the cutoff that keeps a card from being half a screen tall; the 150 characters first proposed would have made nearly every list bullets) ~~and a new `BulletList` block when any item runs longer~~. Strong colour is kept for stat tiles only. **Partly superseded by 55: long lists are carousels too, with wider cards; the 330-character cutoff now decides the card width. And by 56: a grid holds four, laid out two by two.** | Project owner, this build |
 | 38 | **Bands are bold, and neighbours that match are one section.** Band tones gain `verdigris` and `dandelion` beside the pale neutrals and `dark`; `Carousel`, `MediaText` and `StatsTiles` gain a tone. A band whose tone matches the band above renders joined, with no seam, so a "case study" (the oils, palm oil, margarine versus butter…) is grouped by giving its blocks one tone. Shadow is not a band tone: light type on it is 3:1, short of the 4.5:1 body copy needs | Project owner, this build |
@@ -78,8 +78,9 @@ reversed or superseded decision keeps its row, struck through.
 | 62 | **The heading rule.** Titles and headings are in sentence case with no punctuation at the end, except a closing `?`: only the first word and proper nouns and acronyms (EFSA, RSPO, IMACE, Europe) are capitalised, and a colon stays where the wireframe has it, with the wireframe's capitalisation after it. It covers page titles, hero headlines, section headings, eyebrows, callout, card, box and table-row titles, `###` sub-headings, next-page labels and glossary terms. Eyebrows are written in sentence case in the content and shown in capitals by CSS (the project owner's call). The rule is carried in the CMS hints (`scripts/cms-config.mjs`), not a build check, because a check would fail the client's own deploys | Designer's feedback, November 2026 |
 | 63 | **The footer links the two margarine guides as downloads.** The request was one line, "Download our factsheets for all the information you need on margarine", downloading both PDFs. One link cannot start two downloads without script, and browsers ask before a page may start several, so the line is text and each guide has its own link with `download`, its label and its type and size, e.g. "(PDF, 2.8 MB)". The size is read from the file at build time. The PDFs live in `public/files`, an upload folder of their own on the CMS field, not among the photographs; the build fails, naming the field, if one is missing | Project owner, December 2026 |
 | 64 | **Page titles come from `site.json`.** The tab title, which is also a search result's headline, is the pattern "{page} — Margarine", and Home has a title of its own, "Margarine — an IMACE site" (the nav footline's wording), because "Home — Margarine" says nothing in a search result. Both are under Site chrome → Page titles | Project owner, December 2026 |
-| 65 | **A shared link shows the page's hero photograph.** Every page carries Open Graph tags and `twitter:card`; the picture is its hero photograph, cropped to 1200×630 by the Netlify Image CDN and forced to JPEG, because the CDN would otherwise serve AVIF to a crawler that cannot read it. The Glossary, which has no hero photograph, borrows Home's. This replaced asking the designer for one share image: every page gets its own picture, and a new hero photograph updates it | Project owner, December 2026 |
+| 65 | **A shared link shows the page's hero photograph.** Every page carries Open Graph tags and `twitter:card`; the picture is its hero photograph, cropped to 1200×630 as a JPEG, which every link-preview crawler can read (by the Netlify Image CDN at first, by the build since 67). The Glossary, which has no hero photograph, borrows Home's. This replaced asking the designer for one share image: every page gets its own picture, and a new hero photograph updates it | Project owner, December 2026 |
 | 66 | **A 404 page**, built without a mock-up from blocks the site already has: a flat Hero like the Glossary's, and the next-page band pointing home. Its words are under Site chrome → Page not found (404), seeded like the footer's. It is `noindex`, with no canonical URL or share tags | Project owner, December 2026 |
+| 67 | **Hosted on GitHub Pages, not Netlify.** Netlify's credit plans charge every production deploy (15 of the free plan's 300 monthly credits), and every save in the CMS is one; when the credits run out the site is paused, not billed. The free plan would also have blocked deploys started by an editor's commit to a private repo. The plan that avoids both is $20 a month. GitHub Pages costs nothing for a public repo, and the editors already need GitHub accounts (34). What changed: the repo is public; `.github/workflows/deploy.yml` runs `pnpm check` and publishes, and GitHub emails a failed run to the author of the commit, the editor for a CMS save; the build makes the photograph copies and share pictures that the Netlify Image CDN made on request, as WebP rather than AVIF; and editors sign in through `cms-auth/worker.js`, a Cloudflare Worker on the free plan, in place of Netlify's OAuth service. The requirements chose Netlify for Git Gateway, which had already gone (34) | Project owner, December 2026 |
 
 ---
 
@@ -107,38 +108,39 @@ November 2026 without being put to the designer.
 
 ## Settled questions
 
-### Images are served through the Netlify Image CDN
+### Photographs are resized by the build
 
 `PhotoSlot` takes `{ label?, src?, alt? }`: the placeholder while `src` is
 absent, an `<img>` as soon as it isn't. Blocks carry `photoLabel`, `photoSrc`
 and `photoAlt`, and a band counts as photographic if it has either a direction
 or a picture.
 
-**Photographs go in `public/images/` and are served through the Netlify Image
-CDN.** Decap commits one file per photograph, so without this a 2400px image
-would be sent to a 375px phone. `PhotoSlot` emits a `srcset` of
-`/.netlify/images?url=…&w=…` URLs; Netlify picks AVIF or WebP from the
-browser's `Accept` header and caches the result at the edge. Relative source
-paths need no configuration. Decap's own `media_processing` converts each
-upload to WebP in the browser, but it cannot cap the size, so supplied
-photographs go through `pnpm photo` instead (see `docs/cms.md`).
+**Photographs go in `public/images/`, one full-size file each, and the build
+makes the smaller copies.** `PhotoSlot` emits a `srcset` of
+`/images/w<width>/<file>` URLs, only for widths narrower than the photograph,
+then the photograph itself; the layout names a share picture,
+`/images/share/<file>.jpg`. After the pages are built,
+`scripts/photo-variants.mjs` reads them for those URLs and makes exactly those
+files with sharp, cached by the source's contents. `astro dev` serves the
+full-size files, since the copies exist only in `dist/`. Decap's own
+`media_processing` converts each upload to WebP in the browser, but it cannot
+cap the size, so supplied photographs go through `pnpm photo` (see
+`docs/cms.md`).
 
-**The cost is that optimisation is host-coupled.** `PhotoSlot` reads
-`process.env.NETLIFY` and emits the plain `src` everywhere else — in `astro
-dev`, in `astro preview`, and on any other host the photograph is unoptimised
-rather than missing. It and the share image's crop (deviation 65) are the only
-places in the site that know where it is hosted. On Netlify's credit
-plans transformations are not metered on their own: the bytes served count as
-bandwidth, like any other file.
+Until the move to GitHub Pages (deviation 67) the Netlify Image CDN made the
+copies on request, which tied `PhotoSlot` to the host. The copies are now WebP,
+not the AVIF the CDN negotiated. Measured on 36 copies, AVIF was 37% smaller
+and took 18 times as long to encode (116 s against 6 s); the cache means only
+a cold build or a new photograph pays that, so it remains an option.
 
-**`astro:assets` was the alternative and was not taken.** It gives the same
-formats at build time, hermetically and without the host coupling — the honest
-advantage. But `image()` is only available inside `schema: ({ image }) => …`,
-so the block schemas in `src/content.config.ts`, which are module-level
-consts composed into a discriminated union, would all have had to become
-functions taking `image`; and Decap would have had to be configured to write
-content-relative media paths, the least well-trodden corner of its config.
-That is a structural change to the project's most load-bearing file. If the site ever leaves Netlify, this is the thing to build.
+**`astro:assets` was the alternative and was not taken.** It makes the same
+copies at build time, with AVIF. But `image()` is only available inside
+`schema: ({ image }) => …`, so the block schemas in `src/content.config.ts`,
+which are module-level consts composed into a discriminated union, would all
+have had to become functions taking `image`; and Decap would have had to be
+configured to write content-relative media paths, the least well-trodden
+corner of its config. That is a structural change to the project's most
+load-bearing file, for what a 111-line build step does.
 
 **Alt text is enforced in the Zod schema, not in Decap.** `pnpm qa` fails any
 `<img>` without an `alt`, so a photograph saved without alt text has to be
@@ -240,21 +242,17 @@ default.
 ### The production domain is `www.margarines.org`
 
 The client chose margarines.org (December 2026). It is registered at Combell
-and its DNS stays there; only two records point it at Netlify: an A record on
-the bare domain to Netlify's load balancer, `75.2.60.5`, and a `www` CNAME to
-`merry-choux-fd50e1.netlify.app`. Netlify prefers an ALIAS record to
-`apex-loadbalancer.netlify.com` for the bare domain, but Combell's help pages
-only name ALIAS as an option and give no panel steps for it. The A record is
-Netlify's documented fallback. Netlify says either one ends at the same
-load-balancer IP, and with `www` as primary the bare domain only serves a
-redirect.
+and its DNS stays there. Five records point it at GitHub Pages: four A records
+on the bare domain, `185.199.108.153`, `185.199.109.153`, `185.199.110.153`
+and `185.199.111.153`, and a `www` CNAME to the repo owner's `github.io`
+address. A TXT record verifies the domain on the owner's GitHub account, so no
+other Pages site can claim it.
 
-**`www` is the primary domain and the bare domain redirects to it.** With
-external DNS, Netlify recommends a subdomain as primary: an A record resolves
-to a single load-balancer IP and misses the CDN's direct routing, while the
-CNAME does not. `site` in `astro.config.mjs` is therefore
-`https://www.margarines.org`. Swapping the primary in Netlify without changing
-`site` would make every canonical URL point at a redirect.
+**`www` is the primary domain and the bare domain redirects to it.** The
+Pages custom domain is `www.margarines.org`; GitHub then redirects the bare
+domain to it. `site` in `astro.config.mjs` is `https://www.margarines.org`, so
+changing the custom domain without changing `site` would make every canonical
+URL point at a redirect.
 
 ---
 
@@ -333,7 +331,7 @@ and splitting would mean two block types for one layout.
 ### Sync between `config.yml` and the content
 
 `public/admin/config.yml` is generated from `scripts/cms-config.mjs`, and
-`pnpm verify:cms` (in the build, and in the Netlify command) fails if either
+`pnpm verify:cms` (in `pnpm check`, which every deploy runs) fails if either
 the committed YAML is stale or the content contains a field the model cannot
 edit. That second check is the one that matters: Decap drops keys it does not
 know about when an editor saves a block, so an undeclared field means copy

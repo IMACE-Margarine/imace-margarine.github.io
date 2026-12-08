@@ -1,7 +1,8 @@
 # Margarine
 
 IMACE's margarine information site: a static Astro 7 and Tailwind 4 build whose
-content is JSON, edited by the client through Decap CMS and deployed on Netlify.
+content is JSON, edited by the client through Decap CMS and deployed on GitHub
+Pages.
 
 - **pnpm**, not npm.
 - **Verify with `pnpm check`**: build, `verify:cms`, `qa`. There are no tests.

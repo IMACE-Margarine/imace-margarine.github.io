@@ -59,7 +59,7 @@ are in [`decisions.md`](decisions.md); this is the house style they add up to.
 ## Verifying a change
 
 - **`pnpm check`** — the build (which validates every content file), then
-  `verify:cms` and `qa`. It is also the Netlify build command. There is no
+  `verify:cms` and `qa`. It is also what the deploy workflow runs. There is no
   test framework, by decision: the site has no application logic, and these
   gates check the real build output.
 - **For a refactor, compare the built site.** Copy `dist/` aside, rebuild, and

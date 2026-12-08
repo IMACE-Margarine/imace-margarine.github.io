@@ -15,8 +15,8 @@ import sharp from 'sharp';
 
    This is what the Netlify Image CDN did at request time before the move to
    GitHub Pages, which has no image service. The difference: copies are WebP
-   only, not AVIF, which costs a little in bytes and saves minutes of encoding
-   on every build.
+   only, not AVIF, which would be about a third smaller but takes some 18
+   times as long to encode (docs/decisions.md).
 --------------------------------------------------------------------------- */
 
 /** Widths offered for a photograph in a frame (half the screen at most) and

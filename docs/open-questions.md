@@ -13,7 +13,7 @@ remove it from here. The aim is an empty file on handover day.
 The CMS signs in through GitHub, so every editor needs a GitHub account with
 push access to `twlyp/imace-margarine` — not the email sign-in the requirements
 promised, because Netlify deprecated the service that provided it. Deviation 34
-in `decisions.md` has the detail. **This blocks the OAuth setup** (`docs/cms.md`,
+in `decisions.md` has the detail. **This blocks adding the editors** (`docs/cms.md`,
 Authentication), which should wait for the client's agreement.
 
 ### 2. Footer links and the copy this build wrote
@@ -118,17 +118,20 @@ Still to try: the block list and the Anchor-only field as they appear in the
 editor, adding and reordering blocks, an image upload, a PDF upload,
 `site.json`, a new glossary term, and a Heading 1 in a body field.
 
-### 9. Sign in on the live site
+### 9. Sign in and save for real
 
-Once the OAuth app exists (question 1), log in at `/admin/` on the deployed
-site and save one small edit end to end: commit, deploy, live.
+Once the Worker and the OAuth app exist, sign in at `localhost:4321/admin`
+without `decap-server` (`docs/cms.md`, "Signing in for real from the dev
+server") and save one small edit: commit, then a green run under Actions.
+Once the domain points at GitHub Pages, do it again at `/admin/` on the live
+site: commit, deploy, live.
 
 ---
 
 ## On handover day
 
-These are steps, not questions — `docs/cms.md` explains both.
+These are steps, not questions — `docs/cms.md` explains them.
 
 - `git tag handover && git push origin handover`: the restore point for the
   client's content.
-- Netlify's **Deploy failed** email, sent to the client's editors.
+- `http://localhost:4321` out of the Worker's `ALLOWED_ORIGINS`.

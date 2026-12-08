@@ -31,7 +31,7 @@ npx decap-server
 Then open **`http://localhost:4321/admin`**. (`astro dev` on its own serves
 files in `public/` only at their exact path; a small dev-server rewrite in
 `astro.config.mjs` gives `/admin` and `/admin/` the same page they get on
-Netlify.)
+GitHub Pages.)
 
 Changes land in `src/content/` as ordinary file edits — inspect them with
 `git diff`, and run `pnpm check` against them before trusting the model.
@@ -39,33 +39,74 @@ Changes land in `src/content/` as ordinary file edits — inspect them with
 This is the only way to exercise the admin without touching the live site, and
 it is how any change to `scripts/cms-config.mjs` should be checked.
 
+## Signing in for real from the dev server
+
+Without `npx decap-server` running, the admin at
+`http://localhost:4321/admin` uses the real backend: it signs in through
+GitHub and a save is a commit to `main` on GitHub, which deploys. That tests
+sign-in and the deploy without the live site, as long as
+`http://localhost:4321` is among the Worker's `ALLOWED_ORIGINS` (below).
+`git pull` afterwards: the commit was made on GitHub, not in the working copy.
+
 ## Authentication
 
-The backend is `github`, authenticated through Netlify's OAuth provider
-service. Decap's github backend defaults its auth endpoint to Netlify's, so
-nothing in the repo points at it.
+The backend is `github`. Signing in needs one step done by a server, swapping
+GitHub's one-time code for a token with the OAuth app's secret, and GitHub
+Pages runs no code, so a Cloudflare Worker does it: `cms-auth/worker.js`,
+on Cloudflare's free plan. Its address is `base_url` in
+`scripts/cms-config.mjs`.
 
-Setting it up is a one-off, off the repo:
+Setting it up is a one-off:
 
-1. Register a GitHub OAuth app (Settings → Developer Settings → OAuth Apps).
-   The **Authorization callback URL** (GitHub's form may label it **Redirect
-   URIs**) must be exactly `https://api.netlify.com/auth/done`, with no trailing
-   slash. Leave wildcard matching and device flow off; neither is needed. The
-   other fields can say anything.
-2. In Netlify, under **Project configuration → Security → OAuth**, install the
-   provider with that app's client ID and secret.
-3. Give each editor push access to `twlyp/imace-margarine`.
+1. **The Worker.** In Cloudflare, Workers & Pages → Create → Start with Hello
+   World. Name it (its address becomes `https://<name>.<account>.workers.dev`),
+   then Edit code, paste `cms-auth/worker.js`, and Deploy.
+2. **The OAuth app.** On GitHub, Settings → Developer settings → OAuth Apps →
+   New. The **Authorization callback URL** is the Worker's address followed by
+   `/callback`. The other fields can say anything. Generate a client secret.
+3. **The Worker's settings**, under Settings → Variables and secrets:
+   `GITHUB_CLIENT_ID` (text), `GITHUB_CLIENT_SECRET` (secret), and
+   `ALLOWED_ORIGINS`, the site's address, `https://www.margarines.org`. Add
+   `http://localhost:4321` to sign in from the dev server; take it out when
+   that is no longer needed. Only a CMS on one of these addresses receives a
+   token.
+4. **The CMS.** Set `base_url` in `scripts/cms-config.mjs` to the Worker's
+   address, with no trailing slash, then `pnpm cms:config` and commit.
+5. **The editors.** Each one needs a GitHub account, added under the repo's
+   Settings → Collaborators. They get push access, which is what a save needs,
+   and nothing else.
 
-**Every editor needs a GitHub account with push access.** This is a change from
-what the requirements promised, and the reason is that Netlify deprecated Git
-Gateway — the service that would have let editors use an email address and no
-GitHub account at all. Deviation 34 in `decisions.md` records it; the client's
-agreement is open question 1.
+**Every editor needs a GitHub account.** This is a change from what the
+requirements promised: Netlify deprecated Git Gateway, the service that would
+have let editors use an email address and no GitHub account at all.
+Deviation 34 in `decisions.md` records it; the client's agreement is open
+question 1.
+
+## Moving the site to another GitHub account
+
+The repo, the OAuth app and the Worker each belong to an account. To move the
+site, in this order:
+
+1. **The repo.** Settings → General → Transfer ownership. Then, on the new
+   owner, check Settings → Pages: source **GitHub Actions**, custom domain
+   `www.margarines.org`, and set them again if they did not carry over. Check
+   the collaborators too.
+2. **The DNS**, at Combell: the `www` CNAME becomes `<new owner>.github.io`.
+   The four A records on the bare domain stay as they are. Verify the domain
+   on the new account (Settings → Pages → Add a domain, one TXT record), so no
+   one else's Pages site can claim it.
+3. **The OAuth app.** On GitHub, the app's page → Transfer ownership. Its
+   client ID and secret do not change.
+4. **The Worker.** Create it again on the new owner's Cloudflare account
+   (Authentication, steps 1 and 3), change the OAuth app's callback URL to
+   the new address, and delete the old Worker.
+5. **The CMS.** In `scripts/cms-config.mjs`, `repo` becomes the new
+   `owner/name` and `base_url` the new Worker; `pnpm cms:config`, commit.
 
 ## What an editor cannot break
 
-The three gates in the build command (`pnpm check`, and the same line in
-`netlify.toml`) run on every save, so a bad edit fails the deploy rather than
+The three gates in `pnpm check` run on every save, in the deploy workflow
+(`.github/workflows/deploy.yml`), so a bad edit fails the deploy rather than
 shipping:
 
 - `verify:cms` — every field the content uses is still editable. This is the
@@ -158,13 +199,11 @@ afterwards, and if a gate fails it, the site keeps the previous version and
 nothing in the CMS says so. Every later edit then fails the same way until the
 cause is fixed.
 
-So at handover, send Netlify's failure email to the client, not to the
-developer: **Project configuration → Notifications → Emails and webhooks →
-Deploy notifications → Add notification → Email notification**, event
-**Deploy failed**, to the address of the client's editors (or a shared inbox
-of theirs). It goes to any address, not only to Netlify team members. Tell
-them what it means: their last edit is not live, and whoever looks after the
-site needs to see the deploy log.
+GitHub says so instead: when the workflow fails, it emails the person whose
+commit started it, which for a save in the CMS is the editor who made it.
+Nothing needs setting up; it is GitHub's default, under each person's
+Settings → Notifications → Actions. The email means their last edit is not
+live, and the log under the repo's **Actions** tab names the problem.
 
 Most of what an editor can do wrong cannot get that far — see
 [What an editor cannot break](#what-an-editor-cannot-break). What is left is
