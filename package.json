@@ -20,18 +20,18 @@
     "shot": "node scripts/shot.mjs"
   },
   "dependencies": {
-    "@astrojs/markdown-remark": "^7.3.4",
-    "@fontsource/inter": "^5.3.0",
-    "@fontsource/noto-serif": "^5.3.0",
-    "astro": "^7.4.2"
+    "@astrojs/markdown-remark": "^7.3.10",
+    "@fontsource/inter": "^5.3.1",
+    "@fontsource/noto-serif": "^5.3.1",
+    "astro": "^7.4.14"
   },
   "allowScripts": {
     "esbuild": true
   },
   "devDependencies": {
-    "@tailwindcss/vite": "^4.3.3",
+    "@tailwindcss/vite": "^4.3.5",
     "decap-cms": "3.17.1",
-    "playwright-core": "^1.64.1",
-    "tailwindcss": "^4.3.3"
+    "playwright-core": "^1.65.2",
+    "tailwindcss": "^4.3.5"
   }
 }
