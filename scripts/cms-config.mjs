@@ -442,24 +442,28 @@ export const config = {
 
   /* The requirements chose Netlify for its Git Gateway, which would have let
      editors sign in with an email address and never touch GitHub. Netlify has
-     since deprecated it — "new Git Gateway configurations are not recommended…
-     we will no longer fix bugs" — and this site would be a new one, so it goes
-     on the github backend instead, authenticated through Netlify's OAuth
-     provider service, which is supported.
+     since deprecated it, so this is the github backend: an editor needs a
+     GitHub account with push access to the repo below (deviation 34).
 
-     The cost lands on the client, and it is the one thing about this change
-     they have to agree to: an editor now needs a GitHub account with push
-     access to the repo below. See docs/decisions.md, deviation 34. */
+     Signing in goes through cms-auth/worker.js, a Cloudflare Worker, since
+     GitHub Pages runs no server (deviation 67). base_url is its address:
+     Decap opens <base_url>/auth in the sign-in popup, and accepts the token
+     only from that origin. `public_repo` is the narrowest scope that can
+     commit to a public repo; Decap's default, `repo`, would also give the
+     CMS every private repo the editor can reach. Moving the site to another
+     account changes repo and base_url (docs/cms.md). */
   backend: {
     name: 'github',
     repo: 'twlyp/imace-margarine',
     branch: 'main',
+    base_url: 'https://margarine-cms-auth.bonato-leo.workers.dev',
+    auth_scope: 'public_repo',
   },
 
   /* Lets `npx decap-server` stand in for the backend, so the model can be
-     opened and saved against the working copy without GitHub, without Netlify
-     and without a deploy. Ignored in production — Decap only looks for the
-     proxy on localhost. */
+     opened and saved against the working copy without GitHub and without a
+     deploy. Ignored in production — Decap only looks for the proxy on
+     localhost. */
   local_backend: true,
 
   media_folder: 'public/images',

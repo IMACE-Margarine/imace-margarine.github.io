@@ -4,6 +4,8 @@ backend:
   name: github
   repo: twlyp/imace-margarine
   branch: main
+  base_url: 'https://margarine-cms-auth.bonato-leo.workers.dev'
+  auth_scope: public_repo
 local_backend: true
 media_folder: public/images
 public_folder: '/images'
