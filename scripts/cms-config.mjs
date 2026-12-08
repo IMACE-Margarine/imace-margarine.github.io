@@ -37,6 +37,7 @@ const text = (name, label, extra = {}) => ({ label, name, widget: 'text', ...ext
 const md = (name, label, extra = {}) => ({ label, name, widget: 'markdown', ...extra });
 const bool = (name, label, extra = {}) => ({ label, name, widget: 'boolean', ...extra });
 const image = (name, label, extra = {}) => ({ label, name, widget: 'image', ...extra });
+const file = (name, label, extra = {}) => ({ label, name, widget: 'file', ...extra });
 const select = (name, label, options, extra = {}) => ({
   label, name, widget: 'select', options, ...extra,
 });
@@ -383,6 +384,24 @@ const SITE = {
           list('legal', 'Legal links', [str('label', 'Label'), str('href', 'URL')], {
             summary: '{{fields.label}}',
           }),
+          object('factsheets', 'Factsheets', [
+            text('intro', 'Line above the links'),
+            str('meta', 'File type and size', { hint: 'Shown after each link. Use {size} for the file size in MB; it is read from the file.' }),
+            list('files', 'Files', [
+              str('label', 'Link text'),
+              /* Its own folder, so PDFs do not land among the photographs.
+                 Decap converts only image uploads (media_processing checks the
+                 MIME type), so a PDF is committed as uploaded. No URL entry:
+                 the build checks the file exists, which it cannot for a link
+                 elsewhere. */
+              file('href', 'PDF', {
+                media_folder: '/public/files',
+                public_folder: '/files',
+                choose_url: false,
+                hint: 'To replace a guide, upload the new PDF here. The file name is what a reader’s download is saved as.',
+              }),
+            ], { summary: '{{fields.label}}' }),
+          ]),
           str('copyright', 'Copyright', { hint: 'Use {year} for the current year.' }),
         ]),
       ],

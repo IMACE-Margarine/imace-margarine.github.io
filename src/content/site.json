@@ -44,6 +44,20 @@
         "href": "https://www.imace.org/"
       }
     ],
+    "factsheets": {
+      "intro": "Download our factsheets for all the information you need on margarine",
+      "meta": "PDF, {size} MB",
+      "files": [
+        {
+          "label": "Your Guide to Margarine",
+          "href": "/files/YourGuide_Broad_Interactive.pdf"
+        },
+        {
+          "label": "Your Guide to Margarine as a Food Professional",
+          "href": "/files/YourGuide_Professional_Interactive.pdf"
+        }
+      ]
+    },
     "copyright": "© {year} IMACE"
   }
 }

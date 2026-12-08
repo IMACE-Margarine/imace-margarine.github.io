@@ -812,6 +812,32 @@ collections:
                     name: href
                     widget: string
                 summary: '{{fields.label}}'
+              - label: Factsheets
+                name: factsheets
+                widget: object
+                fields:
+                  - label: Line above the links
+                    name: intro
+                    widget: text
+                  - label: File type and size
+                    name: meta
+                    widget: string
+                    hint: 'Shown after each link. Use {size} for the file size in MB; it is read from the file.'
+                  - label: Files
+                    name: files
+                    widget: list
+                    fields:
+                      - label: Link text
+                        name: label
+                        widget: string
+                      - label: PDF
+                        name: href
+                        widget: file
+                        media_folder: '/public/files'
+                        public_folder: '/files'
+                        choose_url: false
+                        hint: 'To replace a guide, upload the new PDF here. The file name is what a reader’s download is saved as.'
+                    summary: '{{fields.label}}'
               - label: Copyright
                 name: copyright
                 widget: string

@@ -9,7 +9,12 @@
    It also carries the site's only always-visible list of pages. The nav is
    behind a toggle, so without this there is nowhere a reader can see the shape
    of the site at a glance. That list is derived from the pages collection, like
-   the nav's. */
+   the nav's.
+
+   The factsheets are one link per PDF under a single line: one link cannot
+   download two files without script, and browsers stop a page that tries. */
+import { statSync } from 'node:fs';
+import { join } from 'node:path';
 import { pageLinks } from '../lib/collections';
 import { site } from '../lib/site';
 import { BAND_X } from '../lib/layout';
@@ -19,6 +24,16 @@ const links = await pageLinks();
 /* Frozen at build time. The pattern lives in site.json so the whole string
    stays translatable rather than being assembled in the template. */
 const copyright = site.footer.copyright.replace('{year}', String(new Date().getFullYear()));
+
+/* Sizes are read from the files, so replacing a PDF cannot leave a stale
+   figure behind. site.ts has already checked that each one exists. */
+const factsheets = site.footer.factsheets.files.map((sheet) => ({
+  ...sheet,
+  meta: site.footer.factsheets.meta.replace(
+    '{size}',
+    (statSync(join(process.cwd(), 'public', sheet.href)).size / 1e6).toFixed(1)
+  ),
+}));
 ---
 
 <footer class:list={[BAND_X, 'border-t border-ecru/15 bg-verdigris-ink pt-12 pb-10 text-ecru']}>
@@ -26,6 +41,22 @@ const copyright = site.footer.copyright.replace('{year}', String(new Date().getF
     <div class="flex flex-col gap-3 md:max-w-80">
       <span class="text-eyebrow uppercase">{site.footer.identity}</span>
       <p class="text-note text-ecru/70">{site.footer.blurb}</p>
+      <p class="mt-3 text-note text-ecru/70">{site.footer.factsheets.intro}</p>
+      <ul class="flex flex-col gap-2">
+        {
+          factsheets.map((sheet) => (
+            <li>
+              <a
+                href={sheet.href}
+                download
+                class="text-note text-ecru/80 underline-offset-2 hover:text-ecru hover:underline"
+              >
+                {sheet.label} <span class="text-ecru/60">({sheet.meta})</span>
+              </a>
+            </li>
+          ))
+        }
+      </ul>
     </div>
 
     <nav class="flex flex-col gap-3" aria-label={site.footer.pagesHeading}>
