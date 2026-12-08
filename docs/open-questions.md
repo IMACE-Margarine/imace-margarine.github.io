@@ -8,12 +8,7 @@ remove it from here. The aim is an empty file on handover day.
 
 ## For the client
 
-### 1. The production domain
-
-`astro.config.mjs` still has a placeholder `site: 'https://margarine.imace.org'`.
-It feeds every canonical URL and the absolute links in `/llms.txt`.
-
-### 2. Editors need GitHub accounts
+### 1. Editors need GitHub accounts
 
 The CMS signs in through GitHub, so every editor needs a GitHub account with
 push access to `twlyp/imace-margarine` — not the email sign-in the requirements
@@ -21,7 +16,7 @@ promised, because Netlify deprecated the service that provided it. Deviation 34
 in `decisions.md` has the detail. **This blocks the OAuth setup** (`docs/cms.md`,
 Authentication), which should wait for the client's agreement.
 
-### 3. Footer links and the copy this build wrote
+### 2. Footer links and the copy this build wrote
 
 Both legal links point at the imace.org home page; the client agreed to link
 their existing legal pages, but the actual URLs are still needed.
@@ -51,62 +46,55 @@ client's, from the wireframe.
 
 ## For the designer
 
-### 4. The pull-quote's weight
-
-The pull-quote is set in Noto Serif 400, following the export's preview rather
-than the 700/900 that `components.md` specifies. See
-[the discrepancy note](decisions.md#noto-serif-weight-400--followed-preview-not-componentsmd).
-
-### 5. `/mythbusters` is a long run of prose
-
-Eighteen questions, each answered in full, make for twenty-odd text bands in a
-row. Sharing a background now groups each question with its answer
-(deviation 38), but the page is still a wall of reading. The export solved it
-by cutting each answer to a one-line summary; whether to do that is now the
-client's call on their own copy. The alternative is a design one: a component
-that holds a question and its full answer, such as a disclosure list with the
-answers open by default, so nothing is hidden from a reader without JavaScript
-or from a search engine.
-
-The October 2026 preview round showed the designer one version of this, an
-index of the questions with each answer laid out as a numbered entry (idea 8,
-deviation 47). It was not adopted, and the designer's feedback did not say
-why, so the question stays open.
-
-### 6. The sterols answer on `/mythbusters` still cites "(IMACE, 2026)"
+### 3. The sterols answer on `/mythbusters` still cites "(IMACE, 2026)"
 
 This round removed IMACE sources everywhere else ("Remove IMACE source",
 "Remove all other sources"). The source line under "Are plant-sterol enriched
 margarines bad for you?" was not marked and still begins "'Margarine, NOVA and
 the Butter Comparison' (IMACE, 2026)". Should it go too?
 
-### 7. "See Pillar 3 (Everyday Healthy)"
+### 4. "See Pillar 3 (Everyday Healthy)"
 
 The "Does margarine really lower cholesterol?" callout on `/mythbusters` points
 readers to "Pillar 3 (Everyday Healthy)", a name the site does not use. The
 section is "Everyday healthy" on `/benefits`. Should it read differently, or
 link there?
 
-### 8. "Mythbusters" or "myth busters"
+### 5. "Mythbusters" or "myth busters"
 
 The nav and the Home card say "Margarine mythbusters"; the page's own headline
 now says "Margarine myth busters", as the designer wrote it. Which one?
 
-### 9. The asterisk in the comparison table
+### 6. The asterisk in the comparison table
 
 The butter trans fat cell now ends in "*", but the footnote under the table
 (Murray Skeaff) does not start with one. Should it?
 
-### 10. The same photograph twice
+### 7. The footer was never designed
 
-The new Home photograph (hands spreading margarine on bread) is the one already
-beside "Let's talk about taste" on `/benefits`. Intended?
+The design export has no footer; this build added one (deviation 3). Its
+wording is the client's question (question 2), but its look — layout, tone,
+type — has never been shown to the designer as something to approve. Does it
+pass?
+
+### 8. A picture for shared links
+
+No page sets `og:image`, so a link to the site posted on LinkedIn, WhatsApp
+or Slack shows no preview picture. Can the designer supply one image at
+1200×630, used on every page?
+
+### 9. A 404 page
+
+There is none, so a broken link lands on Netlify's generic error page. The
+proposal is to build one from the Glossary hero (a flat band, one line of copy,
+a link home), with the wording seeded and editable like the footer's. Is that
+acceptable without a mock-up?
 
 ---
 
 ## Before launch
 
-### 11. Test the CMS in a browser
+### 10. Test the CMS in a browser
 
 Nothing about Decap has been clicked through yet — the model is checked by
 `pnpm verify:cms`, but only against the files, not against Decap itself. Run
@@ -143,14 +131,14 @@ glossary term, and a Heading 1 in a body field.
 Glossary page under Pages (its heading and intro). Renaming the collection to
 "Glossary terms" would stop an editor confusing the two.
 
-### 12. Image transformations on the Netlify plan
+### 11. Image transformations on the Netlify plan
 
 Photographs are resized by the Netlify Image CDN, which is metered: about 200
 unique transformations today (46 photographs). Check that the plan covers it.
 
-### 13. Sign in on the live site
+### 12. Sign in on the live site
 
-Once the OAuth app exists (question 2), log in at `/admin/` on the deployed
+Once the OAuth app exists (question 1), log in at `/admin/` on the deployed
 site and save one small edit end to end: commit, deploy, live.
 
 ---

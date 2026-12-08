@@ -96,7 +96,8 @@ Rendering a 26px pull-quote at 700 instead would be visibly heavier than the
 mockup. Read the token line as a summary rather than a per-component contract
 and loaded **400/700/900**. Flagging because it contradicts the stated spec.
 
-**Still open** — the designer has not confirmed it; see `open-questions.md`.
+**Kept at 400.** Taken off the open questions by the project owner in
+November 2026 without being put to the designer.
 
 ---
 
@@ -231,6 +232,25 @@ use, so every hover effect on the site was invisible on it. `global.css`
 redefines the `hover` variant as plain `:hover`, as Tailwind 3 had it: a
 hover state left behind by a tap is the lesser problem. Do not restore the
 default.
+
+### The production domain is `www.margarines.org`
+
+The client chose margarines.org (December 2026). It is registered at Combell
+and its DNS stays there; only two records point it at Netlify: an A record on
+the bare domain to Netlify's load balancer, `75.2.60.5`, and a `www` CNAME to
+`merry-choux-fd50e1.netlify.app`. Netlify prefers an ALIAS record to
+`apex-loadbalancer.netlify.com` for the bare domain, but Combell's help pages
+only name ALIAS as an option and give no panel steps for it. The A record is
+Netlify's documented fallback. Netlify says either one ends at the same
+load-balancer IP, and with `www` as primary the bare domain only serves a
+redirect.
+
+**`www` is the primary domain and the bare domain redirects to it.** With
+external DNS, Netlify recommends a subdomain as primary: an A record resolves
+to a single load-balancer IP and misses the CDN's direct routing, while the
+CNAME does not. `site` in `astro.config.mjs` is therefore
+`https://www.margarines.org`. Swapping the primary in Netlify without changing
+`site` would make every canonical URL point at a redirect.
 
 ---
 

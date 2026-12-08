@@ -60,7 +60,7 @@ Setting it up is a one-off, off the repo:
 what the requirements promised, and the reason is that Netlify deprecated Git
 Gateway — the service that would have let editors use an email address and no
 GitHub account at all. Deviation 34 in `decisions.md` records it; the client's
-agreement is open question 2.
+agreement is open question 1.
 
 ## What an editor cannot break
 
