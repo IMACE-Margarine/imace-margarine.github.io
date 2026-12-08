@@ -348,6 +348,14 @@ const SITE = {
       label: 'Site chrome',
       file: 'src/content/site.json',
       fields: [
+        object('meta', 'Page titles', [
+          str('title', 'Title pattern', {
+            hint: 'The title in the browser tab and in search results. Use {page} for the page’s own title.',
+          }),
+          str('homeTitle', 'Home page title', {
+            hint: 'Used for the home page instead of the pattern, since “Home” says nothing in a search result.',
+          }),
+        ]),
         object('nav', 'Navigation', [
           str('openLabel', 'Open menu label'),
           str('closeLabel', 'Close menu label'),

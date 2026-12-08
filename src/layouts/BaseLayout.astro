@@ -6,11 +6,13 @@ import { site } from '../lib/site';
 import '../styles/global.css';
 
 interface Props {
-  title: string;
+  /** The page's own title. Omitted on the home page, which has its own. */
+  title?: string;
   description?: string;
 }
 
 const { title, description } = Astro.props;
+const documentTitle = title ? site.meta.title.replace('{page}', title) : site.meta.homeTitle;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 ---
 
@@ -25,7 +27,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
     <link rel="canonical" href={canonical} />
     <meta name="generator" content={Astro.generator} />
 
-    <title>{title}</title>
+    <title>{documentTitle}</title>
     {description && <meta name="description" content={description} />}
 
     {/* Preload only the faces that render above the fold on every page (the

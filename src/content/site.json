@@ -1,4 +1,8 @@
 {
+  "meta": {
+    "title": "{page} — Margarine",
+    "homeTitle": "Margarine — an IMACE site"
+  },
   "nav": {
     "openLabel": "Open site menu",
     "closeLabel": "Close menu",

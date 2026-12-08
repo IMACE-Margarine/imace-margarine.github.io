@@ -707,6 +707,18 @@ collections:
         label: Site chrome
         file: src/content/site.json
         fields:
+          - label: Page titles
+            name: meta
+            widget: object
+            fields:
+              - label: Title pattern
+                name: title
+                widget: string
+                hint: 'The title in the browser tab and in search results. Use {page} for the page’s own title.'
+              - label: Home page title
+                name: homeTitle
+                widget: string
+                hint: 'Used for the home page instead of the pattern, since “Home” says nothing in a search result.'
           - label: Navigation
             name: nav
             widget: object

@@ -27,6 +27,13 @@ const linkSchema = z.object({
 });
 
 const siteSchema = z.object({
+  /* The browser-tab title, which is also the headline of a search result.
+     "{page}" is the page's own title. Home is called "Home" in the nav, which
+     says nothing in a tab or a search result, so it has a title of its own. */
+  meta: z.object({
+    title: z.string(),
+    homeTitle: z.string(),
+  }),
   nav: z.object({
     openLabel: z.string(),
     closeLabel: z.string(),
