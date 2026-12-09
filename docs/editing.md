@@ -50,7 +50,7 @@ list.
 | --- | --- |
 | **Hero** | The page's opening: headline, a few lines, a full-screen photograph. Every page starts with one. Further down a page, a Hero opens a large part of it, as "Margarine in professional kitchens" does on `/professionals` |
 | **Prose** | Reading copy. As a *section*, plain paragraphs; as a *callout*, a fact set apart from them ("Did you know?") on a strong colour |
-| **MediaText** | Text beside a photograph, a timeline, or both |
+| **MediaText** | Text beside a photograph, a timeline, or both. With neither, the text is shown on its own |
 | **BoxGrid** | Up to four boxes. One to three are stacked; four make a square |
 | **Carousel** | A row of cards that scrolls sideways, for any longer list. Long cards are shown fewer and wider |
 | **Quote** | A pull quote and who said it |
@@ -69,7 +69,10 @@ that matter most:
 - **The oversized headline is for one word**, as on Home. A longer headline
   breaks across lines word by word.
 - **A PullStat marks its figures with two asterisks** on each side:
-  `reduce LDL cholesterol by **7 to 12%**`.
+  `reduce LDL cholesterol by **7 to 12%**`. The CMS will not save it without
+  one.
+- **A Photo block needs its photograph.** The CMS will not save it without
+  one.
 - **Any block can have an Anchor**, which makes it the target of a link
   (`/benefits#anchor`). Set it once: changing it breaks the links that use it.
 
@@ -133,9 +136,10 @@ which has no photograph, uses Home's.
 **To take one out**, clear the block's *Photograph*.
 
 **Do not delete photographs from the media library.** The CMS does not check
-whether a page still uses one, and the next save fails until that block has a
-new photograph. A photograph nobody uses costs nothing, so there is no need to
-tidy them away.
+whether a page still uses one. If one is deleted, the block is shown without
+its picture (a Photo block is left out of the page altogether) until you
+upload another and pick it. A photograph nobody uses costs nothing, so there
+is no need to tidy them away.
 
 A carousel's **Card photographs** setting puts its cards' photographs at the
 foot of each card or behind its text. Behind the text, check every card is
@@ -160,7 +164,8 @@ Terms appear in alphabetical order. A new term needs:
 The two guides linked in the footer are under **Site chrome → Footer →
 Factsheets**. To replace one, upload the new PDF there. The file's name is what
 a visitor's download is saved as, so name it before uploading. The size shown
-beside the link is read from the file.
+beside the link is read from the file. If a guide's PDF is deleted from the
+media library, its link is left out of the footer until you upload it again.
 
 ## Titles and descriptions
 
@@ -184,15 +189,18 @@ checked, and only a site that passes replaces the live one. If yours does not:
 Until it is fixed, every later save fails the same way, so fix it before
 making more edits. The save that fixes it publishes every edit made since.
 
+Two rules can stop a save going live:
+
 | The log says | What to do |
 | --- | --- |
 | A photograph needs alt text | Fill in the block's *Alt text* |
-| Photograph /images/… is not in public/images | A photograph still in use was deleted. Upload one in that block, or clear its *Photograph* |
-| Footer → Factsheets: this file is not in public/files | Upload the factsheet again |
-| A PullStat needs at least one figure | Put two asterisks on each side of a figure |
-| MediaText needs a photograph, timelineItems, or both | Give the block a photograph or a timeline |
-| A Photo block needs a photograph | Give the block a photograph, or delete it |
 | A page starts with a Hero | Move the Hero back to the top of the page |
+
+Mistakes that used to stop a save are no longer errors. The CMS refuses a
+PullStat without a figure and a Photo block without a photograph before it
+saves. A MediaText with neither photograph nor timeline, a photograph deleted
+while a block still uses it, and a deleted factsheet all build: what is missing
+is simply left out.
 
 If the log says something else, send its link to whoever looks after the
 site's code.

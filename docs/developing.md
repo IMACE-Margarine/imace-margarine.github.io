@@ -89,8 +89,10 @@ Decap shapes the model in three ways:
   required depending on another. So variants that share no fields are
   separate block types (`StatsTable` and `StatsTiles`; `PullStat`), and rules
   across fields are Zod refinements whose message names the field (alt text
-  once a photograph is set; a `MediaText` needs a photograph or a timeline).
-  The CMS hint says what the build will enforce.
+  once a photograph is set). The CMS hint says what the build will enforce.
+  Prefer a rule Decap can check on one field, which stops the save with a
+  message, such as `required` or a `pattern` (the `PullStat` figure, the
+  `Photo` photograph).
 - **It refuses to load a config with an empty `fields` or `types` list.** The
   whole admin fails with "Error loading the CMS configuration". `GlossaryList`
   has no settings, so it declares no `props` at all, and `verify:cms` fails
@@ -180,7 +182,15 @@ reshaping every block schema and Decap's media paths.
   is a content edit.
 - **Rules the CMS cannot express go in the Zod schema**, with a message that
   names the field, because that message is what an editor's failed deploy
-  shows. Better still, make the mistake impossible, as with heading levels.
+  shows. Better still, make the mistake impossible, as with heading levels,
+  or build what is there and leave out what is missing.
+- **Content that points at a deleted file is built without it.** The CMS
+  cannot tell an editor that a photograph or PDF is still in use. The `photo`
+  schema drops a `photoSrc` whose file is gone, a `Photo` block left with
+  neither photograph nor direction is dropped from the page, and the footer
+  leaves out a missing factsheet (`src/lib/public-files.ts`). Astro's content
+  cache hides this locally: delete `node_modules/.astro/data-store.json` to
+  see it.
 - **The checks must never block a legitimate edit.** A rule that only some
   content should follow, such as sentence-case headings, goes in a CMS hint,
   not in a check.
