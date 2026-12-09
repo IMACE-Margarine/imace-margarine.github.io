@@ -12,7 +12,6 @@
     "preview": "astro preview",
     "astro": "astro",
     "check": "pnpm build && pnpm verify:cms && pnpm qa",
-    "photo": "node scripts/prepare-photo.mjs",
     "cms:bundle": "node scripts/cms-bundle.mjs",
     "cms:config": "node scripts/cms-config.mjs",
     "verify:cms": "node scripts/verify-cms.mjs",

@@ -28,7 +28,7 @@ import { SHARE } from '../src/lib/photos.ts';
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const cache = join(root, 'node_modules/.cache/photo-variants');
 
-/* Same quality as `pnpm photo` and the CMS upload. */
+/* Same quality as the CMS upload. */
 const WEBP_QUALITY = 80;
 const JPEG_QUALITY = 82;
 

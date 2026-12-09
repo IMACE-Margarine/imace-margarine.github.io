@@ -24,7 +24,6 @@ pnpm dev          # http://localhost:4321
 | `pnpm verify:cms` | Fails if the content uses a field the CMS cannot edit, or `config.yml` is stale |
 | `pnpm qa` | Audits `dist/`: headings, accessible names, colour contrast, hardcoded strings |
 | `pnpm cms:config` | Regenerates `public/admin/config.yml` from `scripts/cms-config.mjs` |
-| `pnpm photo <file> <name> [--hero]` | Converts a photograph into `public/images/`, for one committed by hand |
 
 ## How it fits together
 
@@ -140,10 +139,6 @@ times as long to encode; since the cache means only new photographs pay that,
 it remains an option. `astro:assets` would make the same copies, but only for
 images declared through the `image()` schema helper, which would mean
 reshaping every block schema and Decap's media paths.
-
-`pnpm photo` is for a photograph committed by hand. It caps the long edge at
-2560px and takes `--hero` for a higher quality, which shows less banding in a
-large sky.
 
 ## Conventions
 

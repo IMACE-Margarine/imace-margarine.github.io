@@ -5,9 +5,8 @@ import sharp from 'sharp';
 /* ---------------------------------------------------------------------------
    Photographs at the sizes a page asks for, made by the build.
 
-   A photograph is committed as one full-size file (2560px at most through
-   `pnpm photo`, whatever was uploaded through the CMS), so without this a
-   phone would download all of it. A page asks for smaller copies by
+   A photograph is committed as one full-size file, at whatever size it was
+   uploaded, so without this a phone would download all of it. A page asks for smaller copies by
    URL — /images/w640/<file> — and for its share picture as
    /images/share/<file>.jpg; after the build, scripts/photo-variants.mjs reads
    the built pages for those URLs and writes exactly those files. Nothing is
