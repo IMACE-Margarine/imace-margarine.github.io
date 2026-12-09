@@ -80,8 +80,7 @@ Setting it up is a one-off:
 **Every editor needs a GitHub account.** This is a change from what the
 requirements promised: Netlify deprecated Git Gateway, the service that would
 have let editors use an email address and no GitHub account at all.
-Deviation 34 in `decisions.md` records it; the client's agreement is open
-question 1.
+Deviation 34 in `decisions.md` records it, and the client agreed to it.
 
 ## Who owns what
 
