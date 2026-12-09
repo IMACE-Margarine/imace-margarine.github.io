@@ -93,7 +93,7 @@ const PHOTO = [
   }),
   image('photoSrc', 'Photograph', {
     ...optional,
-    hint: 'Replaces the placeholder. Uploads are converted and resized on the way in.',
+    hint: 'Replaces the placeholder. Upload any size of photograph; the site makes the smaller copies. Do not delete a photograph from the media library while a block still uses it: the next deploy fails until it is replaced.',
   }),
   str('photoAlt', 'Alt text', {
     ...optional,
