@@ -207,6 +207,7 @@
       }
     },
     {
+      "anchor": "plant-sterols-and-stanols",
       "component": "Prose",
       "props": {
         "variant": "section",
