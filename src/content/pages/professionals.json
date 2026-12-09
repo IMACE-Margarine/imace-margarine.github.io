@@ -254,7 +254,7 @@
       "component": "CTANext",
       "props": {
         "sub": "Next page",
-        "label": "Margarine mythbusters",
+        "label": "Margarine myth busters",
         "href": "/mythbusters"
       }
     }
