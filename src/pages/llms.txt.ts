@@ -15,8 +15,7 @@ import { site } from '../lib/site';
    /glossary#slug anchor, and a definition is short enough to be its own note.
 
    Not generated: /llms-full.txt, the optional companion holding every page's
-   complete text. The requirements ask for llms.txt specifically, and the full
-   copy is already on seven crawlable pages.
+   complete text: the full copy is already on seven crawlable pages.
 --------------------------------------------------------------------------- */
 
 /** First sentence, with the markdown a link or emphasis leaves behind removed. */

@@ -11,7 +11,7 @@
  * Why a copy rather than a <script> pointing at a CDN: the fonts in
  * astro.config.mjs are read out of node_modules for the same reason. A build
  * that reaches the network is a build that can change without the repo
- * changing, and here it would also put the client's editing session behind
+ * changing, and here it would also put the editors' session behind
  * somebody else's uptime. The version lives in package.json and moves when we
  * move it.
  *

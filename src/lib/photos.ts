@@ -13,10 +13,10 @@ import sharp from 'sharp';
    the built pages for those URLs and writes exactly those files. Nothing is
    listed twice: the URL a page uses is the order for the file.
 
-   This is what the Netlify Image CDN did at request time before the move to
-   GitHub Pages, which has no image service. The difference: copies are WebP
+   GitHub Pages has no image service, so the build does it. Copies are WebP
    only, not AVIF, which would be about a third smaller but takes some 18
-   times as long to encode (docs/decisions.md).
+   times as long to encode (116 s against 6 s for 36 copies); the cache means
+   only a new photograph would pay that, so it remains an option.
 --------------------------------------------------------------------------- */
 
 /** Widths offered for a photograph in a frame (half the screen at most) and

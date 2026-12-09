@@ -1,16 +1,14 @@
 ---
 /* 6. Carousel — a scroll-snap row of cards, 1/2/3/4-up across the breakpoints,
-   or 1/1/2/3-up when its cards are long (deviation 55).
+   or 1/1/2/3-up when its cards are long.
 
-   The arrows step one card at a time rather than the export's ~90% of track
-   width (deviation 4). Stepping to the adjacent snap point always lands on a
-   card boundary, needs no knowledge of how many cards are visible, and cannot
+   The arrows step one card at a time rather than a screenful. Stepping to the
+   adjacent snap point always lands on a card boundary, needs no knowledge of how many cards are visible, and cannot
    overshoot the last one.
 
    A card may carry a photograph, in one of two ways chosen for the whole
    carousel: `bottom` puts it at the foot of a light card, `background` makes it
-   the card's ground with the text over it. Both exist so the designer can see
-   them side by side and choose. Text over a photograph cannot be checked by
+   the card's ground with the text over it. Text over a photograph cannot be checked by
    `pnpm qa`, so a background card carries a heavy scrim and wants an eye on
    each real photograph.
 
@@ -67,8 +65,9 @@ const n = items.length;
 
 /* A long list's cards run to two paragraphs and more, and at four across they
    would be a narrow column half a screen tall. So a carousel with any card
-   past the cutoff deviation 37 set for a short item shows fewer, wider cards:
-   one across below `lg`, two at `lg`, three at `wide` (deviation 55). */
+   longer than 330 characters shows fewer, wider cards: one across below
+   `lg`, two at `lg`, three at `wide`. 330 is about where a card at four
+   across grows past half a screen tall. */
 const LONG_CARD = 330;
 const long = items.some((item) => item.body.length > LONG_CARD);
 const across = long ? { sm: 1, lg: 2, wide: 3 } : { sm: 2, lg: 3, wide: 4 };

@@ -69,8 +69,8 @@ const dot = tone === 'dandelion' || tone === 'citrus' ? 'bg-verdigris-ink' : 'bg
           <ol class="flex flex-col gap-4 border-l-2 border-current/20 pl-6.5">
             {timelineItems.map((item) => (
               <li>
-                {/* verdigris, not the export's gold-deep, which reads 2.01:1
-                    on a pale band; dandelion where the band is dark. */}
+                {/* verdigris, not gold-deep, which reads 2.01:1 on a pale
+                    band; dandelion where the band is dark. */}
                 <div class:list={['relative font-serif text-[18px]/none font-bold', year]}>
                   {/* Centred on the rail: the rail is the list's 2px left
                       border, so its middle is 1px in; the year starts 26px past

@@ -2,9 +2,9 @@
 /* Renders a markdown content field.
 
    Body copy is markdown so it can carry links — notably to /glossary#<slug>,
-   which is how the glossary is cross-referenced from other pages. The export
-   achieved its paragraph breaks with `white-space: pre-line`, which cannot
-   produce a link.
+   which is how the glossary is cross-referenced from other pages. Plain text
+   with `white-space: pre-line` would keep the paragraph breaks but could not
+   carry a link.
 
    Typography is applied with child variants rather than @tailwindcss/typography,
    whose own scale would fight the design tokens. Size and colour are inherited
@@ -36,7 +36,7 @@ const html = nestHeadings(await renderMarkdown(content), under);
     '[&_ul]:list-disc [&_ul]:space-y-1 [&_ul]:pl-5',
     '[&_ol]:list-decimal [&_ol]:space-y-1 [&_ol]:pl-5',
     '[&_strong]:font-semibold [&_em]:italic',
-    /* Sub-headings inside body copy. These are the client's own bold lead-ins
+    /* Sub-headings inside body copy. These are the copy's own bold lead-ins
        — "1. Hydrogenation", "For website visitors:" — set as a heading where
        the sentence after them starts afresh. One look at every level: the
        level is the copy's structure (see nestHeadings), not its emphasis.

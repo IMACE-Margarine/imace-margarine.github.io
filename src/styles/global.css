@@ -6,15 +6,15 @@
 /* Hover styles on :hover alone, as in Tailwind 3. Tailwind 4 wraps them in
    (hover: hover) so a tapped button does not stay lit on a phone, but a
    touchscreen laptop can report that nothing hovers, not even
-   (any-hover: hover), with a mouse in hand. See docs/decisions.md.
+   (any-hover: hover), with a mouse in hand, and every hover effect vanishes.
+   A hover state left behind by a tap is the lesser problem.
    group-hover and peer-hover are built from this variant and follow it. */
 @custom-variant hover (&:hover);
 
 /* ===========================================================================
    Design tokens — the single source of truth for the whole site.
 
-   Transcribed from the design export, which is not in this repository, and
-   expressed as Tailwind v4 theme variables, so every token is reachable as a
+   Expressed as Tailwind v4 theme variables, so every token is reachable as a
    utility class and the project needs no hand-written CSS rules.
 
    Each --text-* token carries its size, line-height, weight and (where the
@@ -30,8 +30,9 @@
   --font-serif: var(--font-noto-serif);
 
   /* -------------------------------------------------------------------------
-     Palette — verbatim from tokens.css, less `shadow`: no text on it passes
-     WCAG AA, so nothing uses it (docs/decisions.md, "Contrast").
+     Palette. The brand's `shadow` is left out: no text on it passes WCAG AA
+     (ecru reaches 2.98:1, paper 3.73:1). If it returns, it is for large type
+     or decoration only.
      The hairline border (--line, verdigris-ink at 14%) is written as
      border-verdigris-ink/14 at the call site, so it stays visibly derived.
      ------------------------------------------------------------------------- */
@@ -39,7 +40,7 @@
   --color-verdigris-ink: #2c331d; /* body text, dark backgrounds */
   --color-dandelion: #ffd95e;     /* accent — the "mark" colour */
   --color-citrus: #f5bc2f;        /* a saturated yellow ground, after the brand
-                                     guide's "Sun-kissed Citrus" (deviation 54) */
+                                     guide's "Sun-kissed Citrus" */
   --color-gold-deep: #e8ab2e;     /* derived accent, highlights */
   --color-ecru: #f0eadc;          /* secondary bg, light text on dark */
   --color-sage-tint: #eef1e2;     /* derived bg */
@@ -48,7 +49,7 @@
   /* -------------------------------------------------------------------------
      Breakpoints.
      The design uses 640 / 1024 / 1440 for the carousel's 1/2/3/4-up steps
-     (1/1/2/3 for long cards, deviation 55) and
+     (1/1/2/3 for long cards) and
      760 for the BoxGrid single-column reflow. 640 and 1024 are already
      Tailwind's `sm` and `lg` exactly. 1440 is added as `wide` — named rather
      than numbered, because calling it `3xl` would sort it below the default
@@ -69,30 +70,16 @@
      and (where the design has one) letter-spacing, so `text-eyebrow` sets all
      four at once.
 
-     The export has 34 type declarations; they reduce to these 11 tokens plus a
-     handful of genuinely one-off values written at their single call site.
-     Declarations are merged only where the size differs by =<1px at matching
-     line-height and weight — imperceptible at these sizes. Anything larger is
-     a design change and is left alone.
-
-     Merged here:
-       11px 600, tracking .08/.14/.18em, + th 12px/700  -> --text-micro
-       13px 600, tracking .16/.22em,     + .attr 14px   -> --text-eyebrow
-       18px/1.3 700 + .car-card h3 19px/1.3 700         -> --text-card
-       17px/1.7 + .bg-intro /1.65 + .mt-body 16px/1.7   -> --text-body
-       14.5px /1.55, /1.6, /1.5                         -> --text-note
-
-     Left inline at their one call site (see each component):
-       .mark-lg 72px · .tile .val 44px · .choicepanel h3 24px
-       .q 22px · .tyear 20px
-       th,td 15px/1.5 · .pill 15px/1 600
-       .footline 13px/1.5 500 · .choicepanel p 15.5px/1.7
+     The site's type is these 11 tokens plus a handful of genuinely one-off
+     values written at their single call site. Sizes within 1px of each other
+     at the same line-height and weight share a token; anything further apart
+     is a design change and gets its own.
      ------------------------------------------------------------------------- */
   --text-*: initial;
 
   /* Display — Noto Serif ................................................... */
 
-  /* .hero h1 */
+  /* The page headline in a Hero */
   --text-hero: clamp(40px, 6vw, 84px);
   --text-hero--line-height: 1.02;
   --text-hero--font-weight: 900;
@@ -102,63 +89,63 @@
   --text-h2--line-height: 1.2;
   --text-h2--font-weight: 900;
 
-  /* blockquote — note weight 400, see docs/decisions.md. The export's 26px/1.5
-     at desktop width, smaller on a phone: the larger quote of deviation 49 was
-     reversed by deviation 58. */
+  /* blockquote — weight 400, the one serif use below 700, which is why
+     astro.config.mjs loads Noto Serif at 400 too. 26px/1.5 at desktop width,
+     smaller on a phone. At this size it is body copy, and
+     `pnpm qa` holds it to 4.5:1. */
   --text-quote: clamp(20px, 2vw, 26px);
   --text-quote--line-height: 1.5;
   --text-quote--font-weight: 400;
 
-  /* .lbl — CTANext's next-page label */
+  /* CTANext's next-page label */
   --text-cta: 26px;
   --text-cta--line-height: 1.15;
   --text-cta--font-weight: 700;
 
-  /* .box h3 and .car-card h3 — card and box titles */
+  /* Card and box titles, and sub-headings in body copy */
   --text-card: 18px;
   --text-card--line-height: 1.3;
   --text-card--font-weight: 700;
 
   /* Body — Inter ........................................................... */
 
-  /* .link — nav panel link */
+  /* Links in the nav panel */
   --text-navlink: clamp(20px, 2.6vw, 28px);
   --text-navlink--line-height: 1.12;
   --text-navlink--font-weight: 600;
   --text-navlink--letter-spacing: -0.01em;
 
-  /* .hero p, .ac-intro — intro copy */
+  /* Intro copy: a Hero's text, the audience chooser's intro */
   --text-lead: 18px;
   --text-lead--line-height: 1.6;
   --text-lead--font-weight: 400;
 
-  /* .body, .bg-intro, .mt-body — long-form reading copy */
+  /* Long-form reading copy */
   --text-body: 17px;
   --text-body--line-height: 1.7;
   --text-body--font-weight: 400;
 
-  /* .ttext, .box p, .car-card p, .tile .lbl — short supporting copy */
+  /* Short supporting copy: boxes, cards, definitions, the footer */
   --text-note: 14.5px;
   --text-note--line-height: 1.55;
   --text-note--font-weight: 400;
 
-  /* .eyebrow — the label the "mark" device sits before.
-     Also .word (tracking-[.22em]) and .attr (tracking-[.05em]). */
+  /* Eyebrows, the labels the "mark" device sits before; also the wordmark
+     and the quote's attribution, at their own tracking. */
   --text-eyebrow: 13px;
   --text-eyebrow--line-height: 1;
   --text-eyebrow--font-weight: 600;
   --text-eyebrow--letter-spacing: 0.16em;
 
-  /* .photolabel, .photo span — caption chips.
-     Also .sub (tracking-[.14em]), .scrollcue span (tracking-[.18em])
-     and th (font-bold). */
+  /* Small capitals: photo caption chips, the scroll cue, table headers and
+     the footer's labels, each at its own tracking or weight. */
   --text-micro: 11px;
   --text-micro--line-height: 1;
   --text-micro--font-weight: 600;
   --text-micro--letter-spacing: 0.08em;
 
   /* -------------------------------------------------------------------------
-     Textures — images laid over a band's colour (deviation 48).
+     Textures — images laid over a band's colour.
      ------------------------------------------------------------------------- */
 
   /* Grain: fractal noise compressed to about 76–100% grey, multiplied over a
@@ -171,7 +158,7 @@
   --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.7' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='.6 0 0 0 .58 .6 0 0 0 .58 .6 0 0 0 .58 0 0 0 0 1'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 
   /* Lustre: margarine is named for the pearl. Ecru at 13% from the top-left
-     corner, fading out by 62% of the way across (deviation 49). Dark ground
+     corner, fading out by 62% of the way across. Dark ground
      only: on verdigris even 10% drops light type to 4.4:1, and above about
      25% body copy in the bright corner falls below 4.5:1 here too. */
   --lustre: radial-gradient(130% 90% at 0% 0%, color-mix(in oklab, var(--color-ecru) 13%, transparent), transparent 62%);
@@ -180,7 +167,7 @@
      Motion.
      ------------------------------------------------------------------------- */
 
-  /* Parallax on a full-bleed Photo (deviation 50): the photograph stays put on
+  /* Parallax on a full-bleed Photo: the photograph stays put on
      the screen while its frame slides over it, like a window onto it. The
      image is a screen tall and travels from a screen above the frame to the
      frame's own height below it (100cqh, the frame being a size container),

@@ -1,13 +1,12 @@
 /* Shared layout constants.
 
-   The export pads every band with a flat 64px horizontally, which leaves only
-   247px of content on a 375px phone. These add a mobile step down to 24px and
-   restore 64px from `md` up. Recorded as deviation 16. */
+   Bands are padded 64px horizontally from `md` up, and 24px below it: a flat
+   64px would leave only 247px of content on a 375px phone. */
 
 /** Horizontal padding for every full-width band. */
 export const BAND_X = 'px-6 md:px-16';
 
-/** Vertical padding of a band: the export's 88px, stepped down on a phone.
+/** Vertical padding of a band: 88px, stepped down on a phone.
 
     A band that shares its tone with the one above is part of the same section:
     it drops its top padding so the two read as one continuous ground, not as

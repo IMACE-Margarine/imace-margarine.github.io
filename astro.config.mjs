@@ -74,8 +74,10 @@ const adminIndex = {
 
 // https://astro.build/config
 export default defineConfig({
-  // Used for canonical URLs and the absolute links in /llms.txt. www is the
-  // primary domain; see decisions.md, "The production domain".
+  // Used for canonical URLs, the sitemap and the absolute links in /llms.txt.
+  // www is the primary domain: GitHub Pages redirects the bare domain to it,
+  // so this must match the Pages custom domain or every canonical URL points
+  // at a redirect (docs/running.md, "The domain").
   site: 'https://www.margarines.org',
 
   fonts: [
@@ -93,8 +95,8 @@ export default defineConfig({
       fallbacks: ['Georgia', 'serif'],
       options: {
         variants: [
-          // 700/900 per components.md, plus 400 for the pull-quote — see the
-          // discrepancy note in docs/decisions.md.
+          // 700/900 for headings, plus 400 for the pull quote: set at 700 it
+          // would be far heavier than the design.
           ...variants('noto-serif', [400, 700, 900], 'latin', LATIN),
           ...variants('noto-serif', [400, 700, 900], 'math', MATH),
         ],

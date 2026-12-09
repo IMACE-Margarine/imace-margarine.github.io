@@ -2,16 +2,14 @@
 /* 2. Hero — the full-bleed header at the top of a page, and once mid-page.
 
    `level` is what makes the second use possible, and comes from the block's
-   position, not the content: BlockRenderer gives the first block the h1. The
-   wireframe asks for "Margarine in Professional Kitchens" to be treated "like
-   the opening of the site but on the same page" (para 463): the same band, but
-   a section heading, because a page has one h1 and it is already spent. The wordmark and the
-   scroll cue belong to the top of a page and appear only there.
+   position, not the content: BlockRenderer gives the first block the h1.
+   "Margarine in professional kitchens" on /professionals opens like a page of
+   its own: the same band, but a section heading, because a page has one h1
+   and it is already spent. The wordmark and the scroll cue belong to the top
+   of a page and appear only there.
 
-   `photoLabel` is optional. Without it the band is a flat colour — which is
-   what the Glossary wants: it is a reference page, added after the design was
-   handed over, and inventing a photo direction for it would be putting words in
-   the designer's mouth. */
+   A photograph is optional. Without one the band is flat colour and shorter,
+   as on the Glossary, a reference page with nothing to photograph. */
 import Eyebrow from '../ui/Eyebrow.astro';
 import PhotoSlot from '../ui/PhotoSlot.astro';
 import RichText from '../ui/RichText.astro';
@@ -27,7 +25,7 @@ interface Props {
   photoLabel?: string;
   photoSrc?: string;
   photoAlt?: string;
-  /** A one-word headline set at near-wordmark size (deviation 51). */
+  /** A one-word headline set at near-wordmark size. */
   oversized?: boolean;
 }
 

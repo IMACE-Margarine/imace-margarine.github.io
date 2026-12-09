@@ -57,8 +57,8 @@ const optional = { required: false };
 
 /* Repeated across blocks. Keeping them as one definition each means a widget
    choice is made once, not eleven times. */
-/* The heading rule (deviation 62) lives in the hints, not in a build check: a
-   check would fail the client's own deploys. */
+/* The heading rule lives in the hints, not in a build check: a check would
+   fail editors' deploys over a matter of style. */
 const CASE_HINT =
   'Sentence case: capitalise only the first word and proper nouns. No full stop at the end; a question mark is fine.';
 const EYEBROW = str('eyebrow', 'Eyebrow', {
@@ -166,8 +166,9 @@ const BLOCK_TYPES = [
       'Fill in a photograph, a Timeline, or both. With a photograph, the block is',
       'text beside it; with a Timeline, text beside that; with both, the',
       'photograph goes under the text and the Timeline takes the second column.',
-      'A photo direction counts as a photograph. Filling neither fails the build.',
-      'See docs/decisions.md.',
+      'A photo direction counts as a photograph. Filling neither fails the build:',
+      'Decap cannot make a field required depending on another, so the content',
+      'schema enforces it.',
     ]
   ),
 
@@ -279,7 +280,7 @@ const BLOCK_TYPES = [
       'the page heading belongs to the Hero above it. It therefore has no props',
       'object — Decap refuses to load a config with an empty object widget, and',
       'inventing a field to satisfy it would put a setting on a block that has',
-      'none. See docs/decisions.md.',
+      'none.',
     ]
   ),
 ];
@@ -440,18 +441,16 @@ export const config = {
     '`pnpm cms:config`. `pnpm verify:cms` fails the build if this copy is stale.',
   ],
 
-  /* The requirements chose Netlify for its Git Gateway, which would have let
-     editors sign in with an email address and never touch GitHub. Netlify has
-     since deprecated it, so this is the github backend: an editor needs a
-     GitHub account with push access to the repo below (deviation 34).
+  /* The github backend: an editor needs a GitHub account with write access
+     to the repo below, and each save is a commit in their name.
 
      Signing in goes through cms-auth/worker.js, a Cloudflare Worker, since
-     GitHub Pages runs no server (deviation 67). base_url is its address:
+     GitHub Pages runs no server. base_url is its address:
      Decap opens <base_url>/auth in the sign-in popup, and accepts the token
      only from that origin. `public_repo` is the narrowest scope that can
      commit to a public repo; Decap's default, `repo`, would also give the
      CMS every private repo the editor can reach. Moving the site to another
-     account changes repo and base_url (docs/cms.md). */
+     account changes repo and base_url (docs/running.md). */
   backend: {
     name: 'github',
     repo: 'IMACE-Margarine/imace-margarine.github.io',

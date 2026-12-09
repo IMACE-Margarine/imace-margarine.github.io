@@ -12,10 +12,10 @@ import { createMarkdownProcessor } from '@astrojs/markdown-remark';
 let processor: ReturnType<typeof createMarkdownProcessor> | undefined;
 
 export async function renderMarkdown(source: string): Promise<string> {
-  /* smartypants is off deliberately. It rewrites the client's punctuation —
-     "--" becomes an en dash, straight quotes become curly — and the wireframe
-     text is the final copy, to appear verbatim. Typographic polish is the
-     client's call to make in the copy itself, not ours to apply silently. */
+  /* smartypants is off deliberately. It rewrites the editors' punctuation —
+     "--" becomes an en dash, straight quotes become curly. Typographic polish
+     is the editors' call to make in the copy itself, not the code's to apply
+     silently. */
   processor ??= createMarkdownProcessor({ smartypants: false });
   const { render } = await processor;
   const { code } = await render(source);

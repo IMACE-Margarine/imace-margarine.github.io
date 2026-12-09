@@ -14,7 +14,7 @@ import raw from '../content/site.json';
    it is a single entry with a nested shape, and modelling it as a collection
    would mean either a one-item array or a union of three unrelated shapes that
    every call site has to narrow. Decap edits it as a `file` collection either
-   way. Deviation 12 in docs/decisions.md.
+   way.
 
    The nav's link list is deliberately NOT here — it is derived from the pages
    collection's title/route/order, so there is one source of truth for what

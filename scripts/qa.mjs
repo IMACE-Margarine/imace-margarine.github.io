@@ -184,7 +184,7 @@ for (const file of pages) {
   /* The mark, and only before a label. "A small dandelion-yellow rounded
      rectangle placed BEFORE an eyebrow label or nav link is the system's one
      recurring graphic device… Do not introduce a trailing-dot variant
-     anywhere. Treat as a hard design-QA constraint." — requirements. A comment
+     anywhere. Treat as a hard design-QA constraint." — the design system. A comment
      in Mark.astro says so; this makes it true. */
   for (const match of html.matchAll(/<span[^>]*\bbg-dandelion\b[^>]*><\/span>/g)) {
     const before = html.slice(0, match.index).trimEnd();
@@ -213,7 +213,7 @@ for (const file of pages) {
 /* ------------------------------------------------ strings in the templates */
 
 /* "Hard rule: no hardcoded UI strings in component templates… Required to keep
-   future i18n a routing change, not a content audit." — requirements. Text
+   future i18n a routing change, not a content audit." — the house rules. Text
    between tags in an .astro file is a string a translator will never find. */
 const walk = (dir) =>
   readdirSync(dir, { withFileTypes: true }).flatMap((entry) =>

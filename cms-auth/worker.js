@@ -4,9 +4,8 @@
  * Decap's github backend signs an editor in through a popup, and needs a
  * server for one step of it: swapping GitHub's one-time code for a token,
  * which takes the OAuth app's client secret, and a secret cannot live in the
- * browser. Netlify's OAuth service did this while the site was on Netlify;
- * GitHub Pages has no server, so this Worker does it. Setup is in
- * docs/cms.md, "Authentication".
+ * browser. GitHub Pages has no server, so this Worker does it. Setup is in
+ * docs/running.md, "Sign-in: the Worker and the OAuth app".
  *
  *   /auth      Decap opens this in the popup. Redirects to GitHub.
  *   /callback  GitHub comes back here with a code. The Worker swaps it for a
