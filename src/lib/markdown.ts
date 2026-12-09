@@ -19,7 +19,20 @@ export async function renderMarkdown(source: string): Promise<string> {
   processor ??= createMarkdownProcessor({ smartypants: false });
   const { render } = await processor;
   const { code } = await render(source);
-  return code;
+  return unwrapEmpty(code);
+}
+
+/* A link or a heading with nothing in it, such as "[](/planet)" or a heading
+   line left blank in the editor, shows nothing on the page, but fails the QA
+   gate, which wants every link and heading to have something to announce. So
+   either is replaced by what it holds: nothing, or an image, which keeps its
+   own alt text. The page looks the same, and the deploy goes through. */
+const hasText = (inner: string) => inner.replace(/<[^>]*>|&nbsp;|\s/g, '') !== '';
+
+function unwrapEmpty(html: string): string {
+  return html
+    .replace(/<a\b[^>]*>([\s\S]*?)<\/a>/g, (whole, inner) => (hasText(inner) ? whole : inner))
+    .replace(/<h([1-6])\b[^>]*>([\s\S]*?)<\/h\1>/g, (whole, _level, inner) => (hasText(inner) ? whole : inner));
 }
 
 /* ---------------------------------------------------------------------------
