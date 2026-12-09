@@ -93,7 +93,7 @@ const PHOTO = [
   }),
   image('photoSrc', 'Photograph', {
     ...optional,
-    hint: 'Replaces the placeholder. Upload any size of photograph; the site makes the smaller copies. Do not delete a photograph from the media library while a block still uses it: the next deploy fails until it is replaced.',
+    hint: 'Replaces the placeholder. Upload any size of photograph; the site makes the smaller copies. Do not delete a photograph from the media library while a block still uses it: the block then shows without its picture until you upload another.',
   }),
   str('photoAlt', 'Alt text', {
     ...optional,
@@ -166,9 +166,8 @@ const BLOCK_TYPES = [
       'Fill in a photograph, a Timeline, or both. With a photograph, the block is',
       'text beside it; with a Timeline, text beside that; with both, the',
       'photograph goes under the text and the Timeline takes the second column.',
-      'A photo direction counts as a photograph. Filling neither fails the build:',
-      'Decap cannot make a field required depending on another, so the content',
-      'schema enforces it.',
+      'A photo direction counts as a photograph. Filling neither is allowed:',
+      'the text is then shown on its own.',
     ]
   ),
 

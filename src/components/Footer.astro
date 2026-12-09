@@ -26,7 +26,7 @@ const links = await pageLinks();
 const copyright = site.footer.copyright.replace('{year}', String(new Date().getFullYear()));
 
 /* Sizes are read from the files, so replacing a PDF cannot leave a stale
-   figure behind. site.ts has already checked that each one exists. */
+   figure behind. site.ts has already left out any that is missing. */
 const factsheets = site.footer.factsheets.files.map((sheet) => ({
   ...sheet,
   meta: site.footer.factsheets.meta.replace(
@@ -41,22 +41,26 @@ const factsheets = site.footer.factsheets.files.map((sheet) => ({
     <div class="flex flex-col gap-3 md:max-w-80">
       <span class="text-eyebrow uppercase">{site.footer.identity}</span>
       <p class="text-note text-ecru/70">{site.footer.blurb}</p>
-      <p class="mt-5 text-note">{site.footer.factsheets.intro}</p>
-      <ul class="flex flex-col gap-2">
-        {
-          factsheets.map((sheet) => (
-            <li>
-              <a
-                href={sheet.href}
-                download
-                class="text-note text-ecru/80 underline-offset-2 hover:text-ecru hover:underline"
-              >
-                {sheet.label} <span class="text-ecru/60">({sheet.meta})</span>
-              </a>
-            </li>
-          ))
-        }
-      </ul>
+      {
+        factsheets.length > 0 && (
+          <>
+            <p class="mt-5 text-note">{site.footer.factsheets.intro}</p>
+            <ul class="flex flex-col gap-2">
+              {factsheets.map((sheet) => (
+                <li>
+                  <a
+                    href={sheet.href}
+                    download
+                    class="text-note text-ecru/80 underline-offset-2 hover:text-ecru hover:underline"
+                  >
+                    {sheet.label} <span class="text-ecru/60">({sheet.meta})</span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </>
+        )
+      }
     </div>
 
     <nav class="flex flex-col gap-3" aria-label={site.footer.pagesHeading}>

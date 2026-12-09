@@ -41,7 +41,13 @@ const dot = tone === 'dandelion' || tone === 'citrus' ? 'bg-verdigris-ink' : 'bg
 
 <section class:list={[BAND_X, 'w-full', bandY(joined, joinedNext), TONE[tone]]}>
   <div class:list={['flex flex-wrap gap-8 md:gap-14', reverse && 'flex-row-reverse']}>
-    <div class:list={['flex shrink grow basis-105 flex-col gap-4', both ? 'justify-start' : 'justify-center']}>
+    <div
+      class:list={[
+        'flex shrink grow basis-105 flex-col gap-4',
+        both ? 'justify-start' : 'justify-center',
+        !timelineItems && !hasPhoto && 'max-w-190 basis-auto',
+      ]}
+    >
       {eyebrow && <Eyebrow text={eyebrow} />}
       <h2 class="font-serif text-h2">{heading}</h2>
       <RichText content={body} under={2} class="text-body opacity-90" />
@@ -63,6 +69,8 @@ const dot = tone === 'dandelion' || tone === 'citrus' ? 'bg-verdigris-ink' : 'bg
       }
     </div>
 
+    {
+      (timelineItems || hasPhoto) && (
     <div class="min-w-75 shrink grow basis-105">
       {
         timelineItems ? (
@@ -90,5 +98,7 @@ const dot = tone === 'dandelion' || tone === 'citrus' ? 'bg-verdigris-ink' : 'bg
         )
       }
     </div>
+      )
+    }
   </div>
 </section>

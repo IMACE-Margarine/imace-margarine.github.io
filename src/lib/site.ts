@@ -1,6 +1,5 @@
-import { existsSync } from 'node:fs';
-import { join } from 'node:path';
 import { z } from 'astro/zod';
+import { publicFileExists } from './public-files';
 import raw from '../content/site.json';
 
 /* ---------------------------------------------------------------------------
@@ -91,17 +90,12 @@ const siteSchema = z.object({
       /* "{size}" is the file's size in MB, read at build time so it stays
          right when an editor replaces a PDF. */
       meta: z.string(),
-      files: z.array(
-        z.object({
-          label: z.string(),
-          /* The footer reads the file's size from disk, so a path that is not
-             there would fail the build with a bare ENOENT. This says which
-             field it was instead. */
-          href: z.string().refine((href) => existsSync(join(process.cwd(), 'public', href)), {
-            message: 'Footer → Factsheets: this file is not in public/files. Upload it again in the CMS.',
-          }),
-        })
-      ),
+      /* The footer reads each file's size from disk, and an editor can delete
+         a PDF from the media library while it is still linked. A link whose
+         file is gone is left out, rather than failing their deploy. */
+      files: z
+        .array(z.object({ label: z.string(), href: z.string() }))
+        .transform((files) => files.filter((file) => publicFileExists(file.href))),
     }),
     /* "{year}" is replaced at build time. Kept as a pattern rather than
        assembled in the template so the whole string stays translatable. */

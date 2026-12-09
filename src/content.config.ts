@@ -1,6 +1,7 @@
 import { defineCollection } from 'astro:content';
 import { z } from 'astro/zod';
 import { glob } from 'astro/loaders';
+import { publicFileExists } from './lib/public-files';
 import { MAX_BOXES, TONES } from './lib/tokens';
 
 /* ---------------------------------------------------------------------------
@@ -32,10 +33,19 @@ const titleBody = z.object({
    direction and no photograph yet, a photograph and no direction, or neither.
 
    `photoAlt` is optional here and required by `altRequired` below, because
-   what it depends on is another field's value. */
+   what it depends on is another field's value.
+
+   A `photoSrc` whose file has been deleted from the media library is dropped,
+   so the block is built as if the photograph had been cleared, with its photo
+   direction if it has one. The CMS cannot tell an editor that a photograph is
+   still in use, and a deleted one should not stop their next save going live.
+   Only the site's own photographs are checked: another address is used as is. */
 const photo = {
   photoLabel: z.string().optional(),
-  photoSrc: z.string().optional(),
+  photoSrc: z
+    .string()
+    .optional()
+    .transform((src) => (src && src.startsWith('/images/') && !publicFileExists(src) ? undefined : src)),
   photoAlt: z.string().optional(),
 };
 
@@ -84,8 +94,10 @@ const prose = z.object({
 });
 
 /* 4. MediaText — text beside a photo, beside a vertical timeline, or both.
-   The photograph and the timeline are both optional, and the refinement
-   enforces at least one rather than silently rendering an empty column. */
+   Both are optional: with neither, the text stands alone. Decap cannot make
+   one of two fields required, so this is not an error the editor would see
+   before saving, and a block they have not finished is better shown plainly
+   than failing their deploy. */
 const mediaText = z
   .object({
     eyebrow: z.string().optional(),
@@ -97,12 +109,8 @@ const mediaText = z
     tone: tone.default('paper'),
     sources,
   })
-  /* At least one, or the second column is empty. Both is allowed: the photo
-     goes under the text and the timeline takes the second column. A photograph
-     counts whether it is still a direction or already a picture. */
-  .refine((v) => Boolean(v.photoLabel || v.photoSrc || v.timelineItems), {
-    message: 'MediaText needs a photograph, timelineItems, or both',
-  })
+  /* Both is allowed: the photo goes under the text and the timeline takes the
+     second column. */
   .refine(altRequired, ALT_REQUIRED);
 
 /* 5. BoxGrid — colour-blocked grid; a box spans wide when its body is long.
@@ -239,14 +247,10 @@ const ctaNext = z.object({
 const glossaryList = z.object({}).default({});
 
 /* 11. Photo — a full-bleed photograph between sections. It exists to be a
-   photograph, so a direction or a picture is required; alt text follows the
-   picture, as everywhere else. */
-const photoBox = z
-  .object({ ...photo })
-  .refine((v) => Boolean(v.photoLabel || v.photoSrc), {
-    message: 'A Photo block needs a photograph, or a photo direction to stand in for one',
-  })
-  .refine(altRequired, ALT_REQUIRED);
+   photograph: the CMS requires one, and a block left with neither a picture
+   nor a direction, because its file was deleted, is left out of the page (see
+   `blocks` below). Alt text follows the picture, as everywhere else. */
+const photoBox = z.object({ ...photo }).refine(altRequired, ALT_REQUIRED);
 
 /* Nav is deliberately absent: it is site chrome, driven by
    src/content/site.json and rendered by the layout, so no page can lose it by
@@ -292,9 +296,14 @@ const pages = defineCollection({
     description: z.string().optional(),
     /* The opening Hero carries the page's one h1, so a page without one at the
        top would have none. */
-    blocks: z.array(block).refine((blocks) => blocks[0]?.component === 'Hero', {
-      message: 'A page starts with a Hero: it carries the page title',
-    }),
+    blocks: z
+      .array(block)
+      .refine((blocks) => blocks[0]?.component === 'Hero', {
+        message: 'A page starts with a Hero: it carries the page title',
+      })
+      .transform((blocks) =>
+        blocks.filter((b) => b.component !== 'Photo' || b.props.photoSrc || b.props.photoLabel)
+      ),
   }),
 });
 
