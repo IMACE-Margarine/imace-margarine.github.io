@@ -47,6 +47,12 @@ interface Props {
 
 const { eyebrow, heading, intro, tone = 'sage', joined = false, joinedNext = false, section = 1, imageStyle = 'bottom', items, sources } = Astro.props;
 
+/* A card's title sits one level below the heading above it: the carousel's
+   own, or without one the section's, so removing a carousel's heading never
+   makes the page skip a level. */
+const titleLevel = heading ? 3 : section + 1;
+const Title = `h${titleLevel}` as 'h2' | 'h3';
+
 /* Cards per row at each breakpoint: 2, 3 and 4 as the screen widens, but never
    more than there are cards — three cards on a 1440px screen fill the row
    instead of leaving a fourth column empty. Written out as whole class names
@@ -137,10 +143,10 @@ const ARROW =
                 </>
               )}
               <div class:list={['relative flex grow flex-col gap-2.5 px-8.5', onPhoto ? 'justify-end pt-32 pb-8' : 'py-8']}>
-                <h3 class:list={['font-serif text-card', item.href && 'underline underline-offset-3 decoration-1']}>
+                <Title class:list={['font-serif text-card', item.href && 'underline underline-offset-3 decoration-1']}>
                   {item.title}
-                </h3>
-                <RichText content={item.body} under={3} class:list={['text-note', onPhoto ? 'opacity-95' : 'opacity-90']} />
+                </Title>
+                <RichText content={item.body} under={titleLevel} class:list={['text-note', onPhoto ? 'opacity-95' : 'opacity-90']} />
                 {item.href && (
                   /* Drawn, not typed: U+2192 is outside the Inter subset this
                      site ships and would fall back to a system face. */

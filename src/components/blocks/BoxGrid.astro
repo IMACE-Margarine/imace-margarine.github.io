@@ -39,6 +39,12 @@ interface Props {
 }
 
 const { tone = 'cream', joined = false, joinedNext = false, section = 1, eyebrow, heading, intro, items, sources } = Astro.props;
+
+/* A box's title sits one level below the heading above it: the block's own,
+   or without one the section's, so removing a block's heading never makes the
+   page skip a level. A box with no title nests its copy under that heading. */
+const titleLevel = heading ? 3 : section + 1;
+const Title = `h${titleLevel}` as 'h2' | 'h3';
 ---
 
 <section class:list={[BAND_X, 'w-full', bandY(joined, joinedNext), TONE[tone]]}>
@@ -62,8 +68,8 @@ const { tone = 'cream', joined = false, joinedNext = false, section = 1, eyebrow
             </div>
           )}
           <div class="flex flex-col gap-2.5 px-7 py-6.5">
-            {item.title && <h3 class="font-serif text-card">{item.title}</h3>}
-            <RichText content={item.body} under={3} class="max-w-205 text-note opacity-90" />
+            {item.title && <Title class="font-serif text-card">{item.title}</Title>}
+            <RichText content={item.body} under={item.title ? titleLevel : titleLevel - 1} class="max-w-205 text-note opacity-90" />
           </div>
         </li>
       ))
