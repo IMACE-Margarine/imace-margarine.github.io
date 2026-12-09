@@ -6,41 +6,9 @@ remove it from here. The aim is an empty file on handover day.
 
 ---
 
-## For the client
-
-### 1. Footer links and the copy this build wrote
-
-The legal links now point at imace.org's own privacy policy and disclaimer.
-
-None of the following comes from the design export. It exists because the
-Glossary page was added after the design was handed over, and because the site
-gained a footer, page titles and a 404 page. All of it is editable in Decap; it
-is seeded so the pages render, not because the wording is approved.
-
-| Where | String |
-|---|---|
-| Nav + page title | "Glossary" |
-| Mythbusters CTA label | "Glossary" |
-| Footer blurb | "IMACE is the European Margarine Association." |
-| Footer legal labels | "Privacy statement", "Legal notice" |
-| Footer headings | "Pages", "Legal" |
-| `/llms.txt` title | "Margarine — an IMACE site" |
-| `/llms.txt` summary | "Plain-language information about margarine: what it is made of, how it is made, what it contributes to a healthy diet, its environmental footprint, and how it is used in professional kitchens. Published by IMACE, the European Margarine Association." |
-| `/llms.txt` headings | "Pages", "Glossary" |
-| Browser-tab titles | "{page} — Margarine"; Home's is "Margarine — an IMACE site" |
-| Site name on shared links | "Margarine" |
-| 404 page | "Page not found", "There is no page at this address. It may have moved, or the link may have a typo in it.", "Start again", "Home page" |
-
-Reused from the export rather than invented: the outbound CTA ("Stay in the
-loop" / "Visit IMACE.org"), which moved from Mythbusters to the Glossary page as
-the sequence's new final step. The Glossary's heading and intro are the
-client's, from the wireframe.
-
----
-
 ## Before launch
 
-### 2. Test the CMS in a browser
+### 1. Test the CMS in a browser
 
 Nothing about Decap has been clicked through yet — the model is checked by
 `pnpm verify:cms`, but only against the files, not against Decap itself. Run
