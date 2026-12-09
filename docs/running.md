@@ -40,9 +40,10 @@ flowchart TB
   dns -->|points at| pages
 ```
 
-The organisation's admin account and the Cloudflare account share one email
-address, which receives their sign-in and security codes. Whoever controls that
-mailbox controls the site, so keep its password and recovery details current.
+The organisation's admin account has an email address, which receives GitHub's
+sign-in and security codes, and the Cloudflare account signs in through that
+GitHub account. Whoever controls that mailbox controls the site, so keep its
+password and recovery details current.
 
 The repository is public, which is what makes GitHub Pages free. Anyone can
 read the site's content and code; only the people added to it can change it.
