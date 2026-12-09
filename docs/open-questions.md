@@ -38,18 +38,9 @@ client's, from the wireframe.
 
 ---
 
-## For the designer
-
-### 2. The asterisk in the comparison table
-
-The butter trans fat cell now ends in "*", but the footnote under the table
-(Murray Skeaff) does not start with one. Should it?
-
----
-
 ## Before launch
 
-### 3. Test the CMS in a browser
+### 2. Test the CMS in a browser
 
 Nothing about Decap has been clicked through yet — the model is checked by
 `pnpm verify:cms`, but only against the files, not against Decap itself. Run

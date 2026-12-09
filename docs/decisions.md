@@ -84,6 +84,7 @@ reversed or superseded decision keeps its row, struck through.
 | 68 | **The sterols answer on `/mythbusters` keeps its "(IMACE, 2026)" citation.** The November round removed IMACE sources everywhere else, but did not mark this one | Project owner, December 2026 |
 | 69 | **"See Pillar 3 (Everyday Healthy)" became a link to "Plant sterols and stanols" on `/benefits`**, in the cholesterol callout on `/mythbusters` and the plant sterols glossary entry. The site has no "Pillar 3"; the guidance the sentence promises is that section, inside "Everyday healthy" | Project owner, December 2026 |
 | 70 | **"Margarine myth busters", two words, everywhere**: the page title (nav, tab title, `llms.txt`), the Home card and the professionals next-page label, following the designer's November correction to the page's headline. The route stays `/mythbusters` | Project owner, December 2026 |
+| 71 | **The trans fat footnote under the comparison table on `/benefits` starts with "*"**, to match the asterisk the designer added to the butter trans fat cell in November | Project owner, December 2026 |
 
 ---
 
