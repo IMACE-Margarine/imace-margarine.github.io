@@ -122,12 +122,9 @@ Pages settings, and in the Worker's `ALLOWED_ORIGINS` (below).
 
 ## The repository's name
 
-**The repository must stay named `imace-margarine.github.io`.** A repository
-named after its organisation, `<organisation>.github.io`, is that
-organisation's own Pages site and is served at the root of the address. Every
-link on the site starts with `/`, so under any other name, which GitHub serves
-at `/<name>/`, the pages load without their styles and photographs. Renaming
-it also means changing `repo` in
+Keep it named `imace-margarine.github.io`: a repository named
+`<organisation>.github.io` is served at the root, and every link on the site
+assumes that. Renaming it also means changing `repo` in
 [`scripts/cms-config.mjs`](../scripts/cms-config.mjs).
 
 ## Sign-in: the Worker and the OAuth app
@@ -183,6 +180,19 @@ The same steps in a new place:
 
 Every save is a commit, so every earlier version of every page is kept.
 The content as it stood on handover day is tagged `handover`.
+
+**On GitHub, without git:**
+
+- *Publish an earlier version of the site quickly.* Under the repository's
+  **Actions** tab, open the last good **Deploy** run and choose **Re-run all
+  jobs**. The site is rebuilt from that commit. This does not change `main`,
+  so the next save in the CMS publishes the current content again.
+- *Put one page back.* Open the page's file under `src/content/pages`, choose
+  **History**, open the good commit, and use **⋯ → View file** then the pencil
+  to paste the old text over the current one and commit. GitHub has no revert
+  button for a plain commit; only a merged pull request gets one.
+- *Revert a whole commit.* In GitHub Desktop, **History**, right-click the
+  commit, **Revert Changes in Commit**, then push.
 
 With git, any part can be put back without touching the rest:
 
