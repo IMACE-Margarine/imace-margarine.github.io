@@ -185,20 +185,46 @@ sections. Carousel cards can carry one too; the carousel's *Card photographs*
 setting puts them at the foot of the card or behind its text. So can the boxes
 of a `BoxGrid`, where it sits beside the box's text.
 
-**Add a photograph with `pnpm photo`**, not by uploading it in the CMS:
+**Add a photograph by uploading it in the CMS**: click the block's
+*Photograph*, upload, pick it, and write its *Alt text*. The upload is
+converted to WebP at quality 80 with the metadata stripped, in the browser,
+before it is committed to `public/images/`. Decap cannot cap its size, so a
+camera original is committed at full resolution. That costs room in git
+(roughly 1–3 MB for a 6000px photograph) and nothing else: the build serves
+copies at the widths a page needs, never wider than 2560px, and never the
+original itself (`src/lib/photos.ts`).
+
+To replace a photograph, upload the new one and pick it in the block. The old
+file stays in `public/images/`, unused; the build ignores it.
+
+`pnpm photo` is still there for a photograph you have on disk and are
+committing by hand. It caps the long edge at 2560px, which keeps git smaller,
+and takes `--hero` for quality 85, which shows less banding in a large sky:
 
 ```sh
 pnpm photo ~/Downloads/field.jpg hero-home --hero
 ```
 
-That writes `public/images/hero-home.webp`, with the long edge capped at 2560px,
-WebP at quality 80 (85 with `--hero`) and the metadata stripped. Then set the
-block's *Photograph* to `/images/hero-home.webp` and write its *Alt text*. The
-CMS upload also converts to WebP, but it cannot cap the size, so a camera
-original uploaded there lands in git at full resolution, permanently.
+That writes `public/images/hero-home.webp`; run it again with the same name to
+replace the file in place.
 
-To replace a placeholder with the real photograph, run the script with the same
-name; nothing else changes.
+### Deleting a photograph
+
+**Take a photograph out of a block** by clearing the block's *Photograph*.
+That changes the page and nothing else; the file stays in `public/images/`.
+
+**Deleting the file** in the CMS media library removes it from the repository,
+and Decap does not check whether a block still uses it. If one does, the deploy
+fails, naming the missing path (`Photograph /images/… is not in
+public/images`), and the live site stays as it was. GitHub emails the
+failure to whoever saved. To recover, upload a photograph and pick it in that
+block, or clear the field. A page's hero photograph is also shown in the
+next-page band of the page before it, and Home's is the share picture for the
+Glossary, so deleting a hero affects those too, through the same error.
+
+So delete a file only once no block uses it. There is no need to: an unused
+file costs nothing but its room in git, and deleting it does not get that
+room back, because git keeps it in the history.
 
 Photographs should be **landscape** wherever they are a hero or a `Photo` box.
 Both are cropped to fill (a hero to the screen, a box to 16:9), and a portrait

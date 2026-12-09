@@ -122,10 +122,17 @@ then the photograph itself; the layout names a share picture,
 `/images/share/<file>.jpg`. After the pages are built,
 `scripts/photo-variants.mjs` reads them for those URLs and makes exactly those
 files with sharp, cached by the source's contents. `astro dev` serves the
-full-size files, since the copies exist only in `dist/`. Decap's own
+full-size files, since the copies exist only in `dist/`.
+
+**A photograph is added by uploading it in the CMS.** Decap's
 `media_processing` converts each upload to WebP in the browser, but it cannot
-cap the size, so supplied photographs go through `pnpm photo` (see
-`docs/cms.md`).
+cap the size, so a camera original is committed at full resolution. This
+used to send photographs through `pnpm photo`, a command-line step the client
+cannot take. Instead, `PhotoSlot` never serves a file wider than `MAX_WIDTH`
+(2560px): a wider photograph ends its `srcset` with a 2560px copy, which is
+its `src` too. An oversized upload then costs git a few megabytes and costs
+visitors nothing, with no check to fail or warning for anyone to read.
+`pnpm photo` remains for files committed by hand.
 
 Until the move to GitHub Pages (deviation 67) the Netlify Image CDN made the
 copies on request, which tied `PhotoSlot` to the host. The copies are now WebP,

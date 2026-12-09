@@ -14,7 +14,7 @@ GitHub Pages at `www.margarines.org`.
 | `pnpm verify:cms` | Fails if a field in the content is not editable in the CMS, or `config.yml` is stale |
 | `pnpm qa` | Audits `dist/`: headings, accessible names, colour contrast, hardcoded strings |
 | `pnpm cms:config` | Regenerates `public/admin/config.yml` from `scripts/cms-config.mjs` |
-| `pnpm photo <file> <name> [--hero]` | Resizes and converts a photograph into `public/images/` |
+| `pnpm photo <file> <name> [--hero]` | Resizes and converts a photograph into `public/images/`, for one committed by hand rather than uploaded in the CMS |
 
 ## Where things are
 
