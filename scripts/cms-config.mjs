@@ -246,7 +246,8 @@ const BLOCK_TYPES = [
   blockType('PullStat', '{{fields.props.text}}', [
     TONE_OPTIONAL,
     text('text', 'Text', {
-      hint: 'One sentence, with each figure between two asterisks on each side: "reduce LDL cholesterol by **7 to 12%**". The figures are set large and bold. Text with no figure marked fails the build.',
+      hint: 'One sentence, with each figure between two asterisks on each side: "reduce LDL cholesterol by **7 to 12%**". The figures are set large and bold.',
+      pattern: ['\\*\\*[^*]+\\*\\*', 'Mark at least one figure between two asterisks on each side, like **7 to 12%**.'],
     }),
   ]),
 
@@ -258,10 +259,16 @@ const BLOCK_TYPES = [
     str('anchorB', 'Second button jumps to'),
   ]),
 
-  blockType('Photo', '{{fields.props.photoAlt}}{{fields.props.photoLabel}}', [...PHOTO], [
+  blockType('Photo', '{{fields.props.photoAlt}}{{fields.props.photoLabel}}', [
+    PHOTO[0],
+    image('photoSrc', 'Photograph', {
+      hint: 'Upload any size of photograph; the site makes the smaller copies. Required: this block is only a photograph. Do not delete it from the media library while the block uses it, or the block disappears from the page.',
+    }),
+    PHOTO[2],
+  ], [
     'A full-bleed photograph between sections: edge to edge, one fixed ratio,',
     'no caption. Whatever is uploaded is cropped to the ratio, so any photograph',
-    'fits any box. Fill in a photo direction or a photograph.',
+    'fits any box. The photograph is required.',
   ]),
 
   blockType('CTANext', '{{fields.props.label}}', [

@@ -581,7 +581,10 @@ collections:
                   - label: Text
                     name: text
                     widget: text
-                    hint: 'One sentence, with each figure between two asterisks on each side: "reduce LDL cholesterol by **7 to 12%**". The figures are set large and bold. Text with no figure marked fails the build.'
+                    hint: 'One sentence, with each figure between two asterisks on each side: "reduce LDL cholesterol by **7 to 12%**". The figures are set large and bold.'
+                    pattern:
+                      - '\*\*[^*]+\*\*'
+                      - 'Mark at least one figure between two asterisks on each side, like **7 to 12%**.'
           - label: AudienceChooser
             name: AudienceChooser
             widget: object
@@ -614,7 +617,7 @@ collections:
                     widget: string
           # A full-bleed photograph between sections: edge to edge, one fixed ratio,
           # no caption. Whatever is uploaded is cropped to the ratio, so any photograph
-          # fits any box. Fill in a photo direction or a photograph.
+          # fits any box. The photograph is required.
           - label: Photo
             name: Photo
             widget: object
@@ -637,8 +640,7 @@ collections:
                   - label: Photograph
                     name: photoSrc
                     widget: image
-                    required: false
-                    hint: 'Replaces the placeholder. Upload any size of photograph; the site makes the smaller copies. Do not delete a photograph from the media library while a block still uses it: the block then shows without its picture until you upload another.'
+                    hint: 'Upload any size of photograph; the site makes the smaller copies. Required: this block is only a photograph. Do not delete it from the media library while the block uses it, or the block disappears from the page.'
                   - label: Alt text
                     name: photoAlt
                     widget: string
