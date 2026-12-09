@@ -1,41 +1,34 @@
 # Margarine
 
-The IMACE margarine site: seven pages and a glossary, built with Astro and
-Tailwind, edited by the client through Decap CMS at `/admin/`, deployed on
-GitHub Pages at `www.margarines.org`.
+[www.margarines.org](https://www.margarines.org), IMACE's site about
+margarine: what is in it, its place in a healthy diet and on the planet, its
+use in professional kitchens, the myths about it, and a glossary.
 
-## Commands
+The site is edited in the browser at `/admin` and rebuilt on every save. Each
+save is checked before it goes live, and a save that fails the checks changes
+nothing.
 
-| Command | What it does |
-|---|---|
-| `pnpm dev` | Dev server at `localhost:4321` |
-| `pnpm build` | Copies in the Decap bundle, then builds to `dist/` |
-| `pnpm check` | Builds, then runs `verify:cms` and `qa`: the same gates as the deploy |
-| `pnpm verify:cms` | Fails if a field in the content is not editable in the CMS, or `config.yml` is stale |
-| `pnpm qa` | Audits `dist/`: headings, accessible names, colour contrast, hardcoded strings |
-| `pnpm cms:config` | Regenerates `public/admin/config.yml` from `scripts/cms-config.mjs` |
-| `pnpm photo <file> <name> [--hero]` | Resizes and converts a photograph into `public/images/`, for one committed by hand rather than uploaded in the CMS |
+```mermaid
+flowchart LR
+  editor(["Editor"]) -->|edits and publishes| cms["CMS<br/>margarines.org/admin"]
+  cms <-->|sign in| worker["Sign-in Worker<br/>Cloudflare"]
+  cms -->|a save is a commit| repo[("Repository<br/>GitHub")]
+  repo --> build["Build and checks<br/>GitHub Actions"]
+  build -->|passes| pages["Live site<br/>GitHub Pages"]
+  build -.->|"fails: email to the editor,<br/>site unchanged"| editor
+  visitors(["Visitors"]) --> pages
+```
 
-## Where things are
+## Guides
 
-- `src/content/` — every page, the glossary and the site chrome. Pages are an
-  ordered list of blocks; adding a page is a content file, not a route.
-- `src/content.config.ts` — the content schema, which the build enforces.
-- `src/components/blocks/` — one component per block type, mapped by
-  `BlockRenderer.astro`.
-- `src/styles/global.css` — the design tokens, as a Tailwind theme.
-- `scripts/` — the CMS model and its checks, the QA audit, the photo tool, and
-  the build step that makes the smaller copies of each photograph.
-- `.github/workflows/deploy.yml` — builds and publishes the site on every push
-  to `main`, which includes every save in the CMS.
-- `cms-auth/worker.js` — the Cloudflare Worker that signs editors in to the
-  CMS through GitHub.
+| Guide | For |
+| --- | --- |
+| [Editing the site](docs/editing.md) | Editors: the blocks, backgrounds, photographs, the glossary, and what to do when a save does not go live |
+| [Running the site](docs/running.md) | Whoever holds the accounts: editors' access, deploys, the domain, the sign-in service, moving the site, restoring content |
+| [Developing the site](docs/developing.md) | Developers: setup, how the parts fit, the CMS model, conventions, checking a change |
 
-## Docs
+## Built with
 
-- [`docs/cms.md`](docs/cms.md) — how the CMS is put together, running it
-  locally, authentication, and restoring the handover content.
-- [`docs/decisions.md`](docs/decisions.md) — every deviation from the design
-  export, who approved it and why, and the questions since settled.
-- [`docs/open-questions.md`](docs/open-questions.md) — what is still undecided,
-  by who has to decide it, and the steps for handover day.
+[Astro](https://astro.build), [Tailwind CSS](https://tailwindcss.com) and
+[Decap CMS](https://decapcms.org), hosted on GitHub Pages, with sign-in through
+a [Cloudflare Worker](cms-auth/worker.js).
