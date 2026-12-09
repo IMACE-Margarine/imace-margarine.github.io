@@ -11,7 +11,7 @@ remove it from here. The aim is an empty file on handover day.
 ### 1. Editors need GitHub accounts
 
 The CMS signs in through GitHub, so every editor needs a GitHub account with
-push access to `twlyp/imace-margarine` — not the email sign-in the requirements
+push access to `IMACE-Margarine/imace-margarine.github.io` — not the email sign-in the requirements
 promised, because Netlify deprecated the service that provided it. Deviation 34
 in `decisions.md` has the detail. **This blocks adding the editors** (`docs/cms.md`,
 Authentication), which should wait for the client's agreement.

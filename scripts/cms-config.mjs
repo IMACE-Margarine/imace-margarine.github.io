@@ -454,7 +454,7 @@ export const config = {
      account changes repo and base_url (docs/cms.md). */
   backend: {
     name: 'github',
-    repo: 'twlyp/imace-margarine',
+    repo: 'IMACE-Margarine/imace-margarine.github.io',
     branch: 'main',
     base_url: 'https://margarine-cms-auth.bonato-leo.workers.dev',
     auth_scope: 'public_repo',

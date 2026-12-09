@@ -2,7 +2,7 @@
 # `pnpm cms:config`. `pnpm verify:cms` fails the build if this copy is stale.
 backend:
   name: github
-  repo: twlyp/imace-margarine
+  repo: IMACE-Margarine/imace-margarine.github.io
   branch: main
   base_url: 'https://margarine-cms-auth.bonato-leo.workers.dev'
   auth_scope: public_repo
