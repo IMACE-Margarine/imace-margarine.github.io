@@ -66,7 +66,8 @@ Setting it up is a one-off:
    `/callback`. The other fields can say anything. Generate a client secret.
 3. **The Worker's settings**, under Settings → Variables and secrets:
    `GITHUB_CLIENT_ID` (text), `GITHUB_CLIENT_SECRET` (secret), and
-   `ALLOWED_ORIGINS`, the site's address, `https://www.margarines.org`. Add
+   `ALLOWED_ORIGINS`, the site's addresses, comma-separated:
+   `https://imace-margarine.github.io,https://www.margarines.org`. Add
    `http://localhost:4321` to sign in from the dev server; take it out when
    that is no longer needed. Only a CMS on one of these addresses receives a
    token.
@@ -82,26 +83,56 @@ have let editors use an email address and no GitHub account at all.
 Deviation 34 in `decisions.md` records it; the client's agreement is open
 question 1.
 
-## Moving the site to another GitHub account
+## Who owns what
 
-The repo, the OAuth app and the Worker each belong to an account. To move the
-site, in this order:
+Everything lives in accounts opened on an address meant for the client, and
+the credentials pass to them on handover day (below):
 
-1. **The repo.** Settings → General → Transfer ownership. Then, on the new
-   owner, check Settings → Pages: source **GitHub Actions**, custom domain
-   `www.margarines.org`, and set them again if they did not carry over. Check
-   the collaborators too.
-2. **The DNS**, at Combell: the `www` CNAME becomes `<new owner>.github.io`.
-   The four A records on the bare domain stay as they are. Verify the domain
-   on the new account (Settings → Pages → Add a domain, one TXT record), so no
-   one else's Pages site can claim it.
-3. **The OAuth app.** On GitHub, the app's page → Transfer ownership. Its
-   client ID and secret do not change.
-4. **The Worker.** Create it again on the new owner's Cloudflare account
-   (Authentication, steps 1 and 3), change the OAuth app's callback URL to
-   the new address, and delete the old Worker.
-5. **The CMS.** In `scripts/cms-config.mjs`, `repo` becomes the new
-   `owner/name` and `base_url` the new Worker; `pnpm cms:config`, commit.
+| What | Where |
+| --- | --- |
+| The repo | `IMACE-Margarine/imace-margarine.github.io`, on the GitHub organisation `IMACE-Margarine` |
+| The OAuth app | the same organisation |
+| The Worker | `margarine-cms-auth.imace-margarine-webmaster.workers.dev`, on the client's Cloudflare account |
+| The DNS | Combell, the client's account |
+
+**The repo's name must stay `imace-margarine.github.io`.** A repo named
+`<organisation>.github.io` is the organisation's own Pages site, served at the
+root of `https://imace-margarine.github.io`. Every link on the site starts with
+`/`, so under any other name (served at `/<repo>/`) the pages load without
+their styles and images, and the site cannot be previewed before the custom
+domain exists. Renaming the repo means changing `repo` in
+`scripts/cms-config.mjs` as well.
+
+The DNS records are in the guide for the client, "Connecting your domain to
+the new site": four A records on the bare domain
+(`185.199.108.153`, `.109.153`, `.110.153`, `.111.153`), a `www` CNAME to
+`imace-margarine.github.io`, and a TXT record that verifies the domain on the
+organisation. In Settings → Pages the source is **GitHub Actions** and the
+custom domain `www.margarines.org`. Set the custom domain only once the DNS
+guide has been followed: until the DNS points at GitHub, a custom domain makes
+the `github.io` address redirect to a site that does not answer.
+
+## Handing the accounts over
+
+The GitHub account, the organisation and the Cloudflare account were opened on
+the client's address. On handover day the client takes them over:
+
+1. **Passwords.** The client changes the password of the email account, of
+   GitHub and of Cloudflare.
+2. **Two-factor.** The client sets up their own on GitHub and Cloudflare. The
+   handing-over side removes theirs and discards any recovery codes they saved.
+3. **Recovery details.** The client replaces the recovery email and phone on
+   the email account.
+4. **Leftovers.** Sign out the other sessions, and revoke any SSH keys and
+   personal access tokens that were added to the GitHub account.
+5. **Editors.** Add them as collaborators on the repo (Authentication, step 5).
+
+Moving to a different organisation later is the same job: transfer the repo
+(then check Pages: source, custom domain), the OAuth app, and create the Worker
+again on the new Cloudflare account. The Worker's address changes with its
+account, so the OAuth app's callback URL, `base_url` and `repo` in
+`scripts/cms-config.mjs` change too (`pnpm cms:config`, commit), and the
+`www` CNAME and the TXT record become the new owner's.
 
 ## What an editor cannot break
 

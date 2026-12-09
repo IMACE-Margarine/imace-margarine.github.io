@@ -242,11 +242,11 @@ default.
 ### The production domain is `www.margarines.org`
 
 The client chose margarines.org (December 2026). It is registered at Combell
-and its DNS stays there. Five records point it at GitHub Pages: four A records
+and its DNS stays there. Six records point it at GitHub Pages: four A records
 on the bare domain, `185.199.108.153`, `185.199.109.153`, `185.199.110.153`
-and `185.199.111.153`, and a `www` CNAME to the repo owner's `github.io`
-address. A TXT record verifies the domain on the owner's GitHub account, so no
-other Pages site can claim it.
+and `185.199.111.153`, and a `www` CNAME to `imace-margarine.github.io`. A TXT
+record verifies the domain on the `IMACE-Margarine` organisation, so no other
+Pages site can claim it.
 
 **`www` is the primary domain and the bare domain redirects to it.** The
 Pages custom domain is `www.margarines.org`; GitHub then redirects the bare

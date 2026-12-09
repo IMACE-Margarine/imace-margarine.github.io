@@ -135,3 +135,4 @@ These are steps, not questions — `docs/cms.md` explains them.
 - `git tag handover && git push origin handover`: the restore point for the
   client's content.
 - `http://localhost:4321` out of the Worker's `ALLOWED_ORIGINS`.
+- The accounts to the client: `docs/cms.md`, "Handing the accounts over".
