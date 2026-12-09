@@ -456,7 +456,7 @@ export const config = {
     name: 'github',
     repo: 'IMACE-Margarine/imace-margarine.github.io',
     branch: 'main',
-    base_url: 'https://margarine-cms-auth.bonato-leo.workers.dev',
+    base_url: 'https://margarine-cms-auth.imace-margarine-webmaster.workers.dev',
     auth_scope: 'public_repo',
   },
 
