@@ -264,7 +264,9 @@ const BLOCK_TYPES = [
     image('photoSrc', 'Photograph', {
       hint: 'Upload any size of photograph; the site makes the smaller copies. Required: this block is only a photograph. Do not delete it from the media library while the block uses it, or the block disappears from the page.',
     }),
-    PHOTO[2],
+    str('photoAlt', 'Alt text', {
+      hint: 'What the photograph shows, for someone who cannot see it. Required.',
+    }),
   ], [
     'A full-bleed photograph between sections: edge to edge, one fixed ratio,',
     'no caption. Whatever is uploaded is cropped to the ratio, so any photograph',
