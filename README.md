@@ -32,3 +32,5 @@ flowchart LR
 [Astro](https://astro.build), [Tailwind CSS](https://tailwindcss.com) and
 [Decap CMS](https://decapcms.org), hosted on GitHub Pages, with sign-in through
 a [Cloudflare Worker](cms-auth/worker.js).
+
+Built by [Leo Bonato](https://github.com/twlyp).
