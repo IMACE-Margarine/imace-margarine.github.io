@@ -10,7 +10,7 @@
    token palette. That is deliberate: they belong to the placeholder, not to the
    design system, and they leave with it. */
 import { site } from '../../lib/site';
-import { BLEED_WIDTHS, FRAMED_WIDTHS, isLocal, naturalWidth, resized } from '../../lib/photos';
+import { BLEED_WIDTHS, FRAMED_WIDTHS, MAX_WIDTH, isLocal, naturalWidth, resized } from '../../lib/photos';
 
 interface Props {
   /** Describes the photograph this placeholder stands in for. */
@@ -48,7 +48,10 @@ const framed = variant === 'framed';
 
    The srcset offers each width the slot can use that is narrower than the
    photograph itself, then the photograph at its own width, so the browser is
-   never offered a copy blown up past its source.
+   never offered a copy blown up past its source. A photograph wider than
+   MAX_WIDTH ends the list with a copy at MAX_WIDTH instead, and that copy is
+   the `src` too, so the original is never downloaded: a camera original
+   uploaded through the CMS costs room in git, not a visitor's bandwidth.
 
    No `fit` or crop: a copy keeps the photograph's shape, which is what a
    srcset wants. The cropping is the `object-cover` below.
@@ -60,9 +63,11 @@ const WIDTHS = framed ? FRAMED_WIDTHS : BLEED_WIDTHS;
 const SIZES = sizes ?? (framed ? '(min-width: 768px) 50vw, 100vw' : '100vw');
 
 const natural = src && isLocal(src) && import.meta.env.PROD ? await naturalWidth(src) : 0;
+const widest = Math.min(natural, MAX_WIDTH);
+const served = src && natural > MAX_WIDTH ? resized(src, MAX_WIDTH) : src;
 const srcset =
-  src && natural
-    ? [...WIDTHS.filter((w) => w < natural).map((w) => `${resized(src, w)} ${w}w`), `${src} ${natural}w`].join(', ')
+  src && served && natural
+    ? [...WIDTHS.filter((w) => w < widest).map((w) => `${resized(src, w)} ${w}w`), `${served} ${widest}w`].join(', ')
     : undefined;
 ---
 
@@ -79,7 +84,7 @@ const srcset =
   {
     src ? (
       <img
-        src={src}
+        src={served}
         srcset={srcset}
         sizes={srcset ? SIZES : undefined}
         alt={alt ?? label ?? ''}

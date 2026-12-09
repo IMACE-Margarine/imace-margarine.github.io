@@ -24,6 +24,11 @@ import sharp from 'sharp';
 export const FRAMED_WIDTHS = [420, 640, 840, 1280];
 export const BLEED_WIDTHS = [640, 960, 1280, 1920, 2560];
 
+/** The widest file a page ever serves. A photograph wider than this, such as
+    a camera original uploaded through the CMS, is served as a copy at this
+    width and never as itself. */
+export const MAX_WIDTH = 2560;
+
 /** The shape every link-preview card crops to. */
 export const SHARE = { width: 1200, height: 630 };
 
