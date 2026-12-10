@@ -7,7 +7,7 @@
     {
       "component": "Hero",
       "props": {
-        "headline": "Why choose margarine today",
+        "headline": "Why choose margarine",
         "body": "Margarine has been a much-loved kitchen staple for over 150 years.\n\nAnd that’s because the margarine we know and love is everyday healthy, everyday affordable and everyday delicious.",
         "photoLabel": "healthy, happy people eating, or exercising",
         "photoSrc": "/images/hero-benefits.webp",
