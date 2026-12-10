@@ -22,22 +22,23 @@ Every part is on a free plan. The only bill is the domain's yearly renewal.
 
 ```mermaid
 flowchart TB
-  subgraph github["GitHub organisation IMACE-Margarine"]
-    admin["Admin account<br/>adds and removes editors"]
-    repo[("Repository<br/>imace-margarine.github.io")]
-    app["OAuth app<br/>the CMS sign-in"]
-    pages["Actions and Pages<br/>build, check, publish"]
-  end
-  subgraph cloudflare["Cloudflare account"]
-    worker["Worker<br/>margarine-cms-auth"]
-  end
   subgraph combell["Combell"]
     dns["margarines.org<br/>DNS"]
   end
-  editors["Each editor's own<br/>GitHub account"] -->|write access| repo
-  repo -->|every commit| pages
-  worker -->|holds its secret| app
+  editors["Each editor's own<br/>GitHub account"]
+  subgraph cloudflare["Cloudflare account"]
+    worker["Worker<br/>margarine-cms-auth"]
+  end
+  subgraph github["GitHub organisation IMACE-Margarine"]
+    pages["Actions and Pages<br/>build, check, publish"]
+    repo[("Repository<br/>imace-margarine.github.io")]
+    admin["Admin account<br/>adds and removes editors"]
+    app["OAuth app<br/>the CMS sign-in"]
+  end
   dns -->|points at| pages
+  editors -->|write access| repo
+  worker -->|holds its secret| app
+  repo -->|every commit| pages
 ```
 
 The organisation's admin account has an email address, which receives GitHub's
