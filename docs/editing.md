@@ -163,8 +163,9 @@ Terms appear in alphabetical order. A new term needs:
 
 The two guides linked in the footer are under **Site chrome → Footer →
 Factsheets**. To replace one, upload the new PDF there. The file's name is what
-a visitor's download is saved as, so name it before uploading. The size shown
-beside the link is read from the file. If a guide's PDF is deleted from the
+a visitor's download is saved as, so name it before uploading. The picture on
+each link is the PDF's first page, and the size under it is read from the file,
+so both follow a new upload by themselves. If a guide's PDF is deleted from the
 media library, its link is left out of the footer until you upload it again.
 
 ## Titles and descriptions

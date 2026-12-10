@@ -11,11 +11,16 @@
    of the site at a glance. That list is derived from the pages collection, like
    the nav's.
 
-   The factsheets are one link per PDF under a single line: one link cannot
-   download two files without script, and browsers stop a page that tries. */
+   The factsheets are one link per PDF, each showing the PDF's first page: one
+   link cannot download two files without script, and browsers stop a page
+   that tries. They sit under the legal links, where that column is short; on
+   a phone, where the columns stack, they come straight after the blurb
+   instead of last. The source order is the phone's, so a screen reader also
+   reaches them early. */
 import { statSync } from 'node:fs';
 import { join } from 'node:path';
 import { pageLinks } from '../lib/collections';
+import { pdfCover } from '../lib/pdf-covers';
 import { site } from '../lib/site';
 import { BAND_X } from '../lib/layout';
 
@@ -27,43 +32,58 @@ const copyright = site.footer.copyright.replace('{year}', String(new Date().getF
 
 /* Sizes are read from the files, so replacing a PDF cannot leave a stale
    figure behind. site.ts has already left out any that is missing. */
-const factsheets = site.footer.factsheets.files.map((sheet) => ({
-  ...sheet,
-  meta: site.footer.factsheets.meta.replace(
-    '{size}',
-    (statSync(join(process.cwd(), 'public', sheet.href)).size / 1e6).toFixed(1)
-  ),
-}));
+const factsheets = await Promise.all(
+  site.footer.factsheets.files.map(async (sheet) => ({
+    ...sheet,
+    meta: site.footer.factsheets.meta.replace(
+      '{size}',
+      (statSync(join(process.cwd(), 'public', sheet.href)).size / 1e6).toFixed(1)
+    ),
+    cover: await pdfCover(sheet.href),
+  }))
+);
 ---
 
 <footer class:list={[BAND_X, 'border-t border-ecru/15 bg-verdigris-ink pt-12 pb-10 text-ecru']}>
-  <div class="flex flex-col gap-10 md:flex-row md:gap-16">
-    <div class="flex flex-col gap-3 md:max-w-80">
+  {/* From md: the blurb, the pages, then the legal links with the factsheets under them. */}
+  <div class="grid gap-10 md:grid-cols-[fit-content(20rem)_auto_auto] md:grid-rows-[auto_1fr] md:justify-start md:gap-x-16">
+    <div class="flex flex-col gap-3 md:row-span-2">
       <span class="text-eyebrow uppercase">{site.footer.identity}</span>
       <p class="text-note text-ecru/70">{site.footer.blurb}</p>
-      {
-        factsheets.length > 0 && (
-          <>
-            <p class="mt-5 text-note">{site.footer.factsheets.intro}</p>
-            <ul class="flex flex-col gap-2">
-              {factsheets.map((sheet) => (
-                <li>
-                  <a
-                    href={sheet.href}
-                    download
-                    class="text-note text-ecru/80 underline-offset-2 hover:text-ecru hover:underline"
-                  >
-                    {sheet.label} <span class="text-ecru/60">({sheet.meta})</span>
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </>
-        )
-      }
     </div>
 
-    <nav class="flex flex-col gap-3" aria-label={site.footer.pagesHeading}>
+    {
+      factsheets.length > 0 && (
+        <div class="flex flex-col gap-4 md:col-start-3 md:row-start-2">
+          <p class="max-w-72 text-note">{site.footer.factsheets.intro}</p>
+          <ul class="grid max-w-72 grid-cols-2 gap-4">
+            {factsheets.map((sheet) => (
+              <li>
+                <a href={sheet.href} download class="group flex flex-col gap-2 text-note text-ecru/80 hover:text-ecru">
+                  {sheet.cover && (
+                    <img
+                      src={sheet.cover.url}
+                      width={sheet.cover.width}
+                      height={sheet.cover.height}
+                      alt=""
+                      loading="lazy"
+                      decoding="async"
+                      class="h-auto w-full border border-ecru/15"
+                    />
+                  )}
+                  <span class="flex flex-col">
+                    <span class="underline-offset-2 group-hover:underline">{sheet.label}</span>
+                    <span class="text-ecru/60">{sheet.meta}</span>
+                  </span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      )
+    }
+
+    <nav class="flex flex-col gap-3 md:col-start-2 md:row-span-2 md:row-start-1" aria-label={site.footer.pagesHeading}>
       <h2 class="text-micro text-ecru/60 uppercase">{site.footer.pagesHeading}</h2>
       <ul class="flex flex-col gap-2">
         {
@@ -78,7 +98,7 @@ const factsheets = site.footer.factsheets.files.map((sheet) => ({
       </ul>
     </nav>
 
-    <nav class="flex flex-col gap-3" aria-label={site.footer.legalHeading}>
+    <nav class="flex flex-col gap-3 md:col-start-3 md:row-start-1" aria-label={site.footer.legalHeading}>
       <h2 class="text-micro text-ecru/60 uppercase">{site.footer.legalHeading}</h2>
       <ul class="flex flex-col gap-2">
         {

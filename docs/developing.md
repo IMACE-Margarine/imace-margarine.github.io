@@ -142,6 +142,12 @@ it remains an option. `astro:assets` would make the same copies, but only for
 images declared through the `image()` schema helper, which would mean
 reshaping every block schema and Decap's media paths.
 
+The factsheets' pictures in the footer are drawn from the PDFs, not uploaded:
+`src/lib/pdf-covers.ts` renders each one's first page with pdf.js on
+`@napi-rs/canvas` and encodes it with sharp, and
+`src/pages/files/covers/[name].webp.ts` serves it. Both run in the build and
+the dev server alike, so a replaced PDF has its new cover on the next deploy.
+
 ## Conventions
 
 ### Styling
@@ -188,7 +194,8 @@ reshaping every block schema and Decap's media paths.
   cannot tell an editor that a photograph or PDF is still in use. The `photo`
   schema drops a `photoSrc` whose file is gone, a `Photo` block left with
   neither photograph nor direction is dropped from the page, and the footer
-  leaves out a missing factsheet (`src/lib/public-files.ts`). Astro's content
+  leaves out a missing factsheet (`src/lib/public-files.ts`) and shows one whose
+  first page cannot be drawn as a link without a picture. Astro's content
   cache hides this locally: delete `node_modules/.astro/data-store.json` to
   see it.
 - **The checks must never block a legitimate edit.** A rule that only some

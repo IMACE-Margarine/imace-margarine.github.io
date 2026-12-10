@@ -879,7 +879,7 @@ collections:
                         media_folder: '/public/files'
                         public_folder: '/files'
                         choose_url: false
-                        hint: 'To replace a guide, upload the new PDF here. The file name is what a reader’s download is saved as.'
+                        hint: 'To replace a guide, upload the new PDF here. The file name is what a reader’s download is saved as. The picture on the link is the PDF’s first page.'
                     summary: '{{fields.label}}'
               - label: Copyright
                 name: copyright
