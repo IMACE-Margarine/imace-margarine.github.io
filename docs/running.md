@@ -117,6 +117,11 @@ ticked. Set the custom domain only once the DNS records are in place: until
 the address points at GitHub, a custom domain makes the
 `imace-margarine.github.io` address redirect to a site that does not answer.
 
+If the client has other domains, they cannot also serve the site: a repository
+has one custom domain. Set them up at Combell as a redirect (web forwarding)
+to `https://www.margarines.org`. Visitors and editors then always end up on
+the one address, so nothing else changes, and `ALLOWED_ORIGINS` stays as it is.
+
 The address is also written into the site: `site` in
 [`astro.config.mjs`](../astro.config.mjs) is used for every page's canonical
 URL, the sitemap and `/llms.txt`. A new domain means changing it there, in the
